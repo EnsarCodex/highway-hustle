@@ -6,16 +6,20 @@ A 3D highway driving game by Ensar Games.
 
 | File | Version | Date |
 | --- | --- | --- |
-| **`Highway_Hustle.html`** | ✅ **NEW: use this one** | December 27, 2026 |
+| **`Highway_Hustle.html`** | ✅ **NEW: use this one** | December 28, 2026 |
 | `index.html` | ⛔ OLD: kept only as a backup | November 18, 2026 |
 
 ## What's new in the new version
 
+- 5 maps: Summer, Fall, Snow, Desert and Neon City, each with its own music
+- Real car steering: hold to turn, let go to drive straight
+- 5 lanes of traffic, with people in the cars and new motorbikes. They blink and change lanes
+- NOS button, new speed dial and new driving screen
+- Pay for the damage after a crash and drive on
+- New Spin & Win wheel and a loading screen
+- Real engine and gear change sounds
+- Works without internet
 - 6 better-looking cars, each with its own color, a full inside and a driver
 - Inside view with a moving steering wheel, a speed screen and a mirror
-- New world with farms, a city and mountains
-- Better traffic cars
 - New garage with a mechanic and better wraps
-- New song and real engine sounds
-- New home screen, and Low, Medium and High graphics
-- Fixed: wider view inside the cars, speedometer, Daily Reward and music
+- Low, Medium and High graphics
