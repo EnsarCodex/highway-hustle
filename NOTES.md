@@ -11,6 +11,48 @@ Last updated: December 27, 2026. Written by Claude for Ensar's next chat in this
 - The short link https://ensarcodex.github.io/highway-hustle/ still opens the OLD game, because it uses index.html
 - Private game page in Claude: https://claude.ai/artifact/SpLBEnB4yjUDukZEXq8GDj (slug d1103ddb-b5dd-4b5f-a365-bb14c044b716). It is OLDER than GitHub: it misses the wider inside view, the speedometer fix, and the Daily Reward and music fix.
 
+## Everything we have done
+
+**Driving**
+- New camera and an easier view of the road
+- Acceleration tuned: each car has its own speed (Hyper GT 0-100 in 2.9 s, Heavy Hauler in 7.7 s)
+- Smooth lane changes, and a steering wheel that really turns
+- Inside view with the eye button: driver's seat, speed screen, working mirror, finger steering
+- Wider view inside the cars and a fixed speedometer
+
+**Cars**
+- All 6 player cars rebuilt: Red Racer, Street Coupe, Rally Hatch, Muscle GT, Hyper GT, Heavy Hauler
+- Full insides and a driver, shiny clear coat paint
+- Every car keeps its own color and wrap; the original color is free
+- Better wraps, with a list of them
+- Traffic cars rebuilt with better rims and full insides
+
+**World and graphics**
+- Farms, city, mountains, trees and more, instead of empty flat grass
+- Detailed road and grass, reflections on the road, glow, light beams, sun rays, color grading
+- Graphics setting: Low, Medium, High
+
+**Garage**
+- New room, rounder shapes, better tool cases, new buttons
+- A mechanic who really touches the car when he works
+
+**Sound**
+- Real engine sound for every car, no scream at top speed, no low humming
+- New song, louder than the car
+- Pothole, oil and crash sounds and animations
+
+**Menus**
+- New home screen and updated How to Play
+- Spin wheel no longer pops up after a crash
+
+**Fixed on December 27**
+- Daily Reward can be claimed only once a day
+- Music plays in the Claude file preview too
+- The game was drawing every picture twice; now once, so it is faster
+
+**GitHub on December 27**
+- GitHub connected to Claude, newest game saved, README note added, building pieces saved on branch `workshop`
+
 ## Working with Ensar
 
 - English only, short and simple. Turkish sentences in his messages are voice-typing noise.
