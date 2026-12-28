@@ -7,7 +7,10 @@ A 3D highway driving game by Ensar Games.
 | File | Version | Date |
 | --- | --- | --- |
 | **`Highway_Hustle.html`** | ✅ **NEW: use this one** | December 28, 2026 |
-| `index.html` | ⛔ OLD: kept only as a backup | November 18, 2026 |
+| `index.html` | ➡️ Opens the newest game | December 28, 2026 |
+| `OLD_game_November.html` | ⛔ OLD: kept only as a backup | November 18, 2026 |
+
+**Play:** https://ensarcodex.github.io/highway-hustle/
 
 ## What's new in the new version
 
