@@ -19,7 +19,7 @@ const vis=(p,s)=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return'M
 const R=(k,v)=>console.log(k,'=>',typeof v==='string'?v:JSON.stringify(v));
 
 for(const [w,h] of [[1210,620],[552,606],[390,780],[800,360]]){const p=await mk(w,h,false);
- await p.evaluate(()=>{startBtn.click();__step(3);thr=1;__step(60)});await p.waitForTimeout(400);
+ await p.evaluate(()=>{startBtn.click();mpGo.click();__step(3);thr=1;__step(60)});await p.waitForTimeout(400);
  const a=await p.evaluate(()=>score);console.log(w,h,await vis(p,'#hhHowToPlayBtn'));await p.tap('#hhHowToPlayBtn');
  await p.evaluate(()=>__step(300));const b=await p.evaluate(()=>[score,running,paused,getComputedStyle(pauseOverlay).display]);await p.waitForTimeout(300);await shot(p,'h'+w);
  const m=await p.evaluate(()=>{const s=hhHelpScroll;const cut=[...s.querySelectorAll('.hhHelpCard')].filter(c=>c.scrollWidth>c.clientWidth+1).length,r=[s.scrollHeight,s.clientHeight,cut,[...s.querySelectorAll('img')].every(i=>i.naturalWidth>0)];s.scrollTop=1e5;return r});await shot(p,'h'+w+'b');

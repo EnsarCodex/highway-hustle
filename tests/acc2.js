@@ -20,6 +20,6 @@ const R=(k,v)=>console.log(k,'=>',typeof v==='string'?v:JSON.stringify(v));
 
 
 const p=await mk(1024,768,false);
-console.log(await p.evaluate(()=>{const out={};startBtn.click();spawnObstacle=()=>{};spawnPower=()=>{};obstacles.forEach(o=>scene.remove(o));obstacles.length=0;
+console.log(await p.evaluate(()=>{const out={};startBtn.click();mpGo.click();spawnObstacle=()=>{};spawnPower=()=>{};obstacles.forEach(o=>scene.remove(o));obstacles.length=0;
 for(const id of Object.keys(HH_CARS)){carType=id;const top=145+carStat('top')+(engineLevel+carStat('engine'))*3;vfrac=6/145;boostT=0;score=0;let n=0,t100=0;while(vfrac<.999&&n<3000){thr=1;score=0;__step(1);n++;if(!t100&&vfrac*top>=100)t100=(n*.0167).toFixed(1)}out[id]='0-100: '+t100+'s, top '+top+': '+(n*.0167).toFixed(1)+'s'}return out}),p.logs.filter(l=>/ERR|error/.test(l)));
 await b.close()})().catch(e=>{console.error(e);process.exit(1)});

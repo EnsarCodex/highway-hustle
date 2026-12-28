@@ -25,5 +25,5 @@ console.log('triangles per frame',await p.evaluate(()=>{__t=0;__step(1);return M
 console.log(await p.evaluate(()=>{const out=[];const T=Date.now();for(const c of ['pickup','coupe','rally','muscle','hyper','hauler'])for(const w of ['flame','neon','storm','tiger','ice','galaxy','none']){if(carType!==c)hhSwapCar(c);carWrap=w;applyCarColor();__step(2);const n=player.children.filter(o=>o.userData.wrapDeco).length;if(w==='none'&&n)out.push('leftover '+c)}
 hhSwapCar('pickup');carWrap='none';applyCarColor();__step(2);out.push('plain colour '+player.userData.bodyMat.color.getHexString()+' chosen '+carColor);out.push('ms '+(Date.now()-T));return out}));
 await shot(p,'plain');
-await p.evaluate(()=>{carWrap='galaxy';applyCarColor();garageBack.click();startBtn.click();__step(60)});console.log('race with wrap',await p.evaluate(()=>running&&score>0));
+await p.evaluate(()=>{carWrap='galaxy';applyCarColor();garageBack.click();startBtn.click();mpGo.click();__step(60)});console.log('race with wrap',await p.evaluate(()=>running&&score>0));
 console.log(p.logs.filter(l=>/ERR|error/i.test(l)).join('\n'));await b.close()})().catch(e=>{console.error(e);process.exit(1)});

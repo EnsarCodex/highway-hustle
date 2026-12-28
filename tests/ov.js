@@ -20,7 +20,7 @@ const R=(k,v)=>console.log(k,'=>',typeof v==='string'?v:JSON.stringify(v));
 
 const f=process.argv[2],p=await mk(400,300,false);
 // long simulated drives: count vehicles whose bodies overlap; test ways through and horn use
-const r=await p.evaluate(()=>{const real=window.endGame;startBtn.click();__step(3);window.endGame=()=>{};endGame=()=>{};
+const r=await p.evaluate(()=>{const real=window.endGame;startBtn.click();mpGo.click();__step(3);window.endGame=()=>{};endGame=()=>{};
  const D={car:[.55,1.2],truck:[.8,2.7],bike:[.28,.85]};let out=[];
  for(const st of [0,3,6,9,14]){let ov=0,pairs=new Set(),walls=0,near=0,mx=0,sp=0,fr=0,honks=0,ex='';
   for(let i=0;i<5400;i++){score=st*100+30;hasShield=false;shield.visible=false;thr=(i%1800)<1500;brk=(i%1800)>=1650;if(playerLane===4){}if(i%70===0){hhHonk();honks++}if(i%40===0){playerLane=Math.floor(Math.random()*4);playerX=LANES[playerLane]}__step(1,i%2?16.7:33);

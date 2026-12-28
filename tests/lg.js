@@ -18,7 +18,7 @@ const shot=async(p,n)=>{await p.evaluate(()=>{__draw=true;__step(1);__draw=false
 const vis=(p,s)=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return'MISSING';const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return [getComputedStyle(e).display,Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height),'top:'+(t&&(t.id||t.className||t.tagName))].join(' ')},s);
 const R=(k,v)=>console.log(k,'=>',typeof v==='string'?v:JSON.stringify(v));
 
-const p=await mk(1210,620,false);const q=f=>p.evaluate(f);await q(()=>{startBtn.click();__step(3);window._eg=endGame;endGame=()=>{};spawnObstacle=()=>{}});
+const p=await mk(1210,620,false);const q=f=>p.evaluate(f);await q(()=>{startBtn.click();mpGo.click();__step(3);window._eg=endGame;endGame=()=>{};spawnObstacle=()=>{}});
 console.log('long drive',await q(()=>{const W=hhWorld,kinds={},seq=[];let on=0,gap=0,jump=0,moved=0,cap=0,seen=new Set(),last=null,mem0=renderer.info.memory.geometries;const v=new THREE.Vector3(),m=new THREE.Matrix4();thr=1;
  for(let i=0;i<16000;i++){hasShield=false;score=20;__step(1);const iy=W.inst.position.y;let y=W.chunks.map(c=>c.y+iy).sort((a,b)=>a-b);if(y[0]>-24||y[7]+40<205)gap++;for(let k=1;k<8;k++)if(Math.abs(y[k]-y[k-1]-40)>.01)gap++;
   W.chunks.forEach(c=>{if(!seen.has(c.items)){seen.add(c.items);kinds[c.kind]=(kinds[c.kind]||0)+1;seq.push(c.kind[0]);c.items.forEach(o=>{if(Math.abs(o.x)<8.6&&!/^0(\\.1)?$/.test(String(o.x)))on++})}});

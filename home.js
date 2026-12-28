@@ -113,7 +113,7 @@ body.hhHome #playerInfo,body.hhHome #muteBtn{display:none!important}
    [['suv',-5,16,.86],['taxi',-5,52,.86],['van',-5,92,.86],['bike',2.5,26,.78],['truck',2.5,60,.78],['hatch',2.5,104,.78]].forEach(function(q){ var o=window.hhTraffic.make(q[0]); o.position.set(q[1],q[2],0); o.userData.f=q[3]; scene.add(o); friends.push(o); });
    home.classList.remove('in'); void home.offsetWidth; home.classList.add('in'); setTimeout(function(){ home.classList.remove('in'); },1100); sync(); highUI(); }
  function leave(){ on=false; document.body.classList.remove('hhHome'); friends.forEach(function(o){ scene.remove(o); }); friends=[]; }
- play.addEventListener('click',function(){ leave(); });
+ play.addEventListener('click',function(){ if(running)leave(); });
  var sz=0;
  (function tick(){ requestAnimationFrame(tick); var n=performance.now(),dt=Math.min(Math.max(0,(n-t0)/1000),.1); t0=n;
    if(running){ if(on)leave(); if(blend<1&&!paused)blend=Math.min(1,blend+dt/.9); return; }

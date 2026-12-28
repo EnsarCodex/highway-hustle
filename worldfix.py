@@ -3,7 +3,7 @@ def world(s):
     def r(a,b,n=1):
         nonlocal s
         assert s.count(a)==n,(a[:80],s.count(a)); s=s.replace(a,b)
-    r("  window.hhRacer={\n",open('traffic.js',encoding='utf-8').read().replace('/*TIN*/',open('tin.js',encoding='utf-8').read())+"  window.hhRacer={\n")
+    r("  window.hhRacer={\n",open('traffic.js',encoding='utf-8').read().replace('/*TIN*/',open('tin.js',encoding='utf-8').read()).replace('/*PEOPLE*/',open('people.js',encoding='utf-8').read())+"  window.hhRacer={\n")
     r("race=(g===window.player);","race=false;")
     # old scenery + the two old light/scenery scripts go away
     i=s.index("<!-- FIXED SCENERY"); j=s.index("</script>",i)+9; s=s[:i]+s[j:]
@@ -36,7 +36,7 @@ def world(s):
     r("crash(){noise(.35,.30);tone(95,.42,'sawtooth',.25)}","crash(){if(window.hhPlayHit)hhPlayHit('crash')}")
     # new song (made for this game, stored inside the page)
     import base64
-    r(" function startMusic(){wake();if(musicTimer)return;musicTimer=setInterval(musicTick,250)}",open('songplay.js',encoding='utf-8').read())
+    r(" function startMusic(){wake();if(musicTimer)return;musicTimer=setInterval(musicTick,250)}",open('songplay.js',encoding='utf-8').read().replace('__LOOPS__',__import__('json').dumps(dict(home=48*4*60/118,**__import__('json').load(open('song/loops.json'))))))
     r(" function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}","")
     i=s.index(" function musicTick(){"); j=s.index(" let song=null"); s=s[:i]+s[j:]
     r("<!-- HIGHWAY HUSTLE AUDIO PACK: appended only -->","<script type=\"text/plain\" id=\"hhSong\">"+base64.b64encode(open('song/song.mp3','rb').read()).decode()+"</script>\n<!-- HIGHWAY HUSTLE AUDIO PACK -->")

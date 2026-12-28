@@ -19,7 +19,7 @@ const vis=(p,s)=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return'M
 const R=(k,v)=>console.log(k,'=>',typeof v==='string'?v:JSON.stringify(v));
 
 const p=await mk(1210,620,false);const q=(f,a)=>p.evaluate(f,a);
-await q(()=>{Math.random=()=>.4;window.hhKmhText=()=>document.getElementById('hhKmh').textContent;startBtn.click();__step(3);window._eg=endGame;endGame=()=>{};window._so=spawnObstacle;spawnObstacle=()=>{};spawnPower=()=>{};thr=1;__step(40)});await p.waitForTimeout(350);
+await q(()=>{Math.random=()=>.4;window.hhKmhText=()=>document.getElementById('hhKmh').textContent;startBtn.click();mpGo.click();__step(3);window._eg=endGame;endGame=()=>{};window._so=spawnObstacle;spawnObstacle=()=>{};spawnPower=()=>{};thr=1;__step(40)});await p.waitForTimeout(350);
 console.log('button',await vis(p,'#hhView'));await p.click('#hhView');console.log('after tap',await q(()=>hhView()+' saved '+localStorage.getItem('hhView')+' near '+(__step(2),camera.near)+' head '+player.userData.drv.head.visible));
 const W=await q(()=>{const i=player.userData.drv.info.wheel,v=new THREE.Vector3(...i);player.localToWorld(v);v.project(camera);return [(v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight]});
 await p.mouse.move(W[0],W[1]);await p.mouse.down();const L0=await q(()=>playerLane);await p.mouse.move(W[0]-70,W[1],{steps:4});const L1=await q(()=>playerLane);await p.mouse.move(W[0]-10,W[1],{steps:4});await p.mouse.move(W[0]+90,W[1],{steps:6});const L2=await q(()=>playerLane);await p.mouse.up();console.log('finger on wheel lanes',L0,'left ->',L1,'right ->',L2);

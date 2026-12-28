@@ -19,7 +19,7 @@ const vis=(p,s)=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return'M
 const R=(k,v)=>console.log(k,'=>',typeof v==='string'?v:JSON.stringify(v));
 
 const p=await mk(1210,620,false);const out={};
-await p.evaluate(()=>{startBtn.click();__step(3);endGame=()=>{};spawnObstacle=()=>{};spawnPower=()=>{}});
+await p.evaluate(()=>{startBtn.click();mpGo.click();__step(3);endGame=()=>{};spawnObstacle=()=>{};spawnPower=()=>{}});
 const r=await p.evaluate(()=>{const gl=renderer.getContext(),px=new Uint8Array(4),real=Date.now;let calls=0,tris=0,ms=0,n=0,js=0,worst=0;thr=1;
  for(let i=0;i<240;i++){hasShield=false;score=20;obstacles.forEach(o=>scene.remove(o));obstacles.length=0;__draw=false;let a=Date.now();__step(1);let b=Date.now()-a;js+=b;worst=Math.max(worst,b);if(i%12===0){__draw=true;gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);a=Date.now();renderer.render(scene,camera);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);ms+=Date.now()-a;n++;calls+=renderer.info.render.calls;tris+=renderer.info.render.triangles;__draw=false}}
  return {calls:Math.round(calls/n),tris:Math.round(tris/n),picture_ms_noGPU:Math.round(ms/n),js_ms:(js/240).toFixed(2),js_worst:worst,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures}});

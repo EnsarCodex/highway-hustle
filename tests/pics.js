@@ -1,0 +1,9 @@
+const {chromium}=require('/home/claude/npm/node_modules/playwright');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
+const run=async(name,score,seed,look)=>{const p=await b.newPage({viewport:{width:960,height:540}});p.on('pageerror',e=>console.log('ERR',e.message));await p.addInitScript(seed=>{let T=1000,q=[];performance.now=()=>T;window.requestAnimationFrame=f=>{q.push(f);return 1};let S=seed;Math.random=()=>{S=(S*16807)%2147483647;return S/2147483647};window.__draw=false;window.__step=(n,d)=>{for(let i=0;i<n;i++){__draw=!!d&&i==n-1;T+=16.7;const c=q;q=[];c.forEach(f=>f(T))}__draw=false};for(const P of [WebGL2RenderingContext.prototype])for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){const o=P[k];P[k]=function(){if(__draw)return o.apply(this,arguments)}}
+localStorage.setItem('hhAch','{"first":1,"boost":1,"speed":1,"coin":1,"shield":1,"slowmo":1}')},seed);await p.goto('file:///home/claude/build/Highway_Hustle.html');await p.waitForTimeout(1300);
+await p.evaluate(s=>{__step(8);startBtn.click();mpGo.click();endGame=()=>{};hhHud.style.setProperty('display','none','important');for(let i=0;i<520;i++){score=s;thr=1;vfrac=.6;hasShield=false;slowmoTimer=0;__step(1)}shield.visible=false;const t=document.getElementById('hhToast');if(t)t.style.display='none'},score);
+if(look)await p.evaluate(([L,s])=>{hhSeason.set(L);for(let i=0;i<330;i++){score=s;thr=1;vfrac=.6;hasShield=false;__step(1)}shield.visible=false},[look,score]);
+await p.waitForTimeout(400);await p.evaluate(()=>__step(1,1));await p.screenshot({path:'/home/claude/pics/'+name+'.png',timeout:90000});await p.close()};
+
+for(const [n,s,sd,l] of JSON.parse(process.argv[2]))await run(n,s,sd,l);
+await b.close()})().catch(e=>{console.error(e);process.exit(1)})

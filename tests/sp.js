@@ -19,10 +19,10 @@ const vis=(p,s)=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return'M
 const R=(k,v)=>console.log(k,'=>',typeof v==='string'?v:JSON.stringify(v));
 
 const p=await mk(1210,620,false);const st=()=>p.evaluate(()=>['gameover','spinPanel'].map(i=>i+':'+getComputedStyle(document.getElementById(i)).display).join(' ')+' coins:'+currency+' btn:'+gameoverSpinBtn.disabled+'/'+gameoverSpinBtn.textContent);
-await p.evaluate(()=>{startBtn.click();__step(3)});
+await p.evaluate(()=>{startBtn.click();mpGo.click();__step(3)});
 for(let n=1;n<=3;n++){
  // real crash into a car
- await p.evaluate(()=>{const o=hhWorld.mk('car',30);o.position.set(player.position.x,-3.2,0);obstacles=[o];__step(3)});
+ await p.evaluate(()=>{let o=null,y=30;obstacles.forEach(k=>scene.remove(k));obstacles=[];while(!(o=hhWorld.mk('car',y)))y+=5;o.position.set(player.position.x,-3.2,0);obstacles=[o];__step(3)});
  console.log('crash',n,'running',await p.evaluate(()=>running),await st());await p.waitForTimeout(3000);console.log(' after 3s',await st());
  if(n==1)await shot(p,'crash');
  if(n==2){const b=await p.$('#gameoverSpinBtn');await b.tap();console.log(' tapped wheel',await st());await p.tap('#spinGo');await p.waitForTimeout(13000);console.log(' after spin',await st());await p.tap('#spinClose');console.log(' closed',await st())}

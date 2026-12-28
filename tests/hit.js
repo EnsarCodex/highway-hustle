@@ -19,7 +19,7 @@ const vis=(p,s)=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return'M
 const R=(k,v)=>console.log(k,'=>',typeof v==='string'?v:JSON.stringify(v));
 
 const p=await mk(1210,620,false);
-await p.evaluate(()=>{startBtn.click();__step(3);window.__e=0;const e=endGame;endGame=()=>{__e++;e()};spawnObstacle=()=>{};spawnPower=()=>{};obstacles.forEach(o=>scene.remove(o));obstacles.length=0;window.go=(k,n,L)=>{obstacles.forEach(o=>scene.remove(o));obstacles.length=0;playerLane=L;playerX=LANES[L];player.position.x=playerX;const o=k==='hole'?hole():oil();o.userData={type:k,halfW:.6,halfH:.6,lethal:false,speedFactor:1};o.position.set(playerX+.2,player.position.y+1.9,.03);scene.add(o);obstacles.push(o)}});
+await p.evaluate(()=>{startBtn.click();mpGo.click();__step(3);window.__e=0;const e=endGame;endGame=()=>{__e++;e()};spawnObstacle=()=>{};spawnPower=()=>{};obstacles.forEach(o=>scene.remove(o));obstacles.length=0;window.go=(k,n,L)=>{obstacles.forEach(o=>scene.remove(o));obstacles.length=0;playerLane=L;playerX=LANES[L];player.position.x=playerX;const o=k==='hole'?hole():oil();o.userData={type:k,halfW:.6,halfH:.6,lethal:false,speedFactor:1};o.position.set(playerX+.2,player.position.y+1.9,.03);scene.add(o);obstacles.push(o)}});
 const st=()=>p.evaluate(()=>[score.toFixed(0),player.rotation.toArray().slice(0,3).map(v=>+v.toFixed(2)),+player.position.z.toFixed(2),slipTimer.toFixed(2),running].join(' '));
 for(const k of ['hole','oil']){await p.evaluate(k=>{score=150;vfrac=.6;__step(40);score=150;vfrac=.6;go(k,1,1)},k);
  let f=0;for(let i=0;i<8;i++){const n=[4,4,5,6,8,9,9,14][i];await p.evaluate(n=>{for(let j=0;j<n;j++){vfrac=.6;__step(1)}},n);await shot(p,k+i);console.log(k,i,await st())}

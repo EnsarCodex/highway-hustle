@@ -1,0 +1,6 @@
+// buy, drive, crash, close, open again: coins and maps must still be there
+const {chromium}=require('/home/claude/npm/node_modules/playwright');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});const F='file://'+process.argv[2];
+for(let k=1;k<=8;k++){const c=await b.newContext({viewport:{width:800,height:450}});let p=await c.newPage();const rdy=()=>p.waitForFunction(()=>!document.getElementById('hhLoad'),null,{timeout:60000});await p.goto(F);await rdy();
+await p.evaluate(()=>{store.set('hhGraphics','low');currency=5600;store.set('highwayHustleCurrency',5600);startBtn.click();document.querySelector('[data-m=snow]').click();document.querySelector('[data-m=snow]').click();mpGo.click();score=500;hhSafe=0;endGame()});
+const st=()=>p.evaluate(()=>currency+' '+hhMaps.get()+' '+localStorage.getItem('hhOwnedMaps')+' keys '+localStorage.length);const a=await st();if(k%2){await p.reload()}else{await p.close();p=await c.newPage();await p.goto(F)}await rdy();const z=await st();console.log(k,k%2?'reload':'close+open',a.split(' keys')[0]===z.split(' keys')[0]?'SAME':'LOST',a,'->',z);await c.close()}
+await b.close()})()

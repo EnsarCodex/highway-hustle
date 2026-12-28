@@ -19,7 +19,7 @@ const vis=(p,s)=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return'M
 const R=(k,v)=>console.log(k,'=>',typeof v==='string'?v:JSON.stringify(v));
 
 const p=await mk(1210,620,false);const q=(f,a)=>p.evaluate(f,a);
-await q(()=>{startBtn.click();__step(3);window._eg=endGame;endGame=()=>{};spawnPower=()=>{}});
+await q(()=>{startBtn.click();mpGo.click();__step(3);window._eg=endGame;endGame=()=>{};spawnPower=()=>{}});
 const names=(process.argv[3]||'pickup,coupe,rally,muscle,hyper,hauler').split(',');await q(()=>{hhView('in')});
 for(const id of names){await q(id=>{hhSwapCar(id);thr=1;for(let i=0;i<150;i++){score=20;hasShield=false;__step(1)}obstacles.forEach(o=>scene.remove(o));obstacles.length=0;[['sedan',-2.5,14],['truck',2.5,20],['taxi',-5,9],['suv',0,-15],['bus',-2.5,-17]].forEach(q=>{const o=hhTraffic.make(q[0]);o.position.set(q[1],q[2],0);Object.assign(o.userData,{lethal:true,type:'car',halfW:.1,halfH:.1,speedFactor:1});scene.add(o);obstacles.push(o)});__step(1);__draw=true;__step(3);__draw=false;console.log(1)},id);console.log(id,await q(()=>'HUD '+document.getElementById('hhKmh').textContent));await shot(p,'fp_'+id)}
 await p.waitForTimeout(300);console.log(p.logs.filter(l=>!/GPU stall/.test(l)).slice(0,5).join('\n'));await b.close();})().catch(e=>{console.error(e);process.exit(1)});

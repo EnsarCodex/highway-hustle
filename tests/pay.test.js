@@ -1,0 +1,21 @@
+const {chromium}=require('/home/claude/npm/node_modules/playwright');
+(async()=>{const [,,file,w,h,tag]=process.argv;const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
+const c=await b.newContext({viewport:{width:+w,height:+h},hasTouch:true,isMobile:true});await c.setOffline(true);const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
+await p.addInitScript(()=>{localStorage.setItem('hhGraphics','low');localStorage.setItem('highwayHustleCurrency','200')});
+await p.goto('file://'+file);await p.waitForTimeout(2500);const q=(f,a)=>p.evaluate(f,a);
+const st=()=>q(()=>JSON.stringify({run:running,score:Math.floor(score),coins:currency,xp:carXP,fix:hhFixN,safe:+hhSafe.toFixed(1),btn:hhPay.innerText.replace(/\n/g,' | '),info:hhPayInfo.innerText.replace(/\n/g,' '),earned:finalscore.innerText.replace(/\n/g,' ')}));
+const shot=n=>p.screenshot({path:`/home/claude/shots/${tag}_${n}.jpg`,type:'jpeg',quality:85,timeout:90000});
+const tap=async s=>{const r=await q(s=>{const r=document.querySelector(s).getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]},s);await p.touchscreen.tap(...r)};
+const crash=async(k,v,sc)=>{await q(([k,v,sc])=>{hasShield=false;armorReady=false;hhSafe=0;vfrac=v;score=sc;const o=hhTraffic.make(k);o.position.set(player.position.x,player.position.y+.8,0);o.userData.lethal=true;o.userData.halfW=.55;o.userData.halfH=k=='truck'?2.75:k=='bike'?.7:1;o.userData.speedFactor=.8;o.userData.f=.8;scene.add(o);obstacles.push(o)},[k,v,sc]);await p.waitForFunction(()=>!running,null,{timeout:20000});await p.waitForTimeout(600)};
+await q(()=>{startBtn.click();mpGo.click();spawnPower=()=>{}});await p.waitForTimeout(1500);
+await crash('sedan',.7,346);console.log('1 car  ',await st());await shot('pay1');
+await tap('#hhPay');await p.waitForTimeout(500);console.log('  paid ',await st());await shot('go');
+await q(()=>{const o=hhTraffic.make('sedan');o.position.set(player.position.x,player.position.y+.8,0);o.userData={lethal:true,halfW:.55,halfH:1,speedFactor:.8,f:.8};scene.add(o);obstacles.push(o)});await p.waitForTimeout(500);console.log('  hit while safe: still running',await q(()=>running));
+await p.waitForTimeout(3500);console.log('  ring off',await q(()=>[hhSafe,shield.visible,running]));if(!await q(()=>running)){await p.waitForTimeout(100)}else{}
+await q(()=>{if(!running){currency=999;}});
+if(await q(()=>running)){await crash('truck',.9,400)}console.log('2 truck',await st());await shot('pay2');
+await tap('#hhPay');await p.waitForTimeout(500);console.log('  not enough ->',await st());
+await q(()=>{currency=5000});await p.waitForTimeout(900);console.log('  got coins',await st());await tap('#hhPay');await p.waitForTimeout(400);await q(()=>{pauseGame()});const s1=await q(()=>hhSafe);await p.waitForTimeout(700);console.log('  pause holds safe',s1===await q(()=>hhSafe));await q(()=>resumeGame());
+await crash('bike',.4,400);console.log('3 bike ',await st());
+await tap('#restart');await p.waitForTimeout(500);await crash('sedan',.4,50);console.log('new run',await st());
+await b.close()})().catch(e=>{console.error(e);process.exit(1)});

@@ -68,4 +68,78 @@ MEM="""<script>
 })();
 </script>"""
 i=s.index('<style'); assert i<s.index('<script'); s=s[:i]+MEM+s[i:]
+# new chase camera (drive.js) and new driving screen (hud.js)
+r("    camera.lookAt(camX * 0.8, 0.3, -14);","    camera.lookAt(camX * 0.8, 0.3, -14); if (window.hhChase) hhChase(dt);")
+i=s.rindex('</html>'); s=s[:i]+open('hud.js',encoding='utf-8').read()+s[i:]
+# damage cost (pay.js): continue the same run. hhPaid = score that was already turned into coins and XP, so nothing is paid twice
+r("function endGame(){running=false;paused=false;carXP+=Math.floor(score);","var hhPaid=0,hhFixN=0,hhSafe=0;\nfunction endGame(){running=false;paused=false;const fresh=Math.max(0,Math.floor(score)-hhPaid);hhPaid+=fresh;carXP+=fresh;")
+r("const earn=Math.floor(fs*(1+cashLevel*.10));","const earn=Math.floor(fresh*(1+cashLevel*.10));")
+r("function reset(){lastColorStage=-1;","function reset(){hhPaid=0;hhFixN=0;hhSafe=0;lastColorStage=-1;")
+r("if(o.userData.lethal){if(hasShield){","if(o.userData.lethal){if(hhSafe>0){scene.remove(o);obstacles.splice(i,1)}else if(hasShield){")
+r("else{endGame();break}","else{window.hhCrashO=o;endGame();break}")
+r("if(window.hhFlow)hhFlow(dt);","if(window.hhOdo)hhOdo(eff*dt);if(window.hhFlow)hhFlow(dt);if(window.hhSafeTick)hhSafeTick(dt);")
+r("      used=false; msg('');  ","      if(hhFixN>0&&used)return r;                            // one spin per run, also after a repair\n      used=false; msg('');  ")
+i=s.rindex('</html>'); s=s[:i]+open('pay.js',encoding='utf-8').read()+s[i:]
+r("(Math.floor(score/100)*1.0);","Math.min(14,Math.floor(score/100)*1.0);")   # the road never gets too fast to see what is coming
+# 5 lanes all the time, no booster lane
+r("LANES=[-5,-2.5,0,2.5];","LANES=[-5,-2.5,0,2.5,5];"); r("maxLane=3,","maxLane=4,")
+r("var RX=4.15, ZLEN","var RX=6.6, ZLEN"); r("  LANES[4]=5.25;\n","")
+r("if(score>=nextBoost){ spawnZone(); nextBoost+=500; }","")
+i=s.index("  /* ---- booster pad ---- */"); j=s.index("  /* ---- top HUD: score + distance to the booster ---- */"); s=s[:i]+"  var zones=[];\n"+s[j:]
+i=s.index("      zones=zones.filter(function(z){"); j=s.index("    return _r.call(renderer,s,c);",i); s=s[:i]+"      maxLane=4; minLane=0;\n    }\n"+s[j:]
+r("G=[-5,-2.5,0,2.5];","G=[-5,-2.5,0,2.5,5];")
+# NOS (nos.js)
+r("let eff=speed*vfrac*SPEEDK;if(boostT>0){boostT-=dt;vfrac=Math.min(1,vfrac+dt*3);","if(window.hhNosTick)hhNosTick(dt);let eff=speed*vfrac*SPEEDK;if(boostT>0){boostT-=dt;vfrac=Math.min(1,vfrac+dt*.9);")
+r("if(p.userData.type==='shield'){hasShield=true;","if(p.userData.type==='nos')hhNos.bottle();if(p.userData.type==='shield'){hasShield=true;")
+r("function reset(){hhPaid=0;","function reset(){if(window.hhNos)hhNos.reset();hhPaid=0;")
+r("['boost','🚀','Booster Rider','Hit a booster pad.',200]","['boost','🚀','NOS Rider','Use NOS during a run.',200]"); r("if(boostT>2)unlock('boost');","if(window.hhNos&&hhNos.on())unlock('boost');")
+i=s.rindex('</html>'); s=s[:i]+open('nos.js',encoding='utf-8').read()+s[i:]
+# gearbox: one model for sound, gauge and dashboard
+r("if(window.hhSafeTick)hhSafeTick(dt);","if(window.hhSafeTick)hhSafeTick(dt);hhBox.tick(dt,vfrac,(!!thr&&!brk)||boostT>0,boostT>0,slipTimer>0);")
+r("function reset(){if(window.hhNos)hhNos.reset();","function reset(){if(window.hhNos)hhNos.reset();hhBox.reset();")
+# fair traffic: gets harder with score, but there is always an open path (planned in world.js)
+r("const trafficSpawnDelay=Math.max(0.20,1.05-(trafficStage*0.14));","const trafficSpawnDelay=Math.max(0.19,0.84-(trafficStage*0.088));")
+r("  if(trafficStage>=4&&Math.random()<Math.min(0.12+(trafficStage-4)*0.06,0.55)) spawnObstacle();\n","")
+# new Spin & Win (wheel.js)
+r("    cv.style.transform='rotate('+rot+'deg)';","    cv.style.transform='rotate('+rot+'deg)'; if(window.hhSpinGo)hhSpinGo();")
+r("msg('🎉 You won '+amt+' coins!');","msg('You won $'+amt.toLocaleString('en-US')+'!'); if(window.hhSpinWon)hhSpinWon(amt);")
+r("'✔ Spun — play again for another'","'NEXT SPIN: NEXT RUN'")
+r("gb2.textContent='🎡 Spin used'","gb2.textContent='Spin used'")
+r("g2.textContent='🎡 Spin & Win'","g2.textContent='Spin & Win'")
+r("gb.textContent='🎡 Spin & Win';","gb.textContent='Spin & Win';")
+r("g1.innerHTML='▶ Watch ad &amp; spin';","g1.innerHTML='WATCH AD &amp; SPIN';")
+r('id="spinGo">▶ Watch ad &amp; spin<','id="spinGo">WATCH AD &amp; SPIN<')
+r("panel.style.display='flex'; }\n  // also offer","panel.style.display='flex'; if(window.hhSpinOpen)hhSpinOpen(); }\n  // also offer")
+i=s.rindex('</html>'); s=s[:i]+open('wheel.js',encoding='utf-8').read()+s[i:]
+r("document.getElementById('startBtn').onclick=()=>{","document.getElementById('startBtn').onclick=()=>{if(window.hhMaps&&!hhMaps.ready())return hhMaps.open();")
+# real steering (drive.js): no more jumps from lane to lane
+r("function move(d){if(!running||paused||slipTimer>0)return;playerLane=Math.max(minLane,Math.min(maxLane,playerLane+d));playerX=LANES[playerLane]}","")
+r("if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')move(-1);if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')move(1)","")
+r("{playerLane=Math.max(minLane,Math.min(maxLane,playerLane+(Math.random()<.5?-1:1)));playerX=LANES[playerLane];slipTimer=.6}"," hhSlip();")
+r("<o.userData.halfW+.55&&Math","<o.userData.halfW+.50&&Math")
+r("'coin'?.85+magnetLevel*.55:.85)","'coin'?1.05+magnetLevel*.55:1.05)")
+r(" attach('hhSteerLeft',-1);attach('hhSteerRight',1);\n","")
+# maps (maps.js + the seasons in world.js). map pictures: maps.json
+r("const earn=Math.floor(fresh*(1+cashLevel*.10));","const mapB=window.hhMaps?hhMaps.bonus():0,earn=Math.floor(fresh*(1+cashLevel*.10)*(1+mapB));")
+r("' 💰 coins earned</small>'","' 💰 coins earned'+(mapB?' ('+hhMaps.name()+' +'+mapB*100+'%)':'')+'</small>'")
+i=s.rindex('</html>'); s=s[:i]+open('maps.js',encoding='utf-8').read().replace('__MAPPICS__',open('maps.json').read())+s[i:]
+# every map has its own song (song/make.py writes them)
+import base64 as b64s
+i=s.rindex('</html>'); s=s[:i]+''.join('<script type="text/plain" id="hhSong_'+k+'">'+b64s.b64encode(open('song/'+k+'.mp3','rb').read()).decode()+'</script>\n' for k in ('summer','fall','snow','desert','neon'))+s[i:]
+# loading screen (loading.html): first thing on the page, hides the old menu while the file loads
+LS="""<style>
+html{background:#0d1229!important}html:not(.hhReady) body{background:#0d1229!important}
+html:not(.hhReady) body>*:not(#hhLoad){visibility:hidden!important}
+#hhLoad{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;margin:0;background:radial-gradient(circle at 50% 42%,#2a3672 0,#141b3d 46%,#0a0e22 100%);touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .35s}
+#hhLoad.bye{opacity:0;pointer-events:none}#hhLoad svg{display:block;width:min(74vw,460px,110vh);height:auto;filter:drop-shadow(0 12px 20px rgba(0,0,0,.45))}
+#hhLoadBar{width:min(52vw,280px);height:10px;border-radius:10px;background:rgba(255,255,255,.14);overflow:hidden}#hhLoadBar i{display:block;width:40%;height:100%;border-radius:10px;background:linear-gradient(90deg,#ff7a17,#ffd23a);animation:hhLd 1.1s ease-in-out infinite alternate;will-change:transform}
+@keyframes hhLd{from{transform:translateX(-10%)}to{transform:translateX(160%)}}#hhLoad p{margin:-8px 0 0;font:italic 800 17px/1 'Arial Narrow',Arial,sans-serif;letter-spacing:.3em;color:#ffd45c}
+</style>
+"""
+i=s.index('<style'); s=s[:i]+LS+s[i:]
+i=s.index('<body>')+6; assert i<s.index('<div'); logo=open('logo.svg').read().replace('id="hhLogo"','id="hhLoadLogo"').replace('lgA','ldA').replace('lgB','ldB').replace('lgC','ldC')
+s=s[:i]+open('loading.html',encoding='utf-8').read().replace('__LOGO__',logo)+s[i:]
+# three.js r128 goes inside the file, so the game works without internet (last step, so no other patch can touch it)
+T=open('three.min.js',encoding='utf-8',newline='').read(); assert '</script' not in T.lower()
+r('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>','<script>'+T+'</script>')
 open('Highway_Hustle.html','w',encoding='utf-8',newline='').write(s)

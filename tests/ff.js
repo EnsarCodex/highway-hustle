@@ -19,4 +19,4 @@ const vis=(p,s)=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return'M
 const R=(k,v)=>console.log(k,'=>',typeof v==='string'?v:JSON.stringify(v));
 
 const p=await mk(1210,620,false);
-console.log(process.argv[2],await p.evaluate(()=>{startBtn.click();__step(3);endGame=()=>{};const gl=renderer.getContext(),px=new Uint8Array(4),rd=()=>gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);thr=1;__step(100);__draw=true;__step(2);rd();let a=Date.now();for(let i=0;i<25;i++){hasShield=false;__step(1);rd()}return 'one full frame: '+Math.round((Date.now()-a)/25)+' ms'}));await b.close();})();
+console.log(process.argv[2],await p.evaluate(()=>{startBtn.click();mpGo.click();__step(3);endGame=()=>{};const gl=renderer.getContext(),px=new Uint8Array(4),rd=()=>gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);thr=1;__step(100);__draw=true;__step(2);rd();let a=Date.now();for(let i=0;i<25;i++){hasShield=false;__step(1);rd()}return 'one full frame: '+Math.round((Date.now()-a)/25)+' ms'}));await b.close();})();

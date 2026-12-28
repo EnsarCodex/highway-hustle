@@ -22,7 +22,7 @@ const R=(k,v)=>console.log(k,'=>',typeof v==='string'?v:JSON.stringify(v));
 const p=await mk(1210,620,false);
 const say=async(n,ms=1200)=>{await p.waitForTimeout(ms);console.log(n,await p.evaluate(()=>lvl()))};
 await p.touchscreen.tap(500,40);await say('home',3500);
-await p.evaluate(()=>{startBtn.click();spawnObstacle=()=>{};spawnPower=()=>{};__step(3);obstacles.forEach(o=>scene.remove(o));obstacles.length=0;window.VV=.5;setInterval(()=>{vfrac=VV;thr=1},5)});
+await p.evaluate(()=>{startBtn.click();mpGo.click();spawnObstacle=()=>{};spawnPower=()=>{};__step(3);obstacles.forEach(o=>scene.remove(o));obstacles.length=0;window.VV=.5;setInterval(()=>{vfrac=VV;thr=1},5)});
 await say('driving, verse',8000);await p.evaluate(()=>{VV=1});await say('top speed',6000);await say('chorus (33s+)',18000);await p.evaluate(()=>{VV=.6});await say('driving in chorus',2500);
 await p.evaluate(()=>pauseGame());await say('paused',1500);await p.evaluate(()=>resumeGame());await say('resumed',1500);
 await p.evaluate(()=>muteBtn.click());await say('muted',1500);await p.evaluate(()=>muteBtn.click());await say('unmuted',1500);

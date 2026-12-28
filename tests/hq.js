@@ -27,9 +27,9 @@ for(const m of ['leaderboards','achievements','settings']){await p.tap('[data-me
 await p.tap('#hmSound');console.log('sound btn',await p.evaluate(()=>soundEnabled));await p.tap('#hmSound');
 await p.tap('#hmCar');await p.evaluate(()=>__step(5));console.log('car -> garage',await st());await p.tap('#gxBack');await p.evaluate(()=>__step(5));console.log('back',await st());
 await p.evaluate(()=>{carType='coupe';hhSwapPlayer('coupe');__step(20)});console.log('name',await p.evaluate(()=>hmCar.textContent));
-await p.tap('#startBtn');for(const [i,n] of [[0,4],[1,14],[2,18],[3,40]]){await p.evaluate(n=>__step(n),n);await shot(p,'q_go'+i)}
+await p.tap('#startBtn');await p.waitForTimeout(420);await p.tap('#mpGo');for(const [i,n] of [[0,4],[1,14],[2,18],[3,40]]){await p.evaluate(n=>__step(n),n);await shot(p,'q_go'+i)}
 console.log('playing',await st(),await p.evaluate(()=>[running,score.toFixed(1),obstacles.length,camera.fov.toFixed(1)]));
 await p.evaluate(()=>{endGame()});await p.tap('#gameoverHomeBtn');await p.evaluate(()=>__step(30));console.log('home again',await st(),await p.evaluate(()=>obstacles.length));await shot(p,'q_home2');
-await p.tap('#startBtn');await p.evaluate(()=>__step(10));await p.evaluate(()=>pauseBtn.click());await p.tap('#quitHomeBtn');await p.evaluate(()=>__step(10));console.log('quit from pause',await st());
-console.log('leaks',await p.evaluate(()=>{const a=player.parent.children.length;for(let i=0;i<10;i++){startBtn.click();__step(5);quitToHome();__step(5)}return a+' '+player.parent.children.length}),errs());
+await p.tap('#startBtn');await p.waitForTimeout(420);await p.tap('#mpGo');await p.evaluate(()=>__step(10));await p.evaluate(()=>pauseBtn.click());await p.tap('#quitHomeBtn');await p.evaluate(()=>__step(10));console.log('quit from pause',await st());
+console.log('leaks',await p.evaluate(()=>{const a=player.parent.children.length;for(let i=0;i<10;i++){startBtn.click();mpGo.click();__step(5);quitToHome();__step(5)}return a+' '+player.parent.children.length}),errs());
 await b.close();})().catch(e=>{console.error(e);process.exit(1)});

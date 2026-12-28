@@ -1,0 +1,20 @@
+// real time, real touches, no internet
+const {chromium}=require('/home/claude/npm/node_modules/playwright');
+(async()=>{const [,,file,w,h,tag]=process.argv;const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
+const c=await b.newContext({viewport:{width:+w,height:+h},hasTouch:true,isMobile:true});await c.setOffline(true);const p=await c.newPage();const logs=[];p.on('pageerror',e=>logs.push('ERR '+e.message.slice(0,250)));p.on('console',m=>{if(m.type()=='error')logs.push(m.text().slice(0,200))});
+await p.addInitScript(()=>localStorage.setItem('hhGraphics','low'));
+await p.goto('file://'+file);await p.waitForTimeout(2500);const q=f=>p.evaluate(f);
+await q(()=>{startBtn.click();mpGo.click();window._eg=endGame;endGame=()=>{}});await p.waitForTimeout(2500);
+const mid=s=>p.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,t=document.elementFromPoint(x,y);return{x,y,w:Math.round(r.width),h:Math.round(r.height),hit:!!(t&&t.closest(s))}},s);
+for(const s of ['#hhSteerLeft','#hhSteerRight','#hhNos','#hhGas','#hhBrake','#hhHorn','#hhHowToPlayBtn','#muteBtn','#hhView','#pauseBtn'])console.log(s,JSON.stringify(await mid(s)));
+const cdp=await c.newCDPSession(p),g=await mid('#hhGas'),l=await mid('#hhSteerLeft'),br=await mid('#hhBrake');const T=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map((o,i)=>({x:o.x,y:o.y,id:i}))});
+await T('touchStart',[g]);await p.waitForTimeout(1500);const L0=await q(()=>playerLane);await T('touchStart',[g,l]);await p.waitForTimeout(400);console.log('gas+left: thr',await q(()=>thr),'lane',L0,'->',await q(()=>playerLane));
+await T('touchEnd',[]);await p.waitForTimeout(200);console.log('released thr',await q(()=>thr),'vfrac',await q(()=>vfrac.toFixed(2)));
+{const nb=await mid('#hhNos');await q(()=>hhNos.set(1));await T('touchStart',[g]);await T('touchStart',[g,nb]);await p.waitForTimeout(700);console.log('gas+NOS: on',await q(()=>hhNos.on()+' thr '+thr+' tank '+hhNos.get().toFixed(2)));await T('touchEnd',[]);await p.waitForTimeout(300);console.log('let go: on',await q(()=>hhNos.on()+' tank '+hhNos.get().toFixed(2)))}await T('touchStart',[br]);await p.waitForTimeout(700);console.log('brake',await q(()=>brk+' '+vfrac.toFixed(2)));await T('touchEnd',[]);
+const tap=async s=>{const m=await mid(s);await p.touchscreen.tap(m.x,m.y);await p.waitForTimeout(700)};
+await tap('#muteBtn');console.log('sound',await q(()=>soundEnabled+' '+muteBtn.className));await tap('#muteBtn');console.log('sound',await q(()=>soundEnabled+' '+muteBtn.className));
+await tap('#hhView');console.log('view',await q(()=>hhView()));await tap('#hhView');console.log('view',await q(()=>hhView()));await tap('#hhHorn');console.log('horn msg',await q(()=>document.getElementById('hhToast').textContent));
+await tap('#hhHowToPlayBtn');console.log('help paused',await q(()=>paused));await q(()=>document.getElementById('hhHowToPlayClose').click());await p.waitForTimeout(300);console.log('back',await q(()=>paused));
+await tap('#pauseBtn');console.log('pause',await q(()=>paused+' '+getComputedStyle(hhHud).display));await p.screenshot({path:'/home/claude/shots/'+tag+'_pause.jpg',type:'jpeg',quality:85,timeout:90000});
+await tap('#resumeBtn');await q(()=>{endGame=_eg;endGame()});await p.waitForTimeout(1500);console.log('crash',await q(()=>gameover.style.display+' hud '+getComputedStyle(hhHud).display));await p.screenshot({path:'/home/claude/shots/'+tag+'_crash.jpg',type:'jpeg',quality:85,timeout:90000});
+await tap('#restart');console.log('again',await q(()=>running+' hud '+getComputedStyle(hhHud).display));await q(()=>quitToHome());await p.waitForTimeout(1200);console.log('home hud',await q(()=>getComputedStyle(hhHud).display));console.log(logs.join('\n')||'no errors');await b.close()})().catch(e=>{console.error(e);process.exit(1)});

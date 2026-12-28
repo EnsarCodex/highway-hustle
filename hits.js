@@ -28,6 +28,7 @@
  var passing=[];
  function keep(o){ world.add(o); passing.push(o); }
  function pop(txt,col){ var v=player.localToWorld(new T.Vector3(0,0,2.1)).project(camera),e=document.createElement('div'); e.className='hhPop'; e.textContent=txt; e.style.color=col; e.style.left=(v.x+1)/2*innerWidth+'px'; e.style.top=Math.max(130,(1-v.y)/2*innerHeight)+'px'; document.body.appendChild(e); setTimeout(function(){ e.remove(); },1100); }
+ window.hhPop=pop;
  function sound(kind){ if(window.hhPlayHit)hhPlayHit(kind); }
  window.hhHit=function(o,lost){                                    // called once when the car touches a pothole or oil
    var k=o.userData.type,x=player.position.x,y=player.position.y,i; if(k!=='hole'&&k!=='oil')return; keep(o); sound(k);
@@ -36,6 +37,8 @@
    if(k==='hole'){ for(i=0;i<20;i++)bit(o.position.x+rnd(-.5,.5),y+rnd(.6,1.4),.1,[0x8b8f99,0xa7abb4,0x9a8263][i%3],false,rnd(.09,.20),rnd(-3.8,3.8),rnd(-1,5),rnd(3,6.5)); for(i=0;i<9;i++)puff(o.position.x+rnd(-.6,.6),y+rnd(.3,1.3),0xd8c8a8,rnd(1.5,2.6),.8); pop(lost>0?'BUMP! −'+lost:'BUMP!','#ff6a55'); }
    else{ for(i=0;i<18;i++)bit(x+rnd(-.7,.7),y+rnd(-.6,1.3),.12,[0x15121f,0x3b1d78,0x0f6f8f,0x15121f][i%4],true,rnd(.05,.12),rnd(-4,4),rnd(-1,4),rnd(2.4,5.2)); pop('SLIP!','#c79bff'); }
  };
+ var sparkM=new T.MeshBasicMaterial({color:0xffc84a}),lastS=0; window.hhScrape=function(s,k){ var p=player.position,i,t=performance.now(),n=Math.round(4+k*10); for(i=0;i<n;i++){ bit(p.x+s*.58,p.y+rnd(-.9,.9),rnd(.35,.75),0x5b5e66,false,rnd(.022,.05),-s*rnd(.5,4.5),rnd(-3,2),rnd(1,4.5)); }
+   bits.forEach(function(q){ if(q.t===0)q.m.material=sparkM; }); if(k>.5){ window.hhJolt=.10*k; setTimeout(function(){ if(!fx)window.hhJolt=0; },90); } if(t-lastS>(k>.4?160:240)){ lastS=t; if(window.hhPlayHit)hhPlayHit(k>.4?'rail':'scrape'); } };
  window.hhFxOn=function(){ return !!fx; };
  function rest(){ fx=null; lastW=null; window.hhJolt=0; player.rotation.set(0,0,0); player.position.z=0; }
  function clear(){ rest(); bits.concat(puffs).forEach(function(p){ p.t=p.life; p.m.visible=false; }); marks.forEach(function(q){ q.t=9; q.m.visible=false; }); passing.forEach(function(o){ world.remove(o); }); passing=[]; }

@@ -30,8 +30,8 @@
      U.m.value=rt.main.texture; U.b1.value=rt.a.texture; U.b2.value=rt.c.texture; U.b3.value=rt.e.texture; U.rays.value=rt.r.texture; U.t.value=(U.t.value+7.13)%97; pass(co,null); R.autoClear=ac; } };
   return F; };
  // a soft cone of light in the air. top and bottom size, height; brighter near the lamp, soft at the sides
- window.hhCone=function(r0,r1,h,col,k,fade){ var g=new T.CylinderGeometry(r0,r1,h,28,1,true); g.translate(0,-h/2,0); var m=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{col:{value:new T.Color(col)},k:{value:k},h:{value:h},fd:{value:fade||1.6},nr:{value:7}},
+ window.hhCone=function(r0,r1,h,col,k,fade){ var g=new T.CylinderGeometry(r0,r1,h,28,1,true); g.translate(0,-h/2,0); var m=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{col:{value:new T.Color(col)},k:{value:k},h:{value:h},fd:{value:fade||1.6},nr:{value:7},fr:{value:1e4}},
    vertexShader:'varying float y;varying vec3 n,v,v0;uniform float h;void main(){y=-position.y/h;mat4 M=modelMatrix;\n#ifdef USE_INSTANCING\nM=modelMatrix*instanceMatrix;\n#endif\nvec4 w=M*vec4(position,1.);n=normalize(mat3(M)*normal);v0=cameraPosition-w.xyz;v=normalize(v0);gl_Position=projectionMatrix*viewMatrix*w;}',
-   fragmentShader:'varying float y;varying vec3 n,v,v0;uniform vec3 col;uniform float k,fd,nr;void main(){float e=abs(dot(normalize(n),normalize(v)));float a=pow(e,2.2)*pow(max(1.-y,0.),fd)*smoothstep(0.,.03,y)*smoothstep(nr,nr*2.6,length(v0))*k;gl_FragColor=vec4(col,a);}'}); return {geo:g,mat:m}; };
+   fragmentShader:'varying float y;varying vec3 n,v,v0;uniform vec3 col;uniform float k,fd,nr,fr;void main(){float e=abs(dot(normalize(n),normalize(v)));float a=pow(e,2.2)*pow(max(1.-y,0.),fd)*smoothstep(0.,.03,y)*smoothstep(nr,nr*2.6,length(v0))*(1.-smoothstep(fr*.35,fr,length(v0)))*k;gl_FragColor=vec4(col,a);}'}); return {geo:g,mat:m}; };
 })();
 </script>

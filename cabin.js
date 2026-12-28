@@ -66,7 +66,9 @@
       if(ST.back){ var yb2=ySeat-.30; [-.175,.175].forEach(function(x){ seat(x,yb2+.02,{low:1,w:.26,rec:.34}); }); }
       /* middle: console, gear stick, hand brake, cup */
       var yc=(ySeat+yD)/2+.02,zc=fl+.10; box(I,.095,yD-ySeat+.22,.12,ST.d,0,yc-.03,zc-.02,0,0,0,.02); box(I,.075,.20,.012,k==='hyper'?0x2a2e36:MG?0x8a4b22:0x34383f,0,yc+.03,zc+.043,0,0,0,.005);
-      bar(I,[[0,yc+.06,zc+.04],[0,yc+.045,zc+.125]],0xc3c8cf,.0065); I.add(new THREE.SphereGeometry(.019,14,10),MG?0xf4f1e8:ST.a,0,yc+.043,zc+.135); bar(I,[[.028,yc-.13,zc+.05],[.028,yc-.035,zc+.095]],RL?0xe0392b:0x202329,RL?.010:.0085);
+      var gl=Math.max(.095,zD-(HV?.012:RL?.022:.075)-(zc+.04)),gf=(gl-.095)*(HV||RL?.80:.55),GS=new Merge(); bar(GS,[[0,0,0],[0,gf*.5,gl*.55],[0,gf-.015,gl-.010]],0xc3c8cf,gl>.12?.0080:.0065); GS.add(new THREE.SphereGeometry(.019,14,10),MG?0xf4f1e8:ST.a,0,gf-.017,gl);      // tall cars have a longer stick
+       SG.dStick=GS.geo(); cyl(I,.020,.030,.020,0x17181b,0,yc+.06,zc+.052,0,0,0,14);      // the gear stick is its own piece, so it can move
+       bar(I,[[.028,yc-.13,zc+.05],[.028,yc-.035,zc+.095]],RL?0xe0392b:0x202329,RL?.010:.0085);
       if(HV||k==='racer'||CP)cyl(I,.021,.017,.055,0xf3efe6,-.016,yc-.055,zc+.07,0,0,0,14);
       /* mirror under the roof, visors, pedals */
       var ym=ST.y+.055; box(I,.105,.014,.034,0x15161a,0,ym,cH(ym)-.050,-.25,0,0,.012); box(I,.092,.004,.024,0xaebfd0,0,ym-.0085,cH(ym)-.050,-.25,0,0,.002); bar(I,[[0,ym+.004,cH(ym)-.035],[0,ym+.012,cH(ym)-.012]],0x15161a,.005);
@@ -89,15 +91,49 @@
         egg(Hd,.070,.076,.086,SK,0,0,0); egg(Hd,.054,.052,.050,SK,0,.014,-.044); egg(Hd,.012,.017,.015,SK2,0,.077,-.010); [-1,1].forEach(function(s){ egg(Hd,.013,.017,.022,SK2,s*.070,-.004,-.004); egg(Hd,.0165,.0085,.0150,0xffffff,s*.027,.0655,.012,0,0,-s*.25); egg(Hd,.0085,.0045,.0095,0x4a2f1c,s*.0265,.0735,.0115,0,0,-s*.2,10); egg(Hd,.0045,.0025,.0050,0x0c0c0e,s*.0265,.0772,.0118,0,0,-s*.2,8); egg(Hd,.0018,.0012,.0020,0xffffff,s*.0265+.003,.0795,.0150,0,0,0,6); box(Hd,.030,.007,.0065,HR,s*.028,.0705,.033,.15,s*.16,-s*.34,.003); });
         (function(){ var c=new THREE.CatmullRomCurve3([[-.021,.0645,-.041],[-.010,.0690,-.0465],[0,.0700,-.048],[.010,.0690,-.0465],[.021,.0645,-.041]].map(function(q){ return new THREE.Vector3(q[0],q[1],q[2]); })); Hd.add(new THREE.TubeGeometry(c,10,.0028,5),0x8c4a3c); })();
         (function(){ var g=new THREE.SphereGeometry(1,24,14,0,PI*2,0,PI*.56); g.rotateX(PI/2); g.scale(.0765,.083,.093); g.rotateX(.42); Hd.add(g,HR,0,-.004,.004); })(); egg(Hd,.068,.045,.055,HR,0,-.040,-.006); [[-.040,.052,.058,.3],[-.014,.062,.064,.1],[.016,.062,.064,-.1],[.042,.050,.058,-.35]].forEach(function(q){ egg(Hd,.024,.022,.017,HR,q[0],q[1],q[2],-.5,0,q[3],12); }); [-1,1].forEach(function(s){ box(Hd,.007,.022,.030,HR,s*.068,.018,.004,0,0,0,.003); });
-        /* hands: part of the steering wheel, so they always hold it */
-        var hr=HY?.098:wr,ha=HY?0:.20; [-1,1].forEach(function(s){ var a=s>0?ha:PI-ha,cx=Math.cos(a)*hr,cy=Math.sin(a)*hr; egg(SW,.024*sc,.033*sc,.023*sc,SK,cx+s*.005,cy,.012*sc,0,0,a-PI/2+PI/2); [-1.5,-.5,.5,1.5].forEach(function(f){ egg(SW,.0175*sc,.0082*sc,.0085*sc,SK2,cx-s*.008,cy+f*.0135*sc,-.006,0,s*.4,0,9); }); egg(SW,.010*sc,.020*sc,.009*sc,SK,cx-s*.014,cy+.018*sc,.012,0,0,s*.7,10); egg(SW,.022*sc,.022*sc,.018*sc,JA,cx+s*.014,cy-.006,.034*sc,0,0,0,12); });
+        /* hands: the left one is part of the steering wheel. the right one is its own piece: it holds the wheel and also changes gear */
+        var RH=new Merge(),hr=HY?.098:wr,ha=HY?0:.20; [-1,1].forEach(function(s){ var a=s>0?ha:PI-ha,on=s<0?1:0,cx=Math.cos(a)*hr*on,cy=Math.sin(a)*hr*on,HM=on?SW:RH; egg(HM,.024*sc,.033*sc,.023*sc,SK,cx+s*.005,cy,.012*sc,0,0,a-PI/2+PI/2); [-1.5,-.5,.5,1.5].forEach(function(f){ egg(HM,.0175*sc,.0082*sc,.0085*sc,SK2,cx-s*.008,cy+f*.0135*sc,-.006,0,s*.4,0,9); }); egg(HM,.010*sc,.020*sc,.009*sc,SK,cx-s*.014,cy+.018*sc,.012,0,0,s*.7,10); egg(HM,.022*sc,.022*sc,.018*sc,JA,cx+s*.014,cy-.006,.034*sc,0,0,0,12); });
         var ar=limb(.036,.029,1); ar=null;
-        SG.dBody=B.geo(); SG.dHead=Hd.geo(); SG.dWheel=SW.geo();
+        SG.dBody=B.geo(); SG.dHead=Hd.geo(); SG.dWheel=SW.geo(); SG.dHand=RH.geo();
         function arm(r1,r2,c1,c2){ var M=new Merge(),g=limb(1,1,1,12); M.add(g,0xffffff); return M; }
         function sleeve(r1,r2,c){ var g=limb(r1*sc,r2*sc,.15*sc,14),M=new Merge(); M.add(g,c); return M.geo(); }
         SG.dArm=sleeve(.038,.031,JK); SG.dFore=sleeve(.031,.024,JK);
-        SG.drv={x:x,head:[x,hy+.012,hz],sc:sc,sh:[.100*sc,hy+.006,sh-.004],len:.15*sc,wheel:[xd,wy,wz],tilt:wa,hr:hr,ha:ha,eye:[xd,ySeat-.085,Math.max(wz+wr*.95+.045,Math.min(cH(ySeat-.085)-.050,cH(ST.y)-.30*(ST.y-ySeat+.085)))],mir:[0,ym-.0125,cH(ym)-.050],dash:[xd,yD-.030,zD+(HY?.124:.070)],gw:HY||CP?1:0};
+        SG.drv={stick:[0,yc+.06,zc+.04],knob:[0,gf-.017,gl],x:x,head:[x,hy+.012,hz],sc:sc,sh:[.100*sc,hy+.006,sh-.004],len:.15*sc,wheel:[xd,wy,wz],tilt:wa,hr:hr,ha:ha,eye:[xd,ySeat-.085,Math.max(wz+wr*.95+.045,Math.min(cH(ySeat-.085)-.050,cH(ST.y)-.30*(ST.y-ySeat+.085)))],mir:[0,ym-.0125,cH(ym)-.050],dash:[xd,yD-.030,zD+(HY?.124:.070)],gw:HY||CP?1:0};
       })();
+      /* ---- ONLY FROM INSIDE: tall door panels up to the window, rubber seals around every window, and wipers ---- */
+      (function(){ var O=new Merge(),Z=new Merge(),kO=MG?.30:HY?.24:CP||HV?0:RL?.10:.30,zO=MG?.640:HY?.530:.555,ey=SG.drv.eye[2],EDGE=0x0b0c0e,CH=0xc4cad2,MET=0x4b5058,s,DK2=new THREE.Color(ST.d).lerp(new THREE.Color(0xffffff),.10).getHex(),DS=new THREE.Color(ST.s).lerp(new THREE.Color(0xffffff),HV||MG?.04:.16).getHex();
+        function shell(y,zd){ var z=(zd+zO*kO)/(1+kO),t,e; for(t=0;t<.7;t+=.01){ e=cabAt(y,t); if(e[1]>=z)return e[0]; } return cT(y); }
+        function belt(y){ var u=Math.max(0,Math.min(1,(yD+.10-y)/(yD+.10-(ySeat+.10)))); u=u*u*(3-2*u); return top(y)+(ey-top(y))*(.20+.25*u)+.004; }
+        var ya=Math.max(y0+.01,ySeat-.13),yb=yD+.055,N2=16;
+        function row(s,list){ var R=[],i; for(i=0;i<=N2;i++){ var y=ya+(yb-ya)*i/N2,zb=belt(y),w=Math.min(shell(y,zb)-.012,inner(y)+.01); R.push(list(y,zb,w).map(function(q){ return [s*(w-q[0]),y,q[1]]; })); } return R; }
+        [-1,1].forEach(function(s){ var hgt;
+          grid(O,DK2,row(s,function(y,z,w){ return [[-.004,z-.004],[.004,z+.010],[.016,z+.014],[.032,z+.010],[.041,z-.004],[.043,z-.022],[.036,z-.040]]; }));                      // soft top
+          grid(O,CH,row(s,function(y,z,w){ return [[.036,z-.040],[.0385,z-.0425],[.0365,z-.046],[.033,z-.0465]]; }));                                                          // metal line
+          grid(O,DS,row(s,function(y,z,w){ var m=z-.046,l=Math.max(.030,(m-fl)*.34); return [[.034,m],[.041,m-l*.35],[.040,m-l*.75],[.034,m-l]]; }));                      // seat-color panel
+          grid(O,DK2,row(s,function(y,z,w){ var m=z-.046,l=Math.max(.030,(m-fl)*.34),q=m-l,f=Math.max(0,Math.min(1,(yD-.01-y)/.05))*Math.min(1,(y-ya)/.04); return [[.034,q],[.050+.050*f,q-.004],[.056+.052*f,q-.013],[.052+.046*f,q-.026],[.044,q-.036],[.046,fl+.030],[.060,fl+.010],[.066,fl]]; }));      // armrest and lower door
+          grid(O,ST.a,row(s,function(y,z,w){ var m=z-.046,l=Math.max(.030,(m-fl)*.34),q=m-l,f=Math.max(0,Math.min(1,(yD-.01-y)/.05))*Math.min(1,(y-ya)/.04); return [[.0545+.0525*f,q-.0125],[.0565+.053*f,q-.0155],[.0545+.0505*f,q-.0185]]; }));      // stitched line on the armrest
+          function at(y,d,dz){ var zb=belt(y),w=Math.min(shell(y,zb)-.012,inner(y)+.01); return [s*(w-d),y,zb+dz]; }
+          var hy2=yD-.075,h1=at(hy2+.030,.048,-.070),h2=at(hy2-.020,.056,-.068),h3=at(hy2-.045,.050,-.071); box(O,.010,.095,.030,EDGE,at(hy2,.042,-.070)[0],hy2,at(hy2,.042,-.070)[2],0,0,0,.004); bar(O,[h1,h2,h3],CH,.0058);                 // door handle
+          var m0=belt(yD-.13)-.046,l0=Math.max(.030,(m0-fl)*.34),q0=m0-l0; for(var b=0;b<3;b++){ var p=at(yD-.10-b*.030,.074,0); box(O,.024,.020,.007,b?0x2c3036:0x3a4048,p[0],p[1],q0+.0005,0,0,0,.003); box(O,.012,.004,.003,CH,p[0],p[1]+.002,q0+.005,0,0,0,.001); }      // window buttons
+          var sp=at(yD-.055,.047,0),sg=new THREE.CylinderGeometry(.036,.036,.006,22); sg.rotateZ(PI/2); O.add(sg,MET,sp[0],sp[1],fl+.055); var sq=new THREE.CylinderGeometry(.029,.029,.010,22); sq.rotateZ(PI/2); O.add(sq,EDGE,sp[0],sp[1],fl+.055); var st=new THREE.TorusGeometry(.031,.0022,6,22); st.rotateY(PI/2); O.add(st,ST.a,sp[0]-s*.004,sp[1],fl+.055);      // speaker
+        });
+        /* seals: find the free edges of the glass and lay a black rubber line on them */
+        (function(){ var ix=SG.glass.index.array,P=SG.glass.attributes.position,E2={},i,k,a2,b2,q; for(i=0;i<ix.length;i+=3)for(k=0;k<3;k++){ a2=ix[i+k]; b2=ix[i+(k+1)%3]; q=a2<b2?a2+'_'+b2:b2+'_'+a2; E2[q]=(E2[q]||0)+1; }
+          var A=new THREE.Vector3(),B=new THREE.Vector3(),D2=new THREE.Vector3(); for(q in E2)if(E2[q]===1){ var u=q.split('_'); A.fromBufferAttribute(P,+u[0]); B.fromBufferAttribute(P,+u[1]); D2.copy(B).sub(A); var ln=D2.length(); if(ln<.001)continue; var g=new THREE.CylinderGeometry(.0062,.0062,ln+.006,6); g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),D2.normalize()))); Z.add(g,EDGE,(A.x+B.x)/2,(A.y+B.y)/2,(A.z+B.z)/2); } })();
+        /* where the windscreen starts and ends */
+        var yTop=9,yBot=-9; (function(){ var P=SG.glass.attributes.position,ix=SG.glass.index.array,i; for(i=0;i<ix.length;i++){ var y=P.getY(ix[i]),x=Math.abs(P.getX(ix[i])); if(x<.12&&y>.0){ yTop=Math.min(yTop,y); yBot=Math.max(yBot,y); } } if(CP)yTop=.12; })();
+        function skin(x,y){ for(var t=1;t>.3;t-=.01){ var e=cabAt(y,t); if(e[0]>=Math.abs(x))return e[1]; } return top(y); }
+        /* COWL: the black strip where the windscreen meets the bonnet. it follows the foot of the glass from door to door, so every pillar ends on it */
+        (function(){ function shown(x,y){ return skin(x,y)*(1+kO)-zO*kO; } function wide(y){ return cabAt(y,0)[0]; }
+          function foot(x){ for(var y=yF+.10;y>yD-.10;y-=.004){ if(wide(y)>=Math.abs(x)&&y<=cy[cy.length-1]&&shown(x,y)>skinZ(y,Math.abs(x))+.004)return y; } return yD-.10; }
+          var X0=0,F=[],n3=30,q; for(X0=.60;X0>.2&&foot(X0)<=yD+.02;X0-=.004); for(q=0;q<=n3;q++){ var u=-1+2*q/n3,x=X0*(u<0?-1:1)*(1-Math.pow(1-Math.abs(u),1.35)); F.push([x,foot(x)]); }
+          for(var pass=0;pass<3;pass++){ var G2=F.map(function(p,k){ return k&&k<n3?[p[0],(F[k-1][1]+p[1]*2+F[k+1][1])/4]:p; }); F=G2; }
+          F.unshift([-X0-.012,yD+.012]); F.push([X0+.012,yD+.012]);
+          var R=[],W2=[[HY?-.125:-.105,-.004],[HY?-.100:-.080,HY?.016:.012],[-.030,.020],[.010,.021],[.034,.014],[.042,-.004]]; F.forEach(function(p,k){ var a=F[Math.max(0,k-1)],b=F[Math.min(F.length-1,k+1)],tx=b[0]-a[0],ty=b[1]-a[1],l=Math.hypot(tx,ty)||1,nx=-ty/l,ny=tx/l; R.push(W2.map(function(o){ var x=p[0]+nx*o[0],y=p[1]+ny*o[0],xa=Math.min(Math.abs(x),cB(Math.min(y,1.1))-.004); return [x,y,skinZ(y,xa)+o[1]]; })); });
+          grid(O,0x15171b,R); [.30,.62].forEach(function(v){ var L3=R.slice(2,-2).map(function(r){ var a=r[2],b=r[3]; return [a[0]+(b[0]-a[0])*v,a[1]+(b[1]-a[1])*v,Math.max(a[2],b[2])+.0012]; }); bar(O,L3,0x2a2e34,.0016); });      // two thin lines, like air slots
+          function onGlass(x,h){ var y=foot(x)-.016-h*.35; return [x,y,Math.max(skinZ(y,Math.abs(x))+.026,shown(x,y)+.006)+h*.2]; }
+          [[-.29,-.01],[.02,.30]].forEach(function(w){ var P2=[],k; for(k=0;k<=8;k++){ var x=w[0]+(w[1]-w[0])*k/8; P2.push(onGlass(x,.012+.010*k/8)); } bar(O,P2,EDGE,.0045); var m=P2[4],f=[w[0]-.01,foot(w[0]-.01)+.012]; bar(O,[[f[0],f[1],skinZ(f[1],Math.abs(f[0]))+.026],[(f[0]+m[0])/2,(f[1]+m[1])/2,(skinZ(f[1],Math.abs(f[0]))+.030+m[2]+.006)/2],[m[0],m[1],m[2]+.004]],0x2b2f35,.0050); cyl(O,.011,.012,.014,0x2b2f35,f[0],f[1],skinZ(f[1],Math.abs(f[0]))+.026,0,0,0,12); }); })();
+        SG.door=O.geo(); SG.seal=Z.geo(); SG.win=[yTop,yBot]; })();
       SG.inside=I.geo(); SG.inglow=L.geo();
       [SG.top,SG.skin].forEach(function(g){ var ix=g.index.array,P=g.attributes.position,o=[],a; function inn(v){ var y=P.getY(v); return y>=SG.cut.y0&&y<=SG.cut.y1&&P.getZ(v)>top(y)-.09&&Math.abs(P.getX(v))<cB(y)-SG.cut.q; } for(a=0;a<ix.length;a+=3)if(!(inn(ix[a])&&inn(ix[a+1])&&inn(ix[a+2])))o.push(ix[a],ix[a+1],ix[a+2]); g.setIndex(o); });      // open the painted lid under the cabin
     })();

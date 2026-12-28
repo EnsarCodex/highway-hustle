@@ -25,12 +25,12 @@ await P.tap('[data-menu="settings"]');await P.waitForTimeout(300);await shot(P,'
 for(const k of ['low','medium','high']){await P.tap('.hmSeg [data-g="'+k+'"]');await P.waitForTimeout(100);console.log(k,await q(()=>hhWorld.lite()+' dpr '+renderer.getPixelRatio()+' saved '+localStorage.getItem('hhGraphics')+' sel '+document.querySelector('.hmSeg .sel').textContent+' | '+hmGn.textContent));if(k==='low')await shot(P,'s_low')}
 await q(()=>secondaryPanel.style.display='none');
 for(const k of ['low','medium','high']){await q(k=>{hhGraphics.set(k);__step(3)},k);await shot(P,'h_'+k)}
-await q(()=>{secondaryPanel.style.display='none';startBtn.click();__step(3);endGame=()=>{};thr=1});
+await q(()=>{secondaryPanel.style.display='none';startBtn.click();mpGo.click();__step(3);endGame=()=>{};thr=1});
 for(const g of [0,6]){await q(g=>{for(let i=0;i<120;i++){score=g*100+20;hasShield=false;__step(1)}hhWorld.set(g)},g);for(const k of ['low','medium','high']){await q(k=>hhGraphics.set(k),k);await shot(P,'r_'+g+k);console.log(g,k,await q(()=>{const gl=renderer.getContext(),px=new Uint8Array(4),rd=()=>gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);__draw=true;rd();let a=Date.now();for(let i=0;i<10;i++){renderer.render(scene,camera);rd()}__draw=false;return Math.round((Date.now()-a)/10)+' ms per picture'}))}}
 await q(()=>hhGraphics.set('low'));await P.reload();await P.waitForTimeout(700);await q(()=>__step(5));console.log('after restart',await q(()=>hhGraphics.get()+' lite '+hhWorld.lite()+' dpr '+renderer.getPixelRatio()));
 await P.tap('[data-menu="garage"]');for(const k of ['low','medium','high']){await q(k=>{hhGraphics.set(k);__step(40)},k);await shot(P,'g_'+k)}
 // player picks high: a slow phone must not change it
-console.log('high on a slow phone stays',await q(()=>{hhGraphics.set('high');gxBack.click();__step(20);startBtn.click();endGame=()=>{};for(let i=0;i<700;i++){hasShield=false;__step(1,45)}return hhGraphics.get()+hhWorld.lite()}));
+console.log('high on a slow phone stays',await q(()=>{hhGraphics.set('high');gxBack.click();__step(20);startBtn.click();mpGo.click();endGame=()=>{};for(let i=0;i<700;i++){hasShield=false;__step(1,45)}return hhGraphics.get()+hhWorld.lite()}));
 console.log(P.logs.filter(l=>!/GPU stall/.test(l)).slice(0,5).join('\n')||'no errors');
 for(const [w,h] of [[844,390],[390,844],[552,606]]){P=await mk(w,h,false);await q(()=>__step(5));await P.tap('[data-menu="settings"]');await P.waitForTimeout(300);await shot(P,'s_'+w);console.log(w,await q(()=>{const c=secondaryCard;return 'card '+c.clientHeight+' content '+c.scrollHeight+' wide ok '+(c.scrollWidth<=c.clientWidth)}))}
 await b.close();})().catch(e=>{console.error(e);process.exit(1)});

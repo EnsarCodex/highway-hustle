@@ -1,6 +1,6 @@
 # Highway Hustle: notes for the next chat
 
-Last updated: December 27, 2026. Written by Claude for Ensar's next chat in this Project.
+Last updated: December 28, 2026. Written by Claude for Ensar's next chat in this Project.
 
 ## Where things are
 
@@ -9,14 +9,14 @@ Last updated: December 27, 2026. Written by Claude for Ensar's next chat in this
   - branch `workshop`: the pieces the game is built from, plus this file
 - Play the new game: https://ensarcodex.github.io/highway-hustle/Highway_Hustle.html (updates 1 to 2 minutes after a push to main)
 - The short link https://ensarcodex.github.io/highway-hustle/ still opens the OLD game, because it uses index.html
-- Private game page in Claude: https://claude.ai/artifact/SpLBEnB4yjUDukZEXq8GDj (slug d1103ddb-b5dd-4b5f-a365-bb14c044b716). It is OLDER than GitHub: it misses the wider inside view, the speedometer fix, and the Daily Reward and music fix.
+- Private game page in Claude: https://claude.ai/artifact/SpLBEnB4yjUDukZEXq8GDj (slug d1103ddb-b5dd-4b5f-a365-bb14c044b716). It is much OLDER than GitHub: it misses everything from December 27 and 28.
 
 ## Everything we have done
 
 **Driving**
 - New camera and an easier view of the road
 - Acceleration tuned: each car has its own speed (Hyper GT 0-100 in 2.9 s, Heavy Hauler in 7.7 s)
-- Smooth lane changes, and a steering wheel that really turns
+- Steering wheel that really turns
 - Inside view with the eye button: driver's seat, speed screen, working mirror, finger steering
 - Wider view inside the cars and a fixed speedometer
 
@@ -53,6 +53,19 @@ Last updated: December 27, 2026. Written by Claude for Ensar's next chat in this
 **GitHub on December 27**
 - GitHub connected to Claude, newest game saved, README note added, building pieces saved on branch `workshop`
 
+**New on December 27 and 28**
+- The game works without internet (three.js is inside the file), and has a loading screen
+- Lower camera behind the car, modern driving screen (speed and RPM dial, big buttons), new pause and crash screens
+- Real-car steering, no lanes: hold left or right (A/D, arrows, screen buttons, or pull the wheel in the inside view), let go to drive straight. The car turns around its middle; yaw = sideways speed / maximum * 12.5 degrees; the body leans 5.5 degrees to the outside; the guard rail gives sparks and a small push back. He wants it to feel like Traffic Racer
+- 5 lanes of traffic, always one free way through, NOS button with a tank (refilled by bottles and close passes), booster lane removed
+- Damage Cost: pay coins after a crash and drive on, the price goes up each time
+- New Spin & Win wheel
+- 5 maps, chosen after PLAY, then START: Summer (free), Fall $1,500 +25% coins, Snow $4,000 +50% and a bit slippery, Desert $8,000 +75%, Neon City $15,000 double coins and always night with rain
+- Every map has its own song; the home screen keeps its first song, he loves it
+- Realistic engine and gear change sounds; the driver's hand moves the gear stick
+- Doors, windows and glass inside all cars, front window repaired
+- Traffic: drivers and passengers, 3 new kinds of motorbikes (sport, cruiser, delivery scooter), vehicles blink and change lanes
+
 ## Working with Ensar
 
 - English only, short and simple. Turkish sentences in his messages are voice-typing noise.
@@ -70,29 +83,36 @@ Last updated: December 27, 2026. Written by Claude for Ensar's next chat in this
 3. Run `python3 fix.py` in that folder. It starts from `original.html` (never edit it) and writes `Highway_Hustle.html`. Every patch checks its match count, so it stops if something does not fit.
 4. After changing a car's shape: `node gpics.js Highway_Hustle.html && python3 fix.py` (new menu pictures).
 
-Pieces: `sport.js` player cars, `cabin.js` their insides, `traffic.js` and `tin.js` traffic cars and insides, `world.js` world, road and light on it, `fx.js` glow, sun rays, colors, `drive.js` steering, inside view and mirror, `hits.js` pothole/oil/crash, `home.js` home screen, `garage_ui.js` + `room.js` + `man.js` garage and mechanic, `help.js` How to Play, `sound.js` engine, `songplay.js` + `song/song.mp3` music. `garfix.py`, `manfix.py`, `carfix.py`, `worldfix.py` put them in.
+Pieces: `sport.js` player cars, `cabin.js` their insides, `traffic.js` and `tin.js` traffic cars and insides, `world.js` world, road and light on it, `fx.js` glow, sun rays, colors, `drive.js` steering, inside view and mirror, `hits.js` pothole/oil/crash, `home.js` home screen, `garage_ui.js` + `room.js` + `man.js` garage and mechanic, `help.js` How to Play, `sound.js` engine, `songplay.js` + `song/` music, `hud.js` driving screen, pause and crash screen, `pay.js` damage cost, `wheel.js` spin wheel, `nos.js` NOS, `maps.js` + `maps.json` map menu, `people.js` people in the traffic and motorbikes, `loading.html` loading screen, `three.min.js` three.js r128. `garfix.py`, `manfix.py`, `carfix.py`, `worldfix.py` put them in.
+
+Songs: `python3 song/make.py FluidR3_GM.sf2` writes the five map songs (needs fluidsynth, ffmpeg, numpy, scipy, mido). The instruments are FluidR3 GM by Frank Wen, free MIT licence. `song/check.py` measures them.
 
 ## Tests
 
 Run from the main folder: `node tests/NAME.js Highway_Hustle.html`. They need `npm i playwright three@0.128` and Google Chrome at /usr/bin/google-chrome; some paths may need fixing.
 
 - `sb` locked frame like the Claude file preview (Daily Reward and music), `acc2` acceleration, `hq` memory leaks, `gx` garage and shop, `col` car colors, `hit` crashes, `sp` spin wheel, `wt` world, `gq` graphics setting, `fp2` + `fps6.py` inside view of all cars, `fpt` finger steering, `cmp` screenshots
+- New: `steer` real fingers and keys, `body` front and back move together, `drivebot` robots drive through the traffic (the "path" robot must have 0 crashes), `lanechange` safe lane changes, `traffic` how full the lanes are, `maps.test` map menu, `mapdrive` long drive on every map, `music` right song on every screen, `first` first tap, `pay.test`, `nos.test` (slow, up to 2 minutes), `spin`, `gear`, `snd` + `ana.py` + `rpm` sound, `cab` inside views, `pics` pictures of the maps. These need the FULL path of the html file.
 - `ov` needs up to 10 minutes. `hc` and `me3` run out of time.
 
 ## Things to know
 
-- three.js r128 is loaded from the internet, so the game does not start offline yet.
+- Traffic is placed around a planned free path (`plan` in `world.js`). Anything new on the road must respect it, or the game becomes unfair.
+- Never put a `//` note in the middle of a line of code: that broke the steering once.
+- Test game files with free coins are made only for Ensar to try things. They do not belong on GitHub.
+- Saved in the browser: `hhMap`, `hhOwnedMaps`, `hhSteerTip`.
 - The Claude file preview blocks saving. A backup memory at the top of the page keeps the game working there, but money starts over when it is closed.
 - Colors and wraps are saved per car (`hhCarLooks`), graphics in `hhGraphics`, view in `hhView`.
 - Exactly one game loop. Grass and road shaders need different cache keys. The light target needs `stencilBuffer:true`, or the Hyper GT flickers.
 - Speed: inside view costs about 30% more than outside. Medium graphics cost about 30% less than High, Low about 60% less.
-- Last build: the Daily Reward, music, acceleration, garage and spin wheel tests passed. The other tests were last run on an earlier build.
+- Last build (December 28): all tests in the list passed, except `ov`, `hc` and `me3`, which were not run.
 
 ## Ideas offered, not started
 
-1. Make the game work without internet (suggested next step, needed for Google Play)
-2. Replace old `index.html` with the new game, so the short link opens the new one
+1. Replace old `index.html` with the new game, so the short link opens the new one (ask first)
+2. Free repair once per run with a practice ad, and a slower rising damage price
 3. Fix or remove the leaderboard (old code)
 4. Real "Watch ad" on Spin & Win (it is fake now)
-5. Drivers in traffic cars; Heavy Hauler in black; more detailed materials in the garage and on cars
-6. Package it for Google Play
+5. Heavy Hauler in black; more detailed materials in the garage and on cars
+6. Rename NOS to NITRO before Google Play, because NOS is a brand name
+7. Package it for Google Play

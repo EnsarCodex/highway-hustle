@@ -1,0 +1,11 @@
+<div id="hhLoad" role="status" aria-label="Loading Highway Hustle">__LOGO__<div id="hhLoadBar"><i></i></div><p>LOADING</p></div>
+<script>
+/* LOADING SCREEN: stays on top until the new home screen has really been drawn. until then every tap and key is ignored, so nobody can start a half-loaded game */
+(function(){
+ var L=document.getElementById('hhLoad'),K=['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click','keydown','keyup'],done=false,n=0,t0=0;
+ function stop(e){ if(!e.isTrusted)return; e.stopImmediatePropagation(); if(e.cancelable&&e.type!=='touchstart')e.preventDefault(); }
+ K.forEach(function(k){ window.addEventListener(k,stop,{capture:true,passive:false}); });
+ function show(){ if(done)return; done=true; K.forEach(function(k){ window.removeEventListener(k,stop,{capture:true}); }); document.documentElement.classList.add('hhReady'); L.classList.add('bye'); setTimeout(function(){ L.remove(); },420); }
+ (function wait(){ if(done)return; if(document.readyState!=='loading'){ var t=Date.now(); t0=t0||t; if(document.body.classList.contains('hhHome')||running){ if(++n>3)return show(); } if(t-t0>15000)return show(); } requestAnimationFrame(wait); })();
+})();
+</script>

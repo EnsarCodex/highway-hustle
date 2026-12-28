@@ -32,10 +32,10 @@
       else for(n=0;n<5;n++)for(o=-1;o<2;o+=2){ a=n*1.2566+o*.13; W.add(new THREE.BoxGeometry(.024,.165*R,.026*R),c[1],X+s*.086,Math.cos(a)*.112*R,Math.sin(a)*.112*R,a+o*.07,0,0); }
       W.add(new THREE.CylinderGeometry((big?.062:.036)*R,(big?.062:.042)*R,.03,14),big?c[0]:0x8d949b,X+s*.09,0,0,0,0,Math.PI/2); });
     return AX[k]=W.geo(); }
-  function bikeWheel(){ if(AX.bike)return AX.bike; var W=new TM(),n,a; W.add(new THREE.TorusGeometry(.245,.075,10,24),0x121316,0,0,0,0,Math.PI/2,0).add(new THREE.TorusGeometry(.172,.022,8,22),0xff8a1e,0,0,0,0,Math.PI/2,0).add(new THREE.CylinderGeometry(.045,.045,.13,10),0x8d969d,0,0,0,0,0,Math.PI/2); for(n=0;n<5;n++){ a=n*1.2566; W.add(new THREE.BoxGeometry(.05,.15,.03),0xd3d8dd,0,Math.cos(a)*.10,Math.sin(a)*.10,a,0,0); } return AX.bike=W.geo(); }
 /*TIN*/
+/*PEOPLE*/
   function carGeo(kind){
-    if(TG[kind])return TG[kind];
+    if(TG[kind])return TG[kind]; SEATS=[]; WHEEL=null; LOWSEAT=1;
     var base=kind==='taxi'?'sedan':kind,q=TS[base],a=q.W[0][0],z1=q.W[q.W.length-1][0],P=new TM(),D=new TM(),Lm=new TM(),Br=new TM(),Gl=new TM(),In=new TM(),cut=null,vg=null,i,BK=0x0c0d10,GL=0x10171e;
     shape([curve(q.W),curve(q.T),curve(q.T.map(function(v){return [v[0],v[1]-q.d];})),curve(q.B),q.cH?curve(q.cH):cH,q.cH?curve(q.cB):cB,q.cH?curve(q.cT):cT,q.z||.5]);
     var ys=[],cols=[]; for(i=0;i<=30;i++){var e=i/30; ys.push(a+(z1-a)*(e-.06*Math.sin(e*Math.PI*2)));} ys[30]=z1; for(i=0;i<=14;i++)cols.push(i/14);
@@ -61,10 +61,10 @@
     if(kind==='taxi'){ Lm.add(trb(.40,.15,.10,.03),0xfff2b0,0,-.18,1.10); for(i=0;i<9;i++)D.patch(i%2?0xffffff:0x111111,-.62+i*.13,-.49+i*.13,.44,.50,1,1,.014); }
     if(kind==='pickup'){ D.add(trb(.98,.70,.03,.012),0x17191c,0,-.80,.805).add(trb(.40,.30,.18,.03),0xb98a4e,-.2,-.72,.88).add(trb(.30,.26,.24,.03),0xc99b5c,.24,-.86,.90); }
     if(kind==='suv')[-.40,.40].forEach(function(x){ D.add(trb(.03,.95,.03,.012),0xaab1b8,x,-.45,1.27); });
-    shape(RACER); return TG[kind]={paint:P.geo(),trim:D.geo(),lamps:Lm.geo(),brake:Br.geo(),glass:Gl.geo(),inside:In.geo(),arch:true,axles:axList};
+    var ppl=fillCar(In,q.cH?function(y){ return Math.min(cH(y-.05),cH(y+.03)); }:function(){ return 1.47; },kind.length+kind.charCodeAt(1)); shape(RACER); return TG[kind]={paint:P.geo(),trim:D.geo(),lamps:Lm.geo(),brake:Br.geo(),glass:Gl.geo(),inside:ppl,arch:true,axles:axList};
   }
   function bigGeo(kind){
-    if(TG[kind])return TG[kind]; var P=new TM(),D=new TM(),Lm=new TM(),Br=new TM(),Gl=new TM(),In=new TM(),BK=0x101216,GL=0x10171e,CH=0xc4cad0,i;
+    if(TG[kind])return TG[kind]; SEATS=[]; WHEEL=null; LOWSEAT=1; var P=new TM(),D=new TM(),Lm=new TM(),Br=new TM(),Gl=new TM(),In=new TM(),BK=0x101216,GL=0x10171e,CH=0xc4cad0,i;
     if(kind==='bus'){
       P.add(rings(1.56,5.35,.20,[[.39,.10],[.42,.03],[.50,0],[1.24,0]]),0xffffff).add(rings(1.56,5.35,.20,[[1.76,0],[1.82,0],[1.93,.05],[1.99,.13],[2.01,.22]],false,true),0xffffff);
       In.add(rings(1.56,5.35,.20,[[1.24,0],[1.24,.05],[.74,.05]],false,false),0x4a525c).add(rings(1.56,5.35,.20,[[.73,.05],[.74,.05]],false,true),0x3a4048).add(rings(1.56,5.35,.20,[[1.78,.05],[1.76,.05],[1.76,0]],true,false),0xb9bfc6); Gl.add(rings(1.56,5.35,.20,[[1.24,.012],[1.76,.012]]),GL);
@@ -85,29 +85,21 @@
       else{ var TR=kind==='truck2'?0xf0932b:0xf1f4f6; D.add(trb(1.56,3.60,1.72,.10),TR,0,-.80,1.52); for(i=0;i<9;i++)D.add(trb(1.585,.045,1.42,.015),kind==='truck2'?0xd97c18:0xd5dbe0,0,-2.3+i*.375,1.52); D.add(trb(1.60,3.2,.24,.04),kind==='truck2'?0xffffff:0x1f5fb8,0,-.8,1.70).add(trb(1.36,.03,1.46,.05),kind==='truck2'?0xe08520:0xe2e7eb,0,-2.605,1.50).add(trb(.02,.03,1.40,.006),0x5b646b,0,-2.622,1.50); [-.35,.35].forEach(function(x){ D.add(trb(.028,.03,1.30,.01),0x8d969d,x,-2.625,1.50).add(trb(.12,.04,.05,.015),0x5b646b,x*.55,-2.635,1.25); }); D.add(trb(.62,.02,.26,.02),kind==='truck2'?0xffffff:0x1f5fb8,0,-2.63,1.95); }
       D.add(trb(1.36,.06,.10,.03),0x3b4147,0,-2.56,.42); [-1,1].forEach(function(s){ D.add(trb(.30,.03,.34,.02),0x0b0c0e,s*.60,-2.42,.36); }); wheels4(D,.66,.33,[2.05,1.02,-1.45,-2.08]);
     }
-    return TG[kind]={paint:P.geo(),trim:D.geo(),lamps:Lm.geo(),brake:Br.geo(),glass:Gl.geo(),inside:In.geo(),axles:axList};
+    return TG[kind]={paint:P.geo(),trim:D.geo(),lamps:Lm.geo(),brake:Br.geo(),glass:Gl.geo(),inside:fillCar(In,function(){ return 1.75; },kind.length*3,kind==='bus'),axles:axList};
   }
   function limbG(a,b,r){ var d=new THREE.Vector3().subVectors(b,a),g=new THREE.CylinderGeometry(r*.85,r,d.length(),9); g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize()))); g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2); return g; }
-  function bikeGeo(){
-    if(TG.bike)return TG.bike; var P=new TM(),D=new TM(),Lm=new TM(),Br=new TM(),V=function(x,y,z){return new THREE.Vector3(x,y,z);};
-    axList={x:0,r:.32,ys:[-.60,.62]};
-    P.add(new THREE.SphereGeometry(1,16,12).scale(.17,.34,.17),0xffffff,0,.22,.76).add(new THREE.SphereGeometry(1,16,12).scale(.15,.30,.20),0xffffff,0,.50,.70,.35).add(new THREE.SphereGeometry(1,14,10).scale(.12,.30,.09),0xffffff,0,-.55,.80,-.25);
-    D.add(trb(.24,.55,.12,.05),0x17191d,0,-.18,.74).add(trb(.22,.42,.26,.07),0x3c434a,0,.08,.44).add(trb(.62,.05,.05,.02),0x20242a,0,.44,.96).add(new THREE.CylinderGeometry(.05,.06,.5,10),0xb9c0c6,.17,-.45,.42); D.add(limbG(V(-.10,.42,.9),V(-.09,.62,.32),.03),0xb9c0c6).add(limbG(V(.10,.42,.9),V(.09,.62,.32),.03),0xb9c0c6);
-    D.add(new THREE.SphereGeometry(1,16,12).scale(.20,.17,.32),0x23272e,0,-.12,1.10,-.42).add(trb(.26,.16,.34,.07),0xff8a1e,0,-.24,1.12,-.42); P.add(new THREE.SphereGeometry(.165,18,14),0xffffff,0,.10,1.50); D.add(new THREE.SphereGeometry(.150,16,12).scale(1.02,.8,.62),0x0d1217,0,.165,1.50);
-    [-1,1].forEach(function(s){ D.add(limbG(V(s*.19,.02,1.28),V(s*.30,.24,1.10),.065),0x23272e).add(limbG(V(s*.30,.24,1.10),V(s*.27,.44,.99),.055),0x23272e).add(limbG(V(s*.12,-.24,.84),V(s*.21,.14,.70),.085),0x2b3340).add(limbG(V(s*.21,.14,.70),V(s*.17,-.10,.36),.065),0x2b3340).add(trb(.10,.24,.10,.04),0x111215,s*.17,-.04,.32); });
-    Lm.add(new THREE.SphereGeometry(.07,12,8),0xf6fbff,0,.74,.74); Br.add(trb(.16,.04,.07,.02),0xff1428,0,-.82,.84);
-    return TG.bike={paint:P.geo(),trim:D.geo(),lamps:Lm.geo(),brake:Br.geo(),axles:axList};
-  }
   var TC=[0xf4f6f8,0xb4bcc5,0x23272e,0x1f5fc0,0xc9a227,0x1f8a63,0x7d2f8f,0x35b0c9,0x8c4a2a,0x54606c],TCM={},TMt=null;
   function tMats(){ if(TMt)return TMt; var env=studioEnv(); function S(o,arch){ o.envMap=env; o.combine=THREE.MixOperation; o.specular=o.dim?0x3c4046:0x888888; delete o.dim; var ct=o.coat; delete o.coat; return sportShader(new THREE.MeshPhongMaterial(o),arch,false,ct); }
     TMt={paint:function(c,arch){ var k=c+'_'+(arch?1:0); return TCM[k]||(TCM[k]=S({color:c,shininess:90,reflectivity:.10,coat:1},arch)); },dark:S({color:0x10171e,shininess:60,reflectivity:.07,dim:1},false),glass:S({color:0x10171e,shininess:140,reflectivity:.07,coat:3,transparent:true,depthWrite:false,opacity:.24},false),trim:S({vertexColors:true,shininess:60,reflectivity:.07,dim:1},false),
       lamps:new THREE.MeshBasicMaterial({vertexColors:true,transparent:true}),tail:new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,color:0x9a9a9a}),stop:new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,color:0xffffff}),shadow:new THREE.MeshBasicMaterial({map:softShadow(),transparent:true,depthWrite:false})}; hhGlow(TMt.lamps,.75); hhGlow(TMt.tail,.45); hhGlow(TMt.stop,.9); return TMt; }
+  /* build all vehicles quietly while the home screen is open, so nothing stutters later */
+  setTimeout(function(){ var L=['sedan','suv','hatch','pickup','van','taxi','bus','truck','truck2','tanker',0,1,2,3,4,5,6],n=0; (function next(){ if(window.running===true||n>=L.length)return; var k=L[n++]; try{ typeof k==='number'?bikeGeo(k):/truck|bus|tanker/.test(k)?bigGeo(k):carGeo(k); }catch(e){ console.warn(e); } setTimeout(next,90); })(); },2500);
   window.hhTraffic={
     spin:function(o,ax,r,d){ var im=o.userData.inMesh; if(im){ var near=o.position.y<34&&!(window.hhGraphics&&hhGraphics.get()==='low'); if(im.visible!==near){ im.visible=near; o.userData.glassMesh.material=near?TMt.glass:TMt.dark; } }      // far away: dark windows, no inside to draw
       if(ax)for(var i=0;i<ax.length;i++)ax[i].rotation.x-=Math.min(.55,d/r); },
     materials:tMats, softShadow:softShadow, rbox:trb, TM:TM,
-    make:function(kind,color){ var G=kind==='bike'?bikeGeo():(/truck|bus|tanker/.test(kind)?bigGeo(kind):carGeo(kind)),M=tMats(),g=new THREE.Group(); if(color===undefined)color=kind==='taxi'?0xf7b51c:kind==='van'?0xf4f6f8:kind==='bus'?0xe23b2e:TC[Math.floor(Math.random()*TC.length)];
-      g.add(new THREE.Mesh(G.paint,M.paint(color,!!G.arch)),new THREE.Mesh(G.trim,M.trim),new THREE.Mesh(G.lamps,M.lamps)); var b=new THREE.Mesh(G.brake,M.tail); g.add(b); g.userData.brakeMesh=b; if(G.glass){ var gm=new THREE.Mesh(G.glass,M.glass); gm.renderOrder=3; g.add(gm); var im=new THREE.Mesh(G.inside,M.trim); g.add(im); g.userData.glassMesh=gm; g.userData.inMesh=im; }
-      var st=/truck|bus|tanker/.test(kind)?'truck':kind==='suv'||kind==='pickup'?'dark':kind==='hatch'?'gold':'silver',wg=kind==='bike'?bikeWheel():axleGeo(G.axles.x,G.axles.r,st); g.userData.axles=G.axles.ys.map(function(y){ var w=new THREE.Mesh(wg,M.trim); w.position.set(0,y,G.axles.r); w.rotation.x=Math.random()*6; g.add(w); return w; }); g.userData.wheelR=G.axles.r;
+    make:function(kind,color,v){ var G=kind==='bike'?bikeGeo(v):(/truck|bus|tanker/.test(kind)?bigGeo(kind):carGeo(kind)),M=tMats(),g=new THREE.Group(); if(color===undefined)color=kind==='taxi'?0xf7b51c:kind==='van'?0xf4f6f8:kind==='bus'?0xe23b2e:kind==='bike'?[0xd8262c,0x1f5fd0,0x23272e,0xf4f6f8,0x2fae5a,0xf28a1c][Math.floor(Math.random()*6)]:TC[Math.floor(Math.random()*TC.length)];
+      g.add(new THREE.Mesh(G.paint,M.paint(color,!!G.arch)),new THREE.Mesh(G.trim,M.trim),new THREE.Mesh(G.lamps,M.lamps)); var b=new THREE.Mesh(G.brake,M.tail); g.add(b); g.userData.brakeMesh=b; if(G.glass){ var gm=new THREE.Mesh(G.glass,M.glass); gm.renderOrder=3; g.add(gm); var im=new THREE.Mesh(G.inside[Math.floor(Math.random()*4)],M.trim); g.add(im); g.userData.glassMesh=gm; g.userData.inMesh=im; }
+      var st=/truck|bus|tanker/.test(kind)?'truck':kind==='suv'||kind==='pickup'?'dark':kind==='hatch'?'gold':'silver',wg=kind==='bike'?bikeWheel(G.wheel):axleGeo(G.axles.x,G.axles.r,st); g.userData.axles=G.axles.ys.map(function(y){ var w=new THREE.Mesh(wg,M.trim); w.position.set(0,y,G.axles.r); w.rotation.x=Math.random()*6; g.add(w); return w; }); g.userData.wheelR=G.axles.r;
       var big=/truck|bus|tanker/.test(kind),sh=new THREE.Mesh(new THREE.PlaneGeometry(big?2.15:kind==='bike'?.8:1.65,big?6.3:kind==='bike'?2.1:2.9),M.shadow); sh.position.z=.014; sh.layers.set(2); g.add(sh); return g; }
   };
