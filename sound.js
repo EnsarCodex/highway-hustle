@@ -1,0 +1,86 @@
+(function(){
+  /* ================= REAL CAR SOUND =================
+     Every cylinder fires on its own, the bangs run through an exhaust pipe and a muffler, and air, road and wind are added.
+     Each car has its own engine: number of cylinders, firing order, pipe length and rev range. */
+  var CAR={ // off: when each cylinder fires (0..1 of a full cycle), bank: which exhaust pipe
+    pickup:{n:6,idle:1120,red:6300,cruise:3300,pipe:[.0046,.0051],fb:.46,low:1,mid:.75,high:.40,air:.42,uneven:.05,bank:[0,1,0,1,0,1],vol:1},
+    coupe:{n:6,idle:1150,red:7300,cruise:3700,pipe:[.0037,.0037],fb:.44,low:.75,mid:.95,high:.55,air:.46,uneven:.03,bank:[0,0,0,1,1,1],vol:.95},
+    rally:{n:4,idle:1450,red:6900,cruise:3500,pipe:[.0040,.0057],fb:.46,low:.95,mid:.95,high:.45,air:.58,uneven:.07,bank:[0,0,1,1],vol:1},
+    muscle:{n:8,idle:900,red:5800,cruise:2700,pipe:[.0062,.0070],fb:.50,low:1.35,mid:.65,high:.30,air:.34,uneven:.08,bank:[0,1,1,0,1,0,0,1],vol:1.08},
+    hyper:{n:10,idle:1100,red:8300,cruise:4000,pipe:[.0029,.0033],fb:.42,low:.6,mid:1,high:.62,air:.46,uneven:.02,bank:[0,1,0,1,0,1,0,1,0,1],vol:.9},
+    hauler:{n:6,idle:760,red:2700,cruise:1500,pipe:[.0085,.0085],fb:.42,low:1.25,mid:.8,high:.36,air:.62,uneven:.05,bank:[0,0,0,0,0,0],vol:1.1,diesel:1}
+  };
+  var SR=32000,STEPS=[0,.2,.42,.68,1],store={};
+  function rand(seed){ var s=seed; return function(){ s=(s*16807)%2147483647; return s/2147483647; }; }
+  function peak(f,q){ var w=2*Math.PI*f/SR,a=Math.sin(w)/(2*q),b0=a,a0=1+a,a1=-2*Math.cos(w),a2=1-a,x1=0,x2=0,y1=0,y2=0; return function(x){ var y=(b0*x-b0*x2-a1*y1-a2*y2)/a0; x2=x1; x1=x; y2=y1; y1=y; return y; }; }
+  function engineLoop(V,rpm,seed){                         // one endless recording of the engine at a fixed speed
+    var T=120/rpm,cyc=Math.max(3,Math.ceil(1.5/T)),L=Math.round(cyc*T*SR),A=[new Float32Array(L),new Float32Array(L)],R=rand(seed),N=[],i,c,k;
+    for(i=0;i<L;i++)N.push(R()*2-1);
+    var gain=[]; for(k=0;k<V.n;k++)gain.push(1+(R()-.5)*V.uneven*3);
+    var puff=new Float32Array(L);
+    for(c=0;c<cyc;c++)for(k=0;k<V.n;k++){
+      var at=(c+(k+(R()-.5)*V.uneven*.45)/V.n)*T*SR,g=gain[k]*(1+(R()-.5)*.22),len=Math.min(.0075,T/V.n*1.25)*SR,up=len*(V.diesel?.07:.13),E=A[V.bank[k]],hiss=(.30+R()*.2)*(V.diesel?1.5:1);
+      for(i=0;i<len*2.4;i++){ var j=Math.floor(at+i+L*2)%L,u=i/up,e=u*Math.exp(1-u*.62)*.62,d=Math.exp(-i/(len*.55)); E[j]+=g*(e*d+N[(j*7+k*31)%L]*hiss*d*Math.min(1,u)); puff[j]+=g*d*.7; } }
+    var D=[V.pipe[0]*SR|0,V.pipe[1]*SR|0],B=[new Float32Array(D[0]),new Float32Array(D[1])],p=[0,0],l=[0,0],out=new Float32Array(L),dc=0,px=0,
+        f1=peak(95,.9),f2=peak(210,1.1),f3=peak(430,1.3),f4=peak(860,1.4),f5=peak(1650,1.3),f6=peak(3100,1.2),air=peak(1250,.6),s=0;
+    for(var pass=0;pass<2;pass++)for(i=0;i<L;i++){          // twice: the second time the loop joins without a click
+      var x=0; for(k=0;k<2;k++){ var b=B[k][p[k]]; l[k]+=(b-l[k])*.42; var v=A[k][i]-l[k]*V.fb; B[k][p[k]]=v; p[k]=(p[k]+1)%D[k]; x+=v; }
+      dc=x-px+.985*dc; px=x; x=dc;
+      var y=x*.22+(f1(x)*1.2+f2(x)*1.15)*V.low+(f3(x)*1.0+f4(x)*.85)*V.mid+(f5(x)*.8+f6(x)*.6)*V.high+air(N[i]*(.25+puff[i]*.55))*V.air*.55;
+      if(pass)out[i]=y; }
+    for(i=0;i<L;i++)s+=out[i]*out[i]; s=Math.sqrt(s/L)||1; for(i=0;i<L;i++)out[i]=Math.tanh(out[i]/s*.55)*.42;   // soft muffler limit
+    return out; }
+  function noiseLoop(ctx){ var L=SR*3|0,b=ctx.createBuffer(1,L,SR),d=b.getChannelData(0),R=rand(77),i,a0=0,a1=0,a2=0; for(var q=0;q<2;q++){ R=rand(77); for(i=0;i<L;i++){ var w=R()*2-1; a0=.997*a0+w*.05; a1=.96*a1+w*.17; a2=.6*a2+w*.5; d[i]=(a0+a1+a2)*.28; } } return b; }
+  function bufs(ctx,id){ var S=store[id]||(store[id]=[]); return {ready:S.length>=STEPS.length,step:function(){ var V=CAR[id],k=S.length; if(k<STEPS.length){ var rpm=V.idle*Math.pow(V.red/V.idle,STEPS[k]); S.push({rpm:rpm,data:engineLoop(V,rpm,911+k*53)}); } return S.length>=STEPS.length; }}; }
+
+  function Engine(ctx,dest){
+    var out=ctx.createGain(),muf=ctx.createBiquadFilter(),body=ctx.createBiquadFilter(),cut=ctx.createBiquadFilter(); out.gain.value=0; cut.type='highpass'; cut.frequency.value=55; cut.Q.value=.6; muf.type='lowpass'; muf.Q.value=.5; muf.frequency.value=1200; body.type='peaking'; body.frequency.value=330; body.Q.value=.8; body.gain.value=3;
+    muf.connect(body); body.connect(cut); cut.connect(out); out.connect(dest);
+    var nz=ctx.createBufferSource(); nz.buffer=noiseLoop(ctx); nz.loop=true; nz.start();
+    function band(type,f,q){ var a=ctx.createBiquadFilter(),g=ctx.createGain(); a.type=type; a.frequency.value=f; a.Q.value=q; g.gain.value=0; nz.connect(a); a.connect(g); g.connect(dest); return {f:a.frequency,g:g.gain}; }
+    var road=band('lowpass',420,.4),wind=band('bandpass',1100,.9),turbo=band('bandpass',2600,3.5),L=[],car=null,rpm=900,load=0,cruise=0,boost=0,calm=0;
+    function use(id){ L.forEach(function(q){ q.g.gain.setTargetAtTime(0,ctx.currentTime,.05); try{ q.s.stop(ctx.currentTime+.4); }catch(e){} }); L=store[id].map(function(q){ var b=ctx.createBuffer(1,q.data.length,SR),s=ctx.createBufferSource(),g=ctx.createGain(); b.getChannelData(0).set(q.data); s.buffer=b; s.loop=true; g.gain.value=0; s.connect(g); g.connect(muf); s.start(ctx.currentTime); return {s:s,g:g,rpm:q.rpm}; }); car=id; }
+    this.car=function(){ return car; };
+    this.set=function(t,dt,o){                               // o: id, on, v (0..1 speed), thr, brake, shift, boost, duck
+      if(!store[o.id]||store[o.id].length<STEPS.length)return; if(car!==o.id)use(o.id);
+      var V=CAR[car],gear=Math.min(5,Math.floor(o.v*6)),loc=o.v*6-gear,frac=o.shift?.30:(o.thr?.34+.62*loc:.17+.40*o.v*(.75+.25*loc)); if(o.v<.06)frac=o.thr?.30:0; if(gear===0&&o.thr&&!o.shift)frac=.26+.70*loc;
+      cruise+=(Math.max(0,Math.min(1,(o.v-.88)/.08))-cruise)*Math.min(1,dt*1.7); boost+=((o.boost?1:0)-boost)*Math.min(1,dt*2.5);
+      var want=V.idle+(V.red-V.idle)*frac; want+=(V.cruise-want)*cruise; want=Math.min(V.red*1.04,want*(1+.30*boost)); if(o.slip)want=Math.min(V.red,want*1.35);
+      rpm+=(want-rpm)*Math.min(1,dt*(want>rpm?7:9)); load+=(((o.thr&&!o.shift)?1:o.v<.06?.25:.12)-load)*Math.min(1,dt*11);
+      var r=(rpm-V.idle)/(V.red-V.idle),ld=load*(1-.42*cruise)+.25*boost,i,a=0,k=.045; while(a<L.length-2&&rpm>L[a+1].rpm)a++; var m=Math.max(0,Math.min(1,Math.log(rpm/L[a].rpm)/Math.log(L[a+1].rpm/L[a].rpm)));
+      for(i=0;i<L.length;i++){ L[i].s.playbackRate.setTargetAtTime(rpm/L[i].rpm,t,k); L[i].g.gain.setTargetAtTime(i===a?Math.cos(m*Math.PI/2):i===a+1?Math.sin(m*Math.PI/2):0,t,k); }
+      muf.frequency.setTargetAtTime(480+ld*1900+Math.max(0,r)*(700+1500*ld),t,.06);
+      var on=o.on?1:0,vol=(.30+.42*ld+.16*Math.max(0,r))*V.vol*.80*(o.duck?.42:1); calm=cruise*(1-.6*boost); out.gain.setTargetAtTime(on*vol*(1-.80*calm),t,.07); cut.frequency.setTargetAtTime(55+565*calm,t,.1); body.gain.setTargetAtTime(3-3*calm,t,.1);   // top speed: no low hum
+      road.g.setTargetAtTime(on*.55*o.v*(1-calm),t,.12); road.f.setTargetAtTime(200+420*o.v,t,.12); wind.g.setTargetAtTime(on*(.42*o.v*o.v+.35*boost+.34*calm),t,.15); wind.f.setTargetAtTime(600+900*o.v+500*boost+500*calm,t,.15); turbo.g.setTargetAtTime(on*(.10*ld*Math.max(0,r)+.22*boost),t,.1); turbo.f.setTargetAtTime(1700+2300*Math.max(0,r),t,.1);
+    }; }
+
+  /* ---------- one-time sounds: bump, slip, crash ---------- */
+  var white=null;
+  function hitSound(ctx,dest,t,kind){
+    if(!white||white.sampleRate!==ctx.sampleRate){ white=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate); var D=white.getChannelData(0),R=rand(5),i; for(i=0;i<D.length;i++)D[i]=R()*2-1; }
+    function env(at,a,len,up){ var g=ctx.createGain(); g.gain.setValueAtTime(.0001,at); g.gain.linearRampToValueAtTime(a,at+(up||.003)); g.gain.exponentialRampToValueAtTime(.0006,at+len); g.connect(dest); return g; }
+    function hiss(at,a,len,type,f0,f1,q,up){ var n=ctx.createBufferSource(),f=ctx.createBiquadFilter(); n.buffer=white; n.loop=true; f.type=type; f.Q.value=q||.7; f.frequency.setValueAtTime(f0,at); f.frequency.exponentialRampToValueAtTime(f1,at+len); n.connect(f); f.connect(env(at,a,len,up)); n.start(at,(at*7.3)%1.5); n.stop(at+len+.02); }
+    function ring(at,a,len,f0,f1,type){ var o=ctx.createOscillator(); o.type=type||'sine'; o.frequency.setValueAtTime(f0,at); o.frequency.exponentialRampToValueAtTime(f1||f0,at+len*.8); o.connect(env(at,a,len)); o.start(at); o.stop(at+len+.02); }
+    function thump(at,a){ ring(at,a*.95,.17,240,75); hiss(at,a*2.1,.10,'lowpass',2600,420); hiss(at,a*2.6,.05,'bandpass',1500,900,.7); [387,641,1013].forEach(function(f,i){ ring(at+.004,a*[.34,.24,.15][i],.13-i*.025,f,f*.97,'triangle'); }); [.055,.095,.13].forEach(function(d,i){ hiss(at+d,a*(.95-i*.24),.034,'bandpass',2100+i*300,1700,1.6); }); }
+    if(kind==='hole'){ thump(t,.62); thump(t+.075,.36); thump(t+.45,.60); thump(t+.69,.26); for(var i=0;i<9;i++)hiss(t+.10+i*.045+((i*37)%10)*.003,(.30-.02*i),.024,'highpass',3200+((i*53)%9)*260,3000,.9); }
+    else if(kind==='oil'){ hiss(t,.75,.20,'lowpass',2600,420,.8); hiss(t+.03,.30,.16,'bandpass',900,2300,2);
+      // tyres sliding: rubber that sticks and slips very fast, plus hiss
+      var len=.92,o1=ctx.createOscillator(),o2=ctx.createOscillator(),lfo=ctx.createOscillator(),lg=ctx.createGain(),sh=ctx.createWaveShaper(),bp=ctx.createBiquadFilter(),jit=ctx.createBufferSource(),jf=ctx.createBiquadFilter(),jg=ctx.createGain(),C=new Float32Array(257); for(i=0;i<257;i++)C[i]=Math.tanh((i-128)/128*2.4); sh.curve=C; o1.type=o2.type='triangle';
+      [[o1,1],[o2,1.187]].forEach(function(q){ var f=q[0].frequency; f.setValueAtTime(820*q[1],t+.06); f.linearRampToValueAtTime(1090*q[1],t+.24); f.linearRampToValueAtTime(980*q[1],t+.6); f.exponentialRampToValueAtTime(690*q[1],t+len); q[0].connect(sh); });
+      jit.buffer=white; jit.loop=true; jf.type='lowpass'; jf.frequency.value=95; jg.gain.value=520; jit.connect(jf); jf.connect(jg); jg.connect(o1.frequency); jg.connect(o2.frequency); lfo.frequency.value=17; lg.gain.value=26; lfo.connect(lg); lg.connect(o1.frequency); lg.connect(o2.frequency);
+      bp.type='bandpass'; bp.frequency.value=1250; bp.Q.value=.8; sh.connect(bp); var g=ctx.createGain(); g.gain.setValueAtTime(.0001,t+.06); g.gain.linearRampToValueAtTime(.24,t+.16); g.gain.setValueAtTime(.24,t+.5); g.gain.exponentialRampToValueAtTime(.0008,t+len); bp.connect(g); g.connect(dest); [o1,o2,lfo,jit].forEach(function(n){ n.start(t+.06); n.stop(t+len+.02); });
+      hiss(t+.08,.34,.82,'bandpass',1700,1150,1.1,.1); hiss(t+.1,.20,.75,'lowpass',520,240,.7,.1); }
+    else{ hiss(t,.9,.16,'lowpass',4200,500); hiss(t,.75,.75,'lowpass',1400,170,.7); ring(t,.55,.30,190,60); [331,527,803,1289].forEach(function(f,i){ ring(t+.01+i*.013,.12-.02*i,.34-i*.04,f,f*.93,'triangle'); }); [.07,.15,.21,.33].forEach(function(d,i){ hiss(t+d,.55-.11*i,.11,'bandpass',1500-i*180,700,1); }); for(i=0;i<22;i++){ var at=t+.05+Math.pow((((i*61)%22)+Math.sin(i*5.3)*.45+.5)/22,1.6)*.9; hiss(at,.13*(1-(at-t)*.7),.05,'bandpass',4200+((i*47)%11)*330,3800,9); } }
+  }
+
+  /* ---------- play it ---------- */
+  var ac=null,bus=null,eng=null,last=0,duckTill=0,slipTill=0;
+  function sideOn(){ return !document.hidden&&(typeof soundEnabled==='undefined'||soundEnabled); }
+  function init(){ if(ac){ if(ac.state==='suspended')ac.resume(); return; }
+    try{ var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; ac=new AC(); bus=ac.createDynamicsCompressor(); bus.threshold.value=-9; bus.knee.value=8; bus.ratio.value=5; bus.attack.value=.004; bus.release.value=.16; bus.connect(ac.destination); eng=new Engine(ac,bus); last=ac.currentTime; }catch(e){ ac=null; } }
+  ['pointerdown','keydown','touchstart'].forEach(function(t){ addEventListener(t,init,{passive:true,capture:true}); });
+  window.hhPlayHit=function(kind){ if(!sideOn())return; init(); if(!ac)return; try{ if(kind!=='crash'){ duckTill=ac.currentTime+.8; if(kind==='oil')slipTill=ac.currentTime+.8; } hitSound(ac,bus,ac.currentTime+.005,kind); }catch(e){} };
+  setInterval(function(){ if(!ac)return; var id=(typeof carType!=='undefined'&&CAR[carType])?carType:'pickup',b=bufs(ac,id); if(!b.ready){ b.step(); return; } var t=ac.currentTime,dt=Math.max(0,Math.min(.2,t-last)); last=t;
+    eng.set(t,dt,{id:id,on:!!running&&!paused&&sideOn(),v:vfrac,thr:!!thr&&!brk,shift:shiftT>0,boost:boostT>0,duck:t<duckTill,slip:t<slipTill}); },40);
+  window.hhSoundLab={CAR:CAR,Engine:Engine,hit:hitSound,make:function(id){ var b=bufs(null,id); while(!b.step()); }};
+})();
