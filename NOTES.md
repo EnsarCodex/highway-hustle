@@ -38,7 +38,7 @@ Last updated: December 27, 2026. Written by Claude for Ensar's next chat in this
 
 **Sound**
 - Real engine sound for every car, no scream at top speed, no low humming
-- New song, louder than the car
+- New song, and a better balance between the music and the car
 - Pothole, oil and crash sounds and animations
 
 **Menus**
