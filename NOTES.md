@@ -5,10 +5,10 @@ Last updated: December 28, 2026. Written by Claude for Ensar's next chat in this
 ## Where things are
 
 - GitHub: https://github.com/EnsarCodex/highway-hustle (public)
-  - branch `main`: `Highway_Hustle.html` = NEWEST game, `index.html` = OLD game from Nov 18 (backup), `README.md` = note that says which is which
+  - branch `main`: `Highway_Hustle.html` = NEWEST game, `index.html` = small page that opens the newest game, `OLD_game_November.html` = OLD game from Nov 18 (backup), `README.md` = note that says which is which
   - branch `workshop`: the pieces the game is built from, plus this file
 - Play the new game: https://ensarcodex.github.io/highway-hustle/Highway_Hustle.html (updates 1 to 2 minutes after a push to main)
-- The short link https://ensarcodex.github.io/highway-hustle/ still opens the OLD game, because it uses index.html
+- The short link https://ensarcodex.github.io/highway-hustle/ opens the newest game too
 - Private game page in Claude: https://claude.ai/artifact/SpLBEnB4yjUDukZEXq8GDj (slug d1103ddb-b5dd-4b5f-a365-bb14c044b716). It is much OLDER than GitHub: it misses everything from December 27 and 28.
 
 ## Everything we have done
@@ -74,7 +74,7 @@ Last updated: December 28, 2026. Written by Claude for Ensar's next chat in this
 - He plays on a Samsung Android tablet, on its side, about 1210 x 620.
 - Be honest: nothing is tested on his real tablet, and Claude can't hear the sound.
 - Never ask for passwords, codes or GitHub tokens in the chat.
-- When he says "save it to GitHub": update `Highway_Hustle.html` on `main`, the date in `README.md`, and the pieces on `workshop`. Ask before replacing or deleting `index.html`.
+- When he says "save it to GitHub": update `Highway_Hustle.html` on `main`, the date in `README.md`, the pieces on `workshop`, and the number after `v=` in `index.html` (3 places), or browsers may keep showing the old version.
 
 ## How to build
 
@@ -109,10 +109,9 @@ Run from the main folder: `node tests/NAME.js Highway_Hustle.html`. They need `n
 
 ## Ideas offered, not started
 
-1. Replace old `index.html` with the new game, so the short link opens the new one (ask first)
-2. Free repair once per run with a practice ad, and a slower rising damage price
-3. Fix or remove the leaderboard (old code)
-4. Real "Watch ad" on Spin & Win (it is fake now)
-5. Heavy Hauler in black; more detailed materials in the garage and on cars
-6. Rename NOS to NITRO before Google Play, because NOS is a brand name
-7. Package it for Google Play
+1. Free repair once per run with a practice ad, and a slower rising damage price
+2. Fix or remove the leaderboard (old code)
+3. Real "Watch ad" on Spin & Win (it is fake now)
+4. Heavy Hauler in black; more detailed materials in the garage and on cars
+5. Rename NOS to NITRO before Google Play, because NOS is a brand name
+6. Package it for Google Play
