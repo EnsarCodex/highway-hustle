@@ -1,0 +1,6 @@
+import sys,numpy as np; from PIL import Image; from pyoidn.denoise import denoise; from scipy.ndimage import gaussian_filter
+from finish_fn import aces
+def go(src,out,ex,vig=.22,mixk=.02,bloom=1.):
+    a=np.load(src+'.npy').astype(np.float32); g=np.load(src+'_g.npy').astype(np.float32); A=np.clip(np.nan_to_num(g[...,:3]),0,1).copy(); N=np.clip(np.nan_to_num(g[...,3:]),-1,1).copy(); A=np.clip(np.array(denoise(A,hdr=False)),0,1).astype(np.float32).copy(); N=(np.array(denoise((N*.5+.5).copy(),hdr=False))*2-1).astype(np.float32).copy(); d=np.array(denoise(np.maximum(a,0).copy(),A,N,hdr=True,clean_aux=True)); d=d*(1-mixk)+np.minimum(np.maximum(a,0),d*3+.05)*mixk
+    H,W,_=d.shape; b=np.clip(d-1.2,0,14); s=W/1920; bl=sum(gaussian_filter(b,(r*s,r*s,0))*w for r,w in ((5,.07),(18,.05),(60,.035)))*bloom; d=(d+bl)*ex; y,x=np.mgrid[-1:1:H*1j,-1:1:W*1j]; d*=(1-vig*np.clip(x*x*.8+y*y*.6,0,1.4))[...,None]; t=aces(d); t=np.where(t<.0031308,12.92*t,1.055*t**(1/2.4)-.055)+np.random.default_rng(1).normal(0,.003,(H,W,1)); Image.fromarray((np.clip(t,0,1)*255+.5).astype(np.uint8)).save(out)
+if __name__=='__main__': go(sys.argv[1],sys.argv[2],float(sys.argv[3]),bloom=float(sys.argv[4]) if len(sys.argv)>4 else 1.)

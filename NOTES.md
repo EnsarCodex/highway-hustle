@@ -115,3 +115,6 @@ Run from the main folder: `node tests/NAME.js Highway_Hustle.html`. They need `n
 4. Heavy Hauler in black; more detailed materials in the garage and on cars
 5. Rename NOS to NITRO before Google Play, because NOS is a brand name
 6. Package it for Google Play
+
+## Realistic car (28 December 2026)
+The code for the **Hustle GT** pictures is in `realistic_car/` on `workshop`. It is NOT in the game. Read `realistic_car/README.md` first.
