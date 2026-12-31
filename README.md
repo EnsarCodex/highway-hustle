@@ -6,14 +6,20 @@ A 3D highway driving game by Ensar Games.
 
 | File | Version | Date |
 | --- | --- | --- |
-| **`Highway_Hustle.html`** | ✅ **NEW: use this one** | December 28, 2026 |
-| `index.html` | ➡️ Opens the newest game | December 28, 2026 |
+| **`Highway_Hustle.html`** | ✅ **NEW: use this one** | December 31, 2026 |
+| `index.html` | ➡️ Opens the newest game | December 31, 2026 |
 | `OLD_game_November.html` | ⛔ OLD: kept only as a backup | November 18, 2026 |
 
 **Play:** https://ensarcodex.github.io/highway-hustle/
 
 ## What's new in the new version
 
+- New layout for phones held sideways: no buttons cover each other
+- Quitting or restarting saves your run (coins, XP and best score)
+- The game pauses when you leave it, and Pause works while you hold GAS
+- Leaderboard with your top 10 runs
+- Free Spin & Win, no fake ad
+- Settings inside the pause menu
 - 5 maps: Summer, Fall, Snow, Desert and Neon City, each with its own music
 - Real car steering: hold to turn, let go to drive straight
 - 5 lanes of traffic, with people in the cars and new motorbikes. They blink and change lanes
