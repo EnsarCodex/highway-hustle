@@ -1,0 +1,3 @@
+// longest frames of the game code (no drawing) while driving fast
+const L=require('./lib');(async()=>{const p=await L.open({w:800,h:400,ls:{hhGraphics:'high',hhOwnedMaps:'["summer","neon"]'}});const c=await p.context().newCDPSession(p);
+for(const m of ['summer','neon'])console.log(m,await p.evaluate(m=>{if(running)quitToHome();hhSeason.set(m);startBtn.click();mpGo.click();const d=renderer.hhDraw;renderer.hhDraw=()=>{};const a=[];for(let i=0;i<2400;i++){thr=1;hhSafe=2;score=500;const t=Date.now();__step(1);if(i>300)a.push(Date.now()-t)}renderer.hhDraw=d;a.sort((x,y)=>y-x);return 'worst '+a.slice(0,6)+' avg '+(a.reduce((x,y)=>x+y)/a.length).toFixed(2)},m));console.log(p.logs.slice(0,3));await p.b.close()})()

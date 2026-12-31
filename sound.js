@@ -58,7 +58,7 @@
       var fire=rpm/60*V.n/2; scr.frequency.setTargetAtTime(Math.min(3200,Math.max(500,fire*(V.diesel?4:3))),t,.05); scr.gain.setTargetAtTime(hi*(V.diesel?6:V.n>8?6:10)*(1-.25*top),t,.08); shine.gain.setTargetAtTime(3*r+hi*(V.diesel?4:V.n>8?4:8)*(1-.35*top),t,.08);
       muf.frequency.setTargetAtTime(520+ld*1700+r*(600+1500*ld)+hi*(V.diesel?300:1500)*(1-.45*top),t,.05);
       var on=o.on?1:0,vol=(.24+.50*ld+.12*r)*V.vol*.98*(o.duck?.45:1)*(1-(V.n>8?.22:.10)*hi)*(1-.24*top); out.gain.setTargetAtTime(on*vol,t,.05); cut.frequency.setTargetAtTime(55+75*r+(V.diesel?70:150)*hi,t,.06); body.gain.setTargetAtTime(3.5-2*r-4*hi,t,.08);
-      road.g.setTargetAtTime(on*.13*o.v*(1-.5*hi),t,.12); road.f.setTargetAtTime(200+420*o.v,t,.12); wind.g.setTargetAtTime(on*(.15*o.v*o.v+.24*boost),t,.15); wind.f.setTargetAtTime(600+900*o.v+500*boost,t,.15); turbo.g.setTargetAtTime(on*((car==='rally'||car==='coupe'?.16:.06)*ld*r+.20*boost),t,.1); turbo.f.setTargetAtTime(1700+2300*r,t,.1);
+      road.g.setTargetAtTime(on*.13*o.v*(1-.5*hi),t,.12); road.f.setTargetAtTime(200+420*o.v,t,.12); wind.g.setTargetAtTime(on*(.22*o.v*o.v+.26*boost),t,.15); wind.f.setTargetAtTime(600+900*o.v+500*boost,t,.15); turbo.g.setTargetAtTime(on*((car==='rally'||car==='coupe'?.16:.06)*ld*r+.20*boost),t,.1); turbo.f.setTargetAtTime(1700+2300*r,t,.1);
     }; }
 
   /* ---------- one-time sounds: bump, slip, crash ---------- */

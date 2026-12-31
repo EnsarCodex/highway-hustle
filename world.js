@@ -296,9 +296,9 @@
  restart();
 
  /* ---------- guard rails: same places, one mesh each instead of four ---------- */
- (function(){ var m=new TM(),i; function sec(y,z0){ m.add(rb(.12,.16,.80,.03),0x565c62,0,y,.40).add(rb(.17,.05,.12,.02),0xff7a1a,0,y,.86); [.64,.40].forEach(function(z){ m.add(rb(.10,2.02,.155,.045),0xcfd5da,0,y+1,z); }); m.add(rb(.05,2.02,.12,.01),0x9aa2a9,0,y+1,.52); }
-  sec(0); var one=m.geo(),mat=new T.MeshPhongMaterial({vertexColors:true,envMap:env,combine:T.MixOperation,reflectivity:.12,shininess:60,specular:0x777777});
-  var L=dashes.filter(function(d){ return d.userData.span===120; }); L.forEach(function(g){ while(g.children.length)g.remove(g.children[0]); if(g.position.x>0)g.add(new T.Mesh(one,mat)); });
+ (function(){ var m=new TM(),i; function sec(y,z0){ if(z0)m.add(rb(.12,.16,.80,.03),0x565c62,0,y,.40).add(rb(.17,.05,.12,.02),0xff7a1a,0,y,.86); [.64,.40].forEach(function(z){ m.add(rb(.10,2.02,.155,.045),0xcfd5da,0,y+1,z); }); m.add(rb(.05,2.02,.12,.01),0x9aa2a9,0,y+1,.52); }
+  sec(0,1); var post=m.geo(); m=new TM(); sec(0,0); var one=m.geo(),mat=new T.MeshPhongMaterial({vertexColors:true,envMap:env,combine:T.MixOperation,reflectivity:.12,shininess:60,specular:0x777777});
+  var L=dashes.filter(function(d){ return d.userData.span===120; }); L.forEach(function(g){ while(g.children.length)g.remove(g.children[0]); if(g.position.x>0)g.add(new T.Mesh(((Math.round(g.position.y/2)%3)+3)%3?one:post,mat)); });
   m=new TM(); for(i=0;i<84;i++)sec(i*2); var left=new T.Mesh(m.geo(),mat); left.position.x=-6.6; world.add(left); var ref=L.filter(function(g){ return g.position.x<0; })[0]; window.__railLeft=function(){ left.position.y=-24+(((ref.position.y%2)+2)%2); }; })();
 
  /* ---------- hot-air balloons ---------- */
@@ -320,12 +320,12 @@
  /* in one lane nobody may catch the one in front before the player has passed both */
  function queue(x,y,hh,f){ var S=meet(y,f); return !obstacles.some(function(o){ var u=o.userData; if(!u.lethal||!inLane(o,x)||o.position.y<player.position.y-6)return false; var q=meet(o.position.y,u.f||1); return S-q<(hh+(u.vis||1)+4.2)/Math.min(f,u.f||1); }); }
  var SF={car:.88,truck:.80,bike:.94};
- function mk(type,y){ var hh=HH[type]||.65,sf=SF[type]||1,L=LN.slice().sort(function(){ return Math.random()-.5; }),x=null,i;
+ function mk(type,y){ var hh=HH[type]||.65,sf=SF[type]||hhRoadK(); if(!SF[type]&&y>=FAR)y=Math.min(165,FAR*(1+(sf-1)*.45)); var L=LN.slice().sort(function(){ return Math.random()-.5; }),x=null,i;
    for(i=0;i<5;i++)if(roomAt(L[i],y,hh,type==='hole'||type==='oil'?1.2:2.4)&&!onPath(L[i],y,hh,sf)&&(HH[type]===undefined||queue(L[i],y,hh,sf))){ x=L[i]; break; } if(x===null)return null;
    var o,u,k=''; if(type==='car'){ k=['sedan','sedan','suv','hatch','pickup','van','taxi','suv'][Math.floor(Math.random()*8)]; o=TR.make(k); u={halfW:.55,halfH:1,speedFactor:.88}; }
    else if(type==='truck'){ k=['truck','truck2','tanker','bus'][Math.floor(Math.random()*4)]; o=TR.make(k); u={halfW:.82,halfH:2.75,speedFactor:.80}; }
    else if(type==='bike'){ o=TR.make('bike'); u={halfW:.3,halfH:.7,speedFactor:.94,baseX:x,phase:Math.random()*6.28}; }
-   else{ o=type==='hole'?hole():oil(); u={halfW:.6,halfH:.6,speedFactor:1}; }
+   else{ o=type==='hole'?hole():oil(); u={halfW:.6,halfH:.6,speedFactor:sf}; }
    u.type=type; u.kind=k; u.sway=Math.random()*6.28; u.sw=0; if(HH[type]!==undefined&&Math.random()<(type==='car'?.62:type==='bike'?.45:.28))u.wish=36+Math.random()*48;      // wish: how far away he starts to look for a gap
     u.sculpt=true; u.lethal=HH[type]!==undefined; u.vis=hh; u.f=u.speedFactor; u.brakeMesh=o.userData.brakeMesh; u.inMesh=o.userData.inMesh; u.glassMesh=o.userData.glassMesh; u.axles=o.userData.axles; u.wheelR=o.userData.wheelR; o.userData=u; o.position.set(x,y,u.lethal?0:.03); scene.add(o); obstacles.push(o); return o; }
  function roll(){ var r=Math.random(); return r<.4?'car':r<.55?'truck':r<.75?'bike':r<.88?'hole':'oil'; }
@@ -345,7 +345,7 @@
      var L=u.lc; if(!L){ if(u.wish&&o.position.y-player.position.y<u.wish)tryLane(o,eff); return; }
      L.t+=dt; L.b.visible=(L.t*2.6)%1<.55; var far=1+Math.max(0,o.position.y-player.position.y-6)/16; L.b.children.forEach(function(m){ if(!m.userData.s)m.userData.s=m.scale.clone(); m.scale.copy(m.userData.s).multiplyScalar(Math.min(1.75,far)); });      // bigger from far away, so you can always see it
       var k=Math.max(0,Math.min(1,(L.t-L.w)/L.d)); if(k>0){ var e=k*k*(3-2*k),x=L.from+(L.to-L.from)*e; if(u.baseX!==undefined)u.baseX=x; else o.position.x=x; } if(k>=1){ if(u.baseX===undefined){ u.sw=0; u.sway=0; } stopLC(u); } }); }
- window.hhFlow=function(dt){ lanes(dt);                                // runs once per step, before anything moves
+ window.hhFlow=function(dt){ lanes(dt); var RK=hhRoadK(); obstacles.forEach(function(o){ if(!o.userData.lethal)o.userData.f=RK; });                                // runs once per step, before anything moves
    var V=obstacles.filter(function(o){ return o.userData.lethal; }).sort(function(a,b){ return a.position.y-b.position.y; }),i,j,k;
    for(i=0;i<V.length;i++){ var o=V[i],u=o.userData,want=u.speedFactor,hard=want;
      for(j=i-1;j>=0;j--){ var q=V[j],w=q.userData,gap=o.position.y-q.position.y-u.vis-w.vis; if(gap>11)continue;
@@ -414,15 +414,20 @@
  renderer.hhDraw=function(s,c,raw){ if(!FX||!FX.on||s!==scene)return raw.call(renderer,s,c); if(!(c.layers.mask&4))c.layers.enable(2);
    if(lite<1)mirror(s,c,raw); else mir.on.value=0;
    sunP.copy(skyU.sd.value).multiplyScalar(300).add(sky.position); c.updateMatrixWorld(); sunP.project(c); FX.rays=lite<2&&sunP.z<1&&Math.abs(sunP.x)<1.6&&Math.abs(sunP.y)<1.6; FX.sun.set(sunP.x*.5+.5,sunP.y*.5+.5);
-   var U=FX.U,ins=window.hhInside&&hhInside(),go=running&&!paused?Math.max(0,Math.min(1.25,(vfrac*hhTopSpeed()*(boostT>0?1.3:1)-85)/190)):0; blurN+=(go-blurN)*(go?.12:.3); if(!running||paused)blurN=0; U.mbK.value=(.20*blurN+(boostT>0?.05*blurN:0))*(ins?.6:1); U.mbA.value=c.aspect;
+   var U=FX.U,ins=window.hhInside&&hhInside(),go=running&&!paused?Math.max(0,Math.min(1.25,(vfrac*hhTopSpeed()*(boostT>0?1.3:1)-60)/150)):0; blurN+=(go-blurN)*(go?.12:.3); if(!running||paused)blurN=0; U.mbK.value=(.25*blurN+(boostT>0?.07*blurN:0))*(ins?.6:1); U.mbA.value=c.aspect;
    if(blurN>.01){ sunP.set(c.position.x,1,-player.position.y-400).project(c); U.mbC.value.set(sunP.x*.5+.5,sunP.y*.5+.5); if(ins){ U.mbP.value.set(.5,.0); U.mbR.value.set(.75,.44); } else { sunP.set(player.position.x,.5,-player.position.y).project(c); var e=1/(Math.tan(c.fov*PI/360)*Math.max(3,c.position.distanceTo(player.position))*2); U.mbP.value.set(sunP.x*.5+.5,sunP.y*.5+.5); U.mbR.value.set(e*1.05/c.aspect,e*1.0); } }
    FX.draw(function(){ raw.call(renderer,s,c); }); }; var blurN=0; window.hhBlur=function(){ return blurN; };
+ /* wind streaks: thin lines that rush past when you are fast. they also work on Low */
+ var wind=(function(){ var n=170,g=new T.BufferGeometry(),p=[],q=[],i,U={mv:{value:0},px:{value:0},py:{value:0},k:{value:0},len:{value:1}}; for(i=0;i<n;i++){ var sd=rnd()<.5?-1:1,x=sd*(2.6+Math.pow(rnd(),1.6)*11),y=rnd()*70,z=.25+Math.pow(rnd(),1.5)*6,r=rnd(); p.push(x,y,z,x,y,z); q.push(0,r,1,r); }
+  g.setAttribute('position',new T.Float32BufferAttribute(p,3)); g.setAttribute('q',new T.Float32BufferAttribute(q,2));
+  var m=new T.LineSegments(g,new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:U,vertexShader:'attribute vec2 q;uniform float mv,px,py,k,len;varying float a;void main(){vec3 p=position;p.x+=px;p.y=mod(p.y-mv*(.8+q.y*.4),70.)-10.+py+q.x*len*(.6+q.y);vec4 e=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*e;float d=-e.z;a=k*smoothstep(1.5,5.,d)*(1.-smoothstep(26.,52.,d))*q.x*(.35+.65*q.y);}',fragmentShader:'varying float a;void main(){gl_FragColor=vec4(vec3(.86,.93,1.)*a,1.);}'}));
+  m.frustumCulled=false; m.renderOrder=5; m.layers.set(2); world.add(m); return function(d,dt){ var v=running&&!paused?d/Math.max(dt,.004):0,w=Math.max(0,Math.min(1,(v-26)/60)); U.mv.value=(U.mv.value+d*.55)%7000; U.px.value=player.position.x; U.py.value=player.position.y; U.k.value+=(w*.42-U.k.value)*Math.min(1,dt*5); U.len.value=1.5+w*5; m.visible=U.k.value>.01; }; })();
  window.hhMoved=0; var last=performance.now(),_r=renderer.render,tt=0;
  renderer.render=function(sc,cam){
    if(sc!==scene)return _r.call(renderer,sc,cam);
    var t=performance.now(),dt=Math.min((t-last)/1000,.1),d=window.hhMoved; last=t; window.hhMoved=0; tt+=dt;
    if(running&&!paused){ mixTo(Math.min(1,dt*.9)); paint(); }
-   PU.way.value=(PU.way.value+d)%(200*PI); HL.mat.uniforms.rt.value=TL.uniforms.rt.value=tt%600; trafficBeams(now[10]); GT.offset.y=(GT.offset.y+d/16)%1; RT.offset.y=(RT.offset.y+d/RL)%1; way.value=(way.value+d)%2048; hhSeason.tick(dt,d); __railLeft(); beam.position.x=player.position.x; beam.position.y=player.position.y+6.8; beamG.position.copy(player.position); beamG.rotation.z=player.rotation.z;
+   PU.way.value=(PU.way.value+d)%(200*PI); wind(d,dt); HL.mat.uniforms.rt.value=TL.uniforms.rt.value=tt%600; trafficBeams(now[10]); GT.offset.y=(GT.offset.y+d/16)%1; RT.offset.y=(RT.offset.y+d/RL)%1; way.value=(way.value+d)%2048; hhSeason.tick(dt,d); __railLeft(); beam.position.x=player.position.x; beam.position.y=player.position.y+6.8; beamG.position.copy(player.position); beamG.rotation.z=player.rotation.z;
    scroll(d); spinMills(tt); watchSpeed(t);
    clouds.forEach(function(c){ c.userData.a+=dt*.0016; if(c.userData.a>1.5)c.userData.a-=3; var a=c.userData.a; c.position.x=Math.sin(a)*290; c.position.z=-Math.cos(a)*290; });
    balloons.forEach(function(b,i){ b.position.y=b.userData.y+Math.sin(tt*.35+i*2)*2; b.rotation.y+=dt*.08; });

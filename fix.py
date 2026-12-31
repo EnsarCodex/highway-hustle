@@ -78,6 +78,9 @@ r("const earn=Math.floor(fs*(1+cashLevel*.10));","const earn=Math.floor(fresh*(1
 r("function reset(){lastColorStage=-1;","function reset(){hhPaid=0;hhFixN=0;hhSafe=0;lastColorStage=-1;")
 r("if(o.userData.lethal){if(hasShield){","if(o.userData.lethal){if(hhSafe>0){scene.remove(o);obstacles.splice(i,1)}else if(hasShield){")
 r("else{endGame();break}","else{window.hhCrashO=o;endGame();break}")
+# REAL SPEED (January): the road under the car now moves like the number on the dial (and a bit more). traffic keeps its old timing
+r("window.hhMoved=(window.hhMoved||0)+eff*dt;","const hhRd=eff*dt*hhRoadK();window.hhMoved=(window.hhMoved||0)+hhRd;")
+r("dashes.forEach(d=>{d.position.y-=eff*dt;","dashes.forEach(d=>{d.position.y-=hhRd;")
 r("if(window.hhFlow)hhFlow(dt);","if(window.hhOdo)hhOdo(eff*dt);if(window.hhFlow)hhFlow(dt);if(window.hhSafeTick)hhSafeTick(dt);")
 r("      used=false; msg('');  ","      if(hhFixN>0&&used)return r;                            // one spin per run, also after a repair\n      used=false; msg('');  ")
 i=s.rindex('</html>'); s=s[:i]+open('pay.js',encoding='utf-8').read()+s[i:]
@@ -137,6 +140,7 @@ r("""Your Best Score</div><div class="menuStat">'+highScore+'""","""Your Best Sc
 i=s.rindex('</html>'); s=s[:i]+open('small.js',encoding='utf-8').read()+s[i:]
 # UPGRADES 2.0 (December 31): one place for the numbers, used by the game, the garage and the help
 r("function carStat(k){","""function hhTopSpeed(){return 145+carStat('top')+carStat('engine')*3+Math.min(20,engineLevel)*8}
+function hhRoadK(){var b=boostT>0,top=.36*hhTopSpeed()*(b?1.3:1)*(1+Math.min(1,Math.max(0,speed-hhSpeed0())/14)*.25);return Math.max(1,Math.min(135,top)/(speed*SPEEDK*(b?1.45:1)))}
 function hhSpeed0(){return 9+carStat('top')*.062+carStat('engine')*.35+Math.min(20,engineLevel)*.5}
 function hhSideMax(){return Math.min(14,9.2+carStat('handling')*.32+4*(1-Math.exp(-handlingLevel/7)))}
 function hhNosFill(){return 45/(1+Math.min(20,turboLevel)*.15)}
