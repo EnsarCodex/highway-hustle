@@ -35,7 +35,7 @@
   const btn=document.createElement('button'); btn.id='hhHowToPlayBtn'; btn.type='button'; btn.setAttribute('aria-label','How to Play'); btn.textContent='How to Play';
   const panel=document.createElement('div'); panel.id='hhHowToPlayPanel';
   function rules(){
-    const slow=4+slowLevel*1.5, boost=3+turboLevel;          // these grow with your shop upgrades
+    const slow=hhSlowTime(), boost=3+turboLevel;          // these grow with your shop upgrades
     return '<h3>Controls</h3><div class="hhHelpGrid">'
       +card('<span class="k arr">←</span><span class="k arr">→</span>','Steer','Hold a button to turn. Let go to drive straight. A short tap moves the car a little. In the inside view you can also turn the steering wheel with your finger.')
       +card('<span class="k ped">GAS</span>','Gas','Hold it to go faster.')
@@ -45,7 +45,7 @@
       +card('<span class="k rnd">'+pauseIcon+'</span>','Pause','Stops the game until you come back.')
       +'</div><div class="hhHelpKeys">Keyboard: Hold ← → or A / D to steer · ↑ or W gas · ↓ or S brake · H or Space horn · Shift or N NOS · C view · P pause</div>'
       +'<h3>Collect these</h3><div class="hhHelpGrid">'
-      +card(img('coin','Gold coin'),'Coin','+50 coins and +50 score.')
+      +card(img('coin','Gold coin'),'Coin','+'+hhCoinPay()+' coins and +50 score.')
       +card(img('shield','Blue shield'),'Shield','Saves you from one crash.')
       +card(img('slowmo','Purple crystal'),'Slow-Mo','Everything slows down for '+slow+' seconds.')
       +card('<svg viewBox="0 0 40 64" width="38" height="60"><rect x="15" y="1" width="10" height="9" rx="2" fill="#d5dbe2"/><path d="M14 9h12c1 5 9 5 9 13v34a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7V22c0-8 8-8 9-13z" fill="#1469ee"/><rect x="5" y="29" width="30" height="18" fill="#fff"/><text x="20" y="43" font-family="Arial" font-size="13" font-weight="900" font-style="italic" text-anchor="middle" fill="#1469ee">NOS</text></svg>','NOS bottle','Fills your NOS tank by 35%.')

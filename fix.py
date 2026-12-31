@@ -135,6 +135,27 @@ r("innerHTML='Score: '+fs+(earn>0?'<br><small style=\"color:#ffd93b\">+'+earn+'"
 r("refreshSoundButtons();showPauseDetails('settings')});","refreshSoundButtons()});")
 r("""Your Best Score</div><div class="menuStat">'+highScore+'""","""Your Best Score</div><div class="menuStat">'+highScore.toLocaleString('en-US')+'""")
 i=s.rindex('</html>'); s=s[:i]+open('small.js',encoding='utf-8').read()+s[i:]
+# UPGRADES 2.0 (December 31): one place for the numbers, used by the game, the garage and the help
+r("function carStat(k){","""function hhTopSpeed(){return 145+carStat('top')+carStat('engine')*3+Math.min(20,engineLevel)*8}
+function hhSpeed0(){return 9+carStat('top')*.062+carStat('engine')*.35+Math.min(20,engineLevel)*.5}
+function hhSideMax(){return Math.min(14,9.2+carStat('handling')*.32+4*(1-Math.exp(-handlingLevel/7)))}
+function hhNosFill(){return 45/(1+Math.min(20,turboLevel)*.15)}
+function hhMagR(){return 2.2+Math.min(20,magnetLevel)*.5}
+function hhCoinPay(){return 50+cashLevel*5}
+function hhSlowTime(){return 4+slowLevel*1.5}
+/* the magnet: coins in front of the car fly to it */
+function hhMagnet(p,dt){if(!magnetLevel||p.userData.type!=='coin')return;const dx=player.position.x-p.position.x,dy=p.position.y-player.position.y,L=Math.min(20,magnetLevel);if(Math.abs(dx)>hhMagR()||dy<-1.5||dy>6+L*.8)return;const k=1-Math.exp(-dt*(9+L*.6));p.position.x+=dx*k;p.position.y-=Math.min(Math.max(0,dy),dt*(4+L*.5))}
+function carStat(k){""")
+r("145+carStat('top')+(engineLevel+carStat('engine'))*3","hhTopSpeed()",2)
+r("speed=9+carStat('top')*.062+(engineLevel+carStat('engine'))*.35","speed=hhSpeed0()",2)
+r("armorReady=(armorLevel+carStat('armor'))>0;","armorReady=Math.min(3,armorLevel)+carStat('armor');")
+r("else if(armorReady){armorReady=false;","else if(armorReady){armorReady--;hhToast(armorReady?'\\U0001F6E1\\uFE0F Armor saved you! '+armorReady+' left':'\\U0001F6E1\\uFE0F Armor saved you!');")
+r("if(prevArmor&&!armorReady&&running)fx.save();","if(prevArmor>armorReady&&running)fx.save();")
+r("const p=powerups[i];if(Math.abs(p.position.x-player.position.x)<(p.userData.type==='coin'?1.05+magnetLevel*.55:1.05)&&Math.abs(p.position.y-player.position.y)<(p.userData.type==='coin'?1.5+magnetLevel*.8:1.5))","const p=powerups[i];hhMagnet(p,dt);if(Math.abs(p.position.x-player.position.x)<1.05&&Math.abs(p.position.y-player.position.y)<1.5)")
+r("score+=50;currency+=50;","score+=50;currency+=hhCoinPay();")
+r("slowmoTimer=4+slowLevel*1.5","slowmoTimer=hhSlowTime()")
+r("score+=dt*10*Math.max(vfrac,.1);","score+=dt*10*Math.max(vfrac,.1)*(slowmoTimer>0?1+slowLevel*.10:1);")
+r("vfrac+realDt*2.3*(gI<3?","vfrac+realDt*2.3*(1+Math.min(20,engineLevel)*.01)*(gI<3?")
 # own layout for phones held sideways (phone.js)
 i=s.rindex('</html>'); s=s[:i]+open('phone.js',encoding='utf-8').read()+s[i:]
 # quitting saves the run, leaving the game pauses it, top buttons work with a second finger (safe.js)

@@ -17,7 +17,7 @@ html body #gameover #gameoverSpinBtn,html body #gameover #gameoverHomeBtn{white-
  var go=document.getElementById('gameover'),re=document.getElementById('restart'),info=document.createElement('div'),b=document.createElement('button'),cost=0; info.id='hhPayInfo'; b.id='hhPay'; b.type='button'; go.insertBefore(info,re); go.insertBefore(b,re);
  function usd(n){ return '$'+n.toLocaleString('en-US'); }
  /* price: what you hit + how fast you were, then x2 for every repair you already bought in this run */
- function price(){ var o=window.hhCrashO,h=o?o.userData.halfH:1,kind=h>2?['a truck',250]:h<.9?['a motorbike',100]:['a car',150],top=145+carStat('top')+(engineLevel+carStat('engine'))*3,v=Math.max(6,Math.round(vfrac*top*(boostT>0?1.3:1)));
+ function price(){ var o=window.hhCrashO,h=o?o.userData.halfH:1,kind=h>2?['a truck',250]:h<.9?['a motorbike',100]:['a car',150],top=hhTopSpeed(),v=Math.max(6,Math.round(vfrac*top*(boostT>0?1.3:1)));
    return {what:kind[0],v:v,cost:Math.round((kind[1]+v)/10)*10*Math.pow(2,hhFixN)}; }
  function paint(){ var no=currency<cost; b.classList.toggle('no',no); b.setAttribute('aria-disabled',no); b.innerHTML='DAMAGE COST '+usd(cost)+'<small>'+(no?'You need '+usd(cost-currency)+' more':'Pay and keep driving')+'</small>'; info.lastChild.innerHTML='You have <b>'+usd(currency)+'</b>'; }
  var _e=window.endGame; window.endGame=function(){ var p=price(),r=_e.apply(this,arguments); cost=p.cost; info.innerHTML='<span>You hit '+p.what+' at '+p.v+' km/h</span><span></span>'; paint(); return r; };

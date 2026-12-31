@@ -25,7 +25,7 @@
    bottle:function(){ fill(.35); hhPop('NOS +35%','#7cecff'); if(window.hhPlayHit)hhPlayHit('bottle'); }};
  /* a full tank lasts 3 seconds, and 1 second more for each NOS Tank level */
  window.hhNosTick=function(dt){ var want=(held||key)&&!brk&&tank>0; if(want&&!on&&tank<.04)want=false;
-   if(want){ if(!on&&window.hhPlayHit)hhPlayHit('nos'); on=true; tank=Math.max(0,tank-dt/(3+turboLevel)); boostT=.06+dt; if(tank<=0){ on=false; held=held&&false; } } else { on=false; tank=Math.min(1,tank+dt/45); }
+   if(want){ if(!on&&window.hhPlayHit)hhPlayHit('nos'); on=true; tank=Math.max(0,tank-dt/(3+turboLevel)); boostT=.06+dt; if(tank<=0){ on=false; held=held&&false; } } else { on=false; tank=Math.min(1,tank+dt/hhNosFill()); }
    /* CLOSE PASS: you left the lane in the last moment, or the car went by with almost no space */
    var eff=speed*vfrac*SPEEDK*(on?1.45:1),px=player.position.x,py=player.position.y,t=performance.now()/1000; if(vfrac<.35)return;
    for(var i=0;i<obstacles.length;i++){ var o=obstacles[i],u=o.userData; if(!u.lethal||u.nsDone)continue; var dy=o.position.y-py,dx=Math.abs(o.position.x-px)-u.halfW-.55,L=u.halfH+1;

@@ -18,8 +18,8 @@
  function flat(a){ var i,c=player.children; for(i=0;i<c.length;i++){ var w=c[i],W=(player.userData.wheels||[]).indexOf(w)>=0; if(!W&&!(w.isMesh&&(w.userData.p0||w.position.z>.004&&w.position.z<.03&&w.position.x===0)))continue; var p=w.userData.p0||(w.userData.p0=w.position.clone()); w.rotation.order='ZYX'; w.rotation.y=-a; w.position.set(p.x*Math.cos(a)-p.z*Math.sin(a),p.y,p.z*Math.cos(a)+p.x*Math.sin(a)); } }
  var tip=store.get('hhSteerTip','')?-1:0,st=0,EDGE=5.88,keyL=0,keyR=0,btnD=0,dragOn=false,scr=0,seq=0;
  window.hhTurnIn=function(){ return dragOn?drag:btnD||(keyL&&keyR?(keyL>keyR?-1:1):keyL?-1:keyR?1:0); };
- window.hhSteer=function(dt){ var P=player.position,ice=window.hhSeason&&hhSeason.get()==='snow',h=handlingLevel+carStat('handling'),eff=speed*vfrac*SPEEDK*(boostT>0?1.45:1),A=Math.min(11.5,9.2+h*.32),
-     side=A*(1-Math.exp(-(eff*1.35+1.4)/A)),grip=(ice?8:18)+h*.3,slip=slipTimer>0,inp=slip?0:hhTurnIn(),left=dt,ax=0,v0;
+ window.hhSteer=function(dt){ var P=player.position,ice=window.hhSeason&&hhSeason.get()==='snow',h=handlingLevel+carStat('handling'),eff=speed*vfrac*SPEEDK*(boostT>0?1.45:1),A=hhSideMax(),
+     side=A*(1-Math.exp(-(eff*1.35+1.4)/A)),grip=(ice?8:18)+carStat('handling')*.3+handlingLevel*.5,slip=slipTimer>0,inp=slip?0:hhTurnIn(),left=dt,ax=0,v0;
    push=Math.max(0,push-dt); if(push>0&&inp*P.x>0){ inp=0; grip=3.5; }
    while(left>1e-5){ var q=Math.min(left,.008); left-=q;
      var r=dragOn?14:inp===0?13:inp*st<0?17:8.5+h*.2; st+=clamp(inp-st,r*q);                                                         // the wheel needs time to turn, and comes back by itself
@@ -33,7 +33,7 @@
    turn+=(st*.92-turn)*Math.min(1,dt*22);
    if(!(window.hhFxOn&&hhFxOn())){ var o=player.rotation; o.z+=(yaw-o.z)*Math.min(1,dt*16); o.y+=(roll-o.y)*Math.min(1,dt*9); o.x+=((brk?.018:thr?-.010:0)-o.x)*Math.min(1,dt*7); flat(o.y); } else flat(0); };
  function rail(s,k){ vfrac=Math.max(6/145,vfrac*(1-.10*k)); if(window.hhScrape)hhScrape(s,k); }
- window.hhSlip=function(){ var P=player.position,d=Math.abs(vx)>1?Math.sign(vx):Math.random()<.5?-1:1; if(P.x*d>3.2)d=-d; vx=d*Math.max(2.6,Math.min(4.2,Math.abs(vx)))*Math.min(1,.35+vfrac); st=0; slipTimer=.6; playerX=P.x+d; };      // oil: the car slides on, you can not steer for a moment
+ window.hhSlip=function(){ var P=player.position,d=Math.abs(vx)>1?Math.sign(vx):Math.random()<.5?-1:1; if(P.x*d>3.2)d=-d; vx=d*Math.max(2.6,Math.min(4.2,Math.abs(vx)))*Math.min(1,.35+vfrac); st=0; slipTimer=.6*(1-Math.min(20,handlingLevel)*.035); playerX=P.x+d; };      // oil: the car slides on, you can not steer for a moment
  /* keys: hold them down. the last one you press wins */
  function side(e){ var c=e.code,k=e.key; return c==='KeyA'||c==='ArrowLeft'||k==='ArrowLeft'||k==='a'||k==='A'?-1:c==='KeyD'||c==='ArrowRight'||k==='ArrowRight'||k==='d'||k==='D'?1:0; }
  addEventListener('keydown',function(e){ var d=side(e); if(!d||e.ctrlKey||e.metaKey||e.altKey)return; if(running&&!paused)e.preventDefault(); if(e.repeat&&(d<0?keyL:keyR))return; if(d<0)keyL=++seq; else keyR=++seq; });
