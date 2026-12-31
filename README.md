@@ -14,6 +14,7 @@ A 3D highway driving game by Ensar Games.
 
 ## What's new in the new version
 
+- New upgrades: faster Engine (+8 km/h per level), real Coin Magnet, 3 levels of Armor, and every upgrade shows what the next level gives
 - New layout for phones held sideways: no buttons cover each other
 - Quitting or restarting saves your run (coins, XP and best score)
 - The game pauses when you leave it, and Pause works while you hold GAS

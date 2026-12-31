@@ -427,13 +427,13 @@ function spawnObstacle(){let r=Math.random(),o,x,type,hw,hh,sf=1;if(r<.4){type='
 function power(type){const g=new THREE.Group();g.userData.type=type;const c={coin:0xffe14d,shield:0x4dd2ff,slowmo:0xb84dff}[type];g.add(new THREE.Mesh(new THREE.CircleGeometry(.55, type==='slowmo'?6:24),mat(c)));return g}function spawnPower(){const types=['coin','shield','slowmo'],r=Math.random();const type=r<.55?'coin':r<.8?'shield':'slowmo',p=power(type);p.position.set(LANES[Math.floor(Math.random()*4)],15,.05);scene.add(p);powerups.push(p)}
 function updateStatus(){let a=[];if(hasShield)a.push('🛡️ Shield ready');if(slowmoTimer>0)a.push('🐌 Slow-Mo '+slowmoTimer.toFixed(1)+'s');if(slipTimer>0)a.push('💧 Slipping!');document.getElementById('status').textContent=a.join('   ')}
 const scoreEl=document.getElementById('score'),highEl=document.getElementById('highscore'),startBest=document.getElementById('startHighScore'),currencyEl=document.getElementById('currency');function updateCurrency(){currencyEl.textContent=currency}updateCurrency();var highScore=+store.get('highwayHustleHighScore')||0;function highUI(){highEl.textContent='Best: '+highScore;startBest.textContent=highScore?'Best score: '+highScore:'No runs yet — set the first record!'}highUI();
-function reset(){if(window.hhNos)hhNos.reset();hhBox.reset();hhPaid=0;hhFixN=0;hhSafe=0;lastColorStage=-1;updateWorldColor();obstacles.forEach(o=>scene.remove(o));powerups.forEach(p=>scene.remove(p));obstacles=[];powerups=[];score=0;boostT=0;vfrac=6/145;thr=0;brk=0;speed=9+carStat('top')*.062+(engineLevel+carStat('engine'))*.35;lastShownHundred=0;spawnTimer=0;powerupTimer=0;playerLane=2;playerX=LANES[2];player.position.x=playerX;if(window.hhSteerReset)hhSteerReset();hasShield=false;shield.visible=false;armorReady=(armorLevel+carStat('armor'))>0;slowmoTimer=0;slipTimer=0;shakeTimer=0;camera.position.x=0;camera.position.y=0;paused=false;running=true;document.getElementById('gameover').style.display='none';document.getElementById('pauseOverlay').style.display='none';document.getElementById('pauseBtn').style.display='flex';lastTime=performance.now();nextLoop()}
+function reset(){if(window.hhNos)hhNos.reset();hhBox.reset();hhPaid=0;hhFixN=0;hhSafe=0;lastColorStage=-1;updateWorldColor();obstacles.forEach(o=>scene.remove(o));powerups.forEach(p=>scene.remove(p));obstacles=[];powerups=[];score=0;boostT=0;vfrac=6/145;thr=0;brk=0;speed=hhSpeed0();lastShownHundred=0;spawnTimer=0;powerupTimer=0;playerLane=2;playerX=LANES[2];player.position.x=playerX;if(window.hhSteerReset)hhSteerReset();hasShield=false;shield.visible=false;armorReady=Math.min(3,armorLevel)+carStat('armor');slowmoTimer=0;slipTimer=0;shakeTimer=0;camera.position.x=0;camera.position.y=0;paused=false;running=true;document.getElementById('gameover').style.display='none';document.getElementById('pauseOverlay').style.display='none';document.getElementById('pauseBtn').style.display='flex';lastTime=performance.now();nextLoop()}
 addEventListener('keydown',e=>{if((e.key==='Escape'||e.key==='p'||e.key==='P')&&running){e.preventDefault();if(paused)resumeGame();else pauseGame();return}});/* Steering is handled by the dedicated on-screen arrow buttons below. */
 var hhPaid=0,hhFixN=0,hhSafe=0;
 function hhBank(){const fresh=Math.max(0,Math.floor(score)-hhPaid);if(!fresh)return 0;if(window.hhTopRun)hhTopRun();hhPaid+=fresh;carXP+=fresh;store.set('hhCarXP',carXP);const earn=Math.floor(fresh*(1+cashLevel*.10)*(1+(window.hhMaps?hhMaps.bonus():0)));currency+=earn;store.set('highwayHustleCurrency',currency);updateCurrency();const fs=Math.floor(score),old=highScore;if(fs>old){highScore=fs;store.set('highwayHustleHighScore',fs);highUI();if(old>0&&window.hhRoller)hhRoller()}return earn}
 function endGame(){running=false;paused=false;const fresh=Math.max(0,Math.floor(score)-hhPaid);hhPaid+=fresh;carXP+=fresh;store.set('hhCarXP',carXP);applyCarColor();document.getElementById('pauseBtn').style.display='none';const fs=Math.floor(score),go=document.getElementById('gameover');const mapB=window.hhMaps?hhMaps.bonus():0,earn=Math.floor(fresh*(1+cashLevel*.10)*(1+mapB));if(earn>0){currency+=earn;store.set('highwayHustleCurrency',currency);if(typeof updateCurrency==='function')updateCurrency()}document.getElementById('finalscore').innerHTML='Score: '+fs.toLocaleString('en-US')+(earn>0?'<br><small style="color:#ffd93b">+'+earn.toLocaleString('en-US')+' 💰 coins earned'+(mapB?' ('+hhMaps.name()+' +'+mapB*100+'%)':'')+'</small>':'');if(fs>highScore){highScore=fs;store.set('highwayHustleHighScore',highScore);document.getElementById('newbest').style.display='block';document.getElementById('bestscoreline').style.display='none'}else{document.getElementById('newbest').style.display='none';document.getElementById('bestscoreline').style.display='block';document.getElementById('bestscoreline').textContent='Best: '+highScore}highUI();go.style.display='block'}
 var loopQ=false;function nextLoop(){if(loopQ)return;loopQ=true;requestAnimationFrame(loop)}
-function loop(now){loopQ=false;const realDt=Math.min(Math.max(0,(now-lastTime)/1000),.3),dt=Math.min(realDt,.1);lastTime=now;if(!running){renderer.render(scene,camera);return}if(paused){renderer.render(scene,camera);return}if(brk)vfrac=Math.max(6/145,vfrac-dt*1.1);else if(thr){const gI=Math.min(5,Math.floor(vfrac*6));if(gI>lastGearIdx){if(boostT<=0)shiftT=.3;lastGearIdx=gI}if(shiftT>0)shiftT-=dt;vfrac=Math.min(1,vfrac+realDt*2.3*(gI<3?.075-.009*gI:.056-.007*gI))}else vfrac=Math.max(6/145,vfrac-dt*.1);if(!(thr&&!brk)){lastGearIdx=Math.min(5,Math.floor(vfrac*6));if(shiftT>0)shiftT=Math.max(0,shiftT-dt)}if(window.hhNosTick)hhNosTick(dt);let eff=speed*vfrac*SPEEDK;if(boostT>0){boostT-=dt;vfrac=Math.min(1,vfrac+dt*.9);eff*=1.45}if(slowmoTimer>0){slowmoTimer=Math.max(0,slowmoTimer-dt);eff*=.5}if(slipTimer>0)slipTimer=Math.max(0,slipTimer-dt);hhSteer(dt);window.hhMoved=(window.hhMoved||0)+eff*dt;if(window.hhOdo)hhOdo(eff*dt);if(window.hhFlow)hhFlow(dt);if(window.hhSafeTick)hhSafeTick(dt);hhBox.tick(dt,vfrac,(!!thr&&!brk)||boostT>0,boostT>0,slipTimer>0);dashes.forEach(d=>{d.position.y-=eff*dt;if(d.position.y<-16)d.position.y+=(d.userData.span||48)});obstacles.forEach(o=>{o.position.y-=eff*dt*(o.userData.f||o.userData.speedFactor);if(o.userData.type==='bike'){o.userData.phase+=dt*4;o.position.x=o.userData.baseX+Math.sin(o.userData.phase)*.75}});obstacles=obstacles.filter(o=>{if(o.position.y<-21){scene.remove(o);return false}return true});powerups.forEach(p=>{p.position.y-=eff*dt;if(p.userData.type!=='boost'&&p.userData.type!=='zone')p.rotation.z+=dt*1.5});powerups=powerups.filter(p=>{if(p.position.y<-21){scene.remove(p);return false}return true});spawnTimer+=dt*Math.max(vfrac,.35);const trafficStage=Math.floor(score/100);
+function loop(now){loopQ=false;const realDt=Math.min(Math.max(0,(now-lastTime)/1000),.3),dt=Math.min(realDt,.1);lastTime=now;if(!running){renderer.render(scene,camera);return}if(paused){renderer.render(scene,camera);return}if(brk)vfrac=Math.max(6/145,vfrac-dt*1.1);else if(thr){const gI=Math.min(5,Math.floor(vfrac*6));if(gI>lastGearIdx){if(boostT<=0)shiftT=.3;lastGearIdx=gI}if(shiftT>0)shiftT-=dt;vfrac=Math.min(1,vfrac+realDt*2.3*(1+Math.min(20,engineLevel)*.01)*(gI<3?.075-.009*gI:.056-.007*gI))}else vfrac=Math.max(6/145,vfrac-dt*.1);if(!(thr&&!brk)){lastGearIdx=Math.min(5,Math.floor(vfrac*6));if(shiftT>0)shiftT=Math.max(0,shiftT-dt)}if(window.hhNosTick)hhNosTick(dt);let eff=speed*vfrac*SPEEDK;if(boostT>0){boostT-=dt;vfrac=Math.min(1,vfrac+dt*.9);eff*=1.45}if(slowmoTimer>0){slowmoTimer=Math.max(0,slowmoTimer-dt);eff*=.5}if(slipTimer>0)slipTimer=Math.max(0,slipTimer-dt);hhSteer(dt);window.hhMoved=(window.hhMoved||0)+eff*dt;if(window.hhOdo)hhOdo(eff*dt);if(window.hhFlow)hhFlow(dt);if(window.hhSafeTick)hhSafeTick(dt);hhBox.tick(dt,vfrac,(!!thr&&!brk)||boostT>0,boostT>0,slipTimer>0);dashes.forEach(d=>{d.position.y-=eff*dt;if(d.position.y<-16)d.position.y+=(d.userData.span||48)});obstacles.forEach(o=>{o.position.y-=eff*dt*(o.userData.f||o.userData.speedFactor);if(o.userData.type==='bike'){o.userData.phase+=dt*4;o.position.x=o.userData.baseX+Math.sin(o.userData.phase)*.75}});obstacles=obstacles.filter(o=>{if(o.position.y<-21){scene.remove(o);return false}return true});powerups.forEach(p=>{p.position.y-=eff*dt;if(p.userData.type!=='boost'&&p.userData.type!=='zone')p.rotation.z+=dt*1.5});powerups=powerups.filter(p=>{if(p.position.y<-21){scene.remove(p);return false}return true});spawnTimer+=dt*Math.max(vfrac,.35);const trafficStage=Math.floor(score/100);
 // Real challenge mode: every 100 score makes traffic noticeably denser.
 const trafficSpawnDelay=Math.max(0.19,0.84-(trafficStage*0.088));
 if(spawnTimer>trafficSpawnDelay){
@@ -441,7 +441,7 @@ if(spawnTimer>trafficSpawnDelay){
   spawnObstacle();
   // From 100 onward, frequently add a second vehicle; later stages can add a third.
   if(trafficStage>=1&&Math.random()<Math.min(0.35+trafficStage*0.08,0.88)) spawnObstacle();
-}powerupTimer+=dt;if(powerupTimer>4.5){powerupTimer=0;spawnPower()};score+=dt*10*Math.max(vfrac,.1);speed=9+carStat('top')*.062+(engineLevel+carStat('engine'))*.35+Math.min(14,Math.floor(score/100)*1.0);scoreEl.textContent='Score: '+Math.floor(score);updateWorldColor();
+}powerupTimer+=dt;if(powerupTimer>4.5){powerupTimer=0;spawnPower()};score+=dt*10*Math.max(vfrac,.1)*(slowmoTimer>0?1+slowLevel*.10:1);speed=hhSpeed0()+Math.min(14,Math.floor(score/100)*1.0);scoreEl.textContent='Score: '+Math.floor(score);updateWorldColor();
 const hundred=Math.floor(score/100);
 if(hundred>=1&&hundred>lastShownHundred){
  lastShownHundred=hundred;
@@ -450,8 +450,8 @@ if(hundred>=1&&hundred>lastShownHundred){
  pop.classList.remove('show');void pop.offsetWidth;pop.classList.add('show');
  clearTimeout(milestoneTimer);milestoneTimer=setTimeout(()=>pop.classList.remove('show'),2000);
 }
-for(let i=powerups.length-1;i>=0;i--){const p=powerups[i];if(Math.abs(p.position.x-player.position.x)<(p.userData.type==='coin'?1.05+magnetLevel*.55:1.05)&&Math.abs(p.position.y-player.position.y)<(p.userData.type==='coin'?1.5+magnetLevel*.8:1.5)){if(p.userData.type==='coin'){score+=50;currency+=50;store.set('highwayHustleCurrency',currency);updateCurrency();}if(p.userData.type==='nos')hhNos.bottle();if(p.userData.type==='shield'){hasShield=true;shield.visible=true}if(p.userData.type==='slowmo')slowmoTimer=4+slowLevel*1.5;if(p.userData.type==='boost'){boostT=3+turboLevel;vfrac=1;if(typeof hhToast==='function')hhToast('🚀 BOOST!')}scene.remove(p);powerups.splice(i,1)}}
-for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i],hit=Math.abs(o.position.x-player.position.x)<o.userData.halfW+.50&&Math.abs(o.position.y-player.position.y)<o.userData.halfH+1;if(!hit)continue;if(o.userData.lethal){if(hhSafe>0){scene.remove(o);obstacles.splice(i,1)}else if(hasShield){hasShield=false;shield.visible=false;scene.remove(o);obstacles.splice(i,1)}else if(armorReady){armorReady=false;scene.remove(o);obstacles.splice(i,1);document.getElementById('status').textContent='🛡️ Armor saved you!'}else if(window.hhUseKit&&hhUseKit()){scene.remove(o);obstacles.splice(i,1)}else{window.hhCrashO=o;endGame();break}}else{const lost=Math.min(20,Math.floor(score));if(o.userData.type==='hole')score=Math.max(0,score-20);else hhSlip();scene.remove(o);obstacles.splice(i,1);if(window.hhHit)hhHit(o,lost)}}updateStatus();renderer.render(scene,camera);if(running)nextLoop()}
+for(let i=powerups.length-1;i>=0;i--){const p=powerups[i];hhMagnet(p,dt);if(Math.abs(p.position.x-player.position.x)<1.05&&Math.abs(p.position.y-player.position.y)<1.5){if(p.userData.type==='coin'){score+=50;currency+=hhCoinPay();store.set('highwayHustleCurrency',currency);updateCurrency();}if(p.userData.type==='nos')hhNos.bottle();if(p.userData.type==='shield'){hasShield=true;shield.visible=true}if(p.userData.type==='slowmo')slowmoTimer=hhSlowTime();if(p.userData.type==='boost'){boostT=3+turboLevel;vfrac=1;if(typeof hhToast==='function')hhToast('🚀 BOOST!')}scene.remove(p);powerups.splice(i,1)}}
+for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i],hit=Math.abs(o.position.x-player.position.x)<o.userData.halfW+.50&&Math.abs(o.position.y-player.position.y)<o.userData.halfH+1;if(!hit)continue;if(o.userData.lethal){if(hhSafe>0){scene.remove(o);obstacles.splice(i,1)}else if(hasShield){hasShield=false;shield.visible=false;scene.remove(o);obstacles.splice(i,1)}else if(armorReady){armorReady--;hhToast(armorReady?'\U0001F6E1\uFE0F Armor saved you! '+armorReady+' left':'\U0001F6E1\uFE0F Armor saved you!');scene.remove(o);obstacles.splice(i,1);document.getElementById('status').textContent='🛡️ Armor saved you!'}else if(window.hhUseKit&&hhUseKit()){scene.remove(o);obstacles.splice(i,1)}else{window.hhCrashO=o;endGame();break}}else{const lost=Math.min(20,Math.floor(score));if(o.userData.type==='hole')score=Math.max(0,score-20);else hhSlip();scene.remove(o);obstacles.splice(i,1);if(window.hhHit)hhHit(o,lost)}}updateStatus();renderer.render(scene,camera);if(running)nextLoop()}
 document.getElementById('restart').onclick=reset;document.getElementById('startBtn').onclick=()=>{if(window.hhMaps&&!hhMaps.ready())return hhMaps.open();document.getElementById('startscreen').style.display='none';reset()};nextLoop();
 
 // In-game pause menu
@@ -672,6 +672,15 @@ window.HH_CARS={
   hauler:{name:'Heavy Hauler',price:1200,desc:'Heavy-duty pickup truck with a bull bar and big tires. Starts every run with an armor save, but turns a bit slower. Top speed 120 km/h.',top:-25,engine:0,handling:-1,armor:1}
 };
 var carType=(function(){var t=store.get('hhCarType');return window.HH_CARS[t]?t:'pickup';})();
+function hhTopSpeed(){return 145+carStat('top')+carStat('engine')*3+Math.min(20,engineLevel)*8}
+function hhSpeed0(){return 9+carStat('top')*.062+carStat('engine')*.35+Math.min(20,engineLevel)*.5}
+function hhSideMax(){return Math.min(14,9.2+carStat('handling')*.32+4*(1-Math.exp(-handlingLevel/7)))}
+function hhNosFill(){return 45/(1+Math.min(20,turboLevel)*.15)}
+function hhMagR(){return 2.2+Math.min(20,magnetLevel)*.5}
+function hhCoinPay(){return 50+cashLevel*5}
+function hhSlowTime(){return 4+slowLevel*1.5}
+/* the magnet: coins in front of the car fly to it */
+function hhMagnet(p,dt){if(!magnetLevel||p.userData.type!=='coin')return;const dx=player.position.x-p.position.x,dy=p.position.y-player.position.y,L=Math.min(20,magnetLevel);if(Math.abs(dx)>hhMagR()||dy<-1.5||dy>6+L*.8)return;const k=1-Math.exp(-dt*(9+L*.6));p.position.x+=dx*k;p.position.y-=Math.min(Math.max(0,dy),dt*(4+L*.5))}
 function carStat(k){var c=window.HH_CARS[carType];return c?(c[k]||0):0;}
 function hhCarTitle(){var h=document.querySelector('.garagePanel h3');if(h)h.textContent='🚗 '+window.HH_CARS[carType].name;}
 window.hhSwapCar=function(id){
@@ -3751,7 +3760,7 @@ body.hhGaragePopupOpen .garagePanel{
   if(!active)return;
   var speed=0,accelerating=false,shifting=false,gear=1;
   try{
-    speed=Math.max(0,Number(vfrac||0)*Number(145+carStat('top')+(engineLevel+carStat('engine'))*3)*(boostT>0?1.3:1));
+    speed=Math.max(0,Number(vfrac||0)*Number(hhTopSpeed())*(boostT>0?1.3:1));
     accelerating=!!thr;
     shifting=shiftT>0;
     // Use the same six-gear progression as the speedometer.
@@ -4311,7 +4320,7 @@ body.hhGaragePopupOpen .garagePanel{
    if(hasShield&&!prevShield)fx.shield();
    if(slowmoTimer>prevSlow+.5)fx.slow();
    const h=Math.floor(score/100);if(h>prevHundred&&h>0)fx.milestone();
-   if(prevArmor&&!armorReady&&running)fx.save();
+   if(prevArmor>armorReady&&running)fx.save();
    prevCurrency=currency;prevShield=hasShield;prevSlow=slowmoTimer;prevHundred=h;prevArmor=armorReady;
  },70);
 
@@ -4509,7 +4518,7 @@ body.hhGaragePopupOpen .garagePanel{
   const btn=document.createElement('button'); btn.id='hhHowToPlayBtn'; btn.type='button'; btn.setAttribute('aria-label','How to Play'); btn.textContent='How to Play';
   const panel=document.createElement('div'); panel.id='hhHowToPlayPanel';
   function rules(){
-    const slow=4+slowLevel*1.5, boost=3+turboLevel;          // these grow with your shop upgrades
+    const slow=hhSlowTime(), boost=3+turboLevel;          // these grow with your shop upgrades
     return '<h3>Controls</h3><div class="hhHelpGrid">'
       +card('<span class="k arr">←</span><span class="k arr">→</span>','Steer','Hold a button to turn. Let go to drive straight. A short tap moves the car a little. In the inside view you can also turn the steering wheel with your finger.')
       +card('<span class="k ped">GAS</span>','Gas','Hold it to go faster.')
@@ -4519,7 +4528,7 @@ body.hhGaragePopupOpen .garagePanel{
       +card('<span class="k rnd">'+pauseIcon+'</span>','Pause','Stops the game until you come back.')
       +'</div><div class="hhHelpKeys">Keyboard: Hold ← → or A / D to steer · ↑ or W gas · ↓ or S brake · H or Space horn · Shift or N NOS · C view · P pause</div>'
       +'<h3>Collect these</h3><div class="hhHelpGrid">'
-      +card(img('coin','Gold coin'),'Coin','+50 coins and +50 score.')
+      +card(img('coin','Gold coin'),'Coin','+'+hhCoinPay()+' coins and +50 score.')
       +card(img('shield','Blue shield'),'Shield','Saves you from one crash.')
       +card(img('slowmo','Purple crystal'),'Slow-Mo','Everything slows down for '+slow+' seconds.')
       +card('<svg viewBox="0 0 40 64" width="38" height="60"><rect x="15" y="1" width="10" height="9" rx="2" fill="#d5dbe2"/><path d="M14 9h12c1 5 9 5 9 13v34a7 7 0 0 1-7 7H12a7 7 0 0 1-7-7V22c0-8 8-8 9-13z" fill="#1469ee"/><rect x="5" y="29" width="30" height="18" fill="#fff"/><text x="20" y="43" font-family="Arial" font-size="13" font-weight="900" font-style="italic" text-anchor="middle" fill="#1469ee">NOS</text></svg>','NOS bottle','Fills your NOS tank by 35%.')
@@ -4612,7 +4621,7 @@ body.hhGaragePopupOpen .garagePanel{
     ['pointerup','pointercancel','pointerleave'].forEach(function(t){b.addEventListener(t,function(){set(0);b.classList.remove('on');});}); }
   pedal('hhGas',function(v){thr=v;}); pedal('hhBrake',function(v){brk=v;});
   var sp=document.getElementById('hhSpeedo'),dial=document.getElementById('hhDial'),gas=document.getElementById('hhGas'),br=document.getElementById('hhBrake');
-  function topKmh(){ return Math.round(145+carStat('top')+(engineLevel+carStat('engine'))*3); }
+  function topKmh(){ return Math.round(hhTopSpeed()); }
   /* ---- round analog speedometer ---- */
   var CX=100,CY=100,builtMax=0,needleEl=null,kmhEl=null,gearEl=null,curAng=-135,tgtAng=-135,spdNow=6;
   function pt(r,deg){ var a=deg*Math.PI/180; return [CX+r*Math.sin(a), CY-r*Math.cos(a)]; }
@@ -5974,7 +5983,7 @@ body.hhHome #playerInfo,body.hhHome #muteBtn{display:none!important}
  function set(e,t){ if(e.textContent!==t)e.textContent=t; }
  function sync(){ var lv=carLevel(),x=lv>=50?500:xpInLevel(); set($('hmBadge'),''+lv); set(top.querySelector('#hmWho span'),'Level '+lv); set(top.querySelector('#hmWho small'),lv>=50?'MAX LEVEL':x+' / 500 XP'); top.querySelector('#hmXp i').style.width=x/5+'%'; set(top.querySelector('#hmCoins span'),currency.toLocaleString('en-US'));
    var s=soundEnabled?'1':'0',b=$('hmSound'); if(b.dataset.s!==s){ b.dataset.s=s; b.innerHTML=soundEnabled?SPK:MUTE; }
-   var c=HH_CARS[carType]||{name:'Red Racer'}; set(car.children[0],c.name); set(car.children[1],(145+carStat('top')+(engineLevel+carStat('engine'))*3)+' km/h  ·  Change ›'); }
+   var c=HH_CARS[carType]||{name:'Red Racer'}; set(car.children[0],c.name); set(car.children[1],hhTopSpeed()+' km/h  ·  Change ›'); }
  /* ---- live picture behind the menu ---- */
  window.hhHomeCars=function(){ return friends; };
  var T=THREE,W=window.hhWorld,on=false,blend=1,t0=performance.now(),time=0,friends=[],P=new T.Vector3(),Q=new T.Quaternion(),M=new T.Matrix4(),UP=new T.Vector3(0,1,0);
@@ -6055,6 +6064,7 @@ body.hhGar #gx{display:block}#gx *{box-sizing:border-box}#gx button{pointer-even
 .gxC{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:9px;border-radius:15px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.12);font-size:20px}
 .gxC>svg{flex:none;width:44px;height:44px;padding:8px;border-radius:12px;background:rgba(0,0,0,.28);color:var(--c,#ffb02e)}.gxC>div{flex:1;min-width:0}.gxC .gxXp{margin-top:7px}
 .gxB{flex:none;min-width:86px;height:46px;padding:0 13px!important;border-radius:12px;font-size:19px!important;background:linear-gradient(#ffb334,#f2560f);box-shadow:0 4px 0 #98200a}.gxB:active{transform:translateY(3px);box-shadow:0 1px 0 #98200a}.gxB.no{background:#434d74;box-shadow:0 4px 0 #2a3150;color:#c3cbe6!important}.gxB.done{background:#1f9a50;box-shadow:0 4px 0 #0f6331}
+.gxNow{display:block;margin-top:5px;font-size:15px;line-height:1.2;color:#b9c4e6}.gxNow b{color:#fff;font-weight:800}.gxNow i{font-style:normal;font-size:12px;color:#ffb02e}.gxNow b,.gxNow em{white-space:nowrap}.gxNow em{font-style:italic;color:#74e39a}.gxC.up{animation:gxUp .7s}@keyframes gxUp{25%{transform:scale(1.03);border-color:#74e39a;box-shadow:0 0 26px rgba(80,230,140,.6)}}
 .gxBig{width:86px;height:86px;border-radius:24px;font-size:44px;margin:4px auto 10px}
 .gxMid{text-align:center;font-size:21px}.gxMid .gxXp{height:14px;margin:9px 0 7px}
 @media (orientation:portrait){
@@ -6086,7 +6096,18 @@ body.hhGar #gx{display:block}#gx *{box-sizing:border-box}#gx button{pointer-even
   coin:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#f08a12"/><circle cx="16" cy="15" r="13" fill="#ffc928"/><circle cx="16" cy="15" r="9.500" fill="none" stroke="#f0a012" stroke-width="2"/><path d="m16 8.800 1.900 3.900 4.300.6-3.100 3 .7 4.200-3.800-2-3.800 2 .7-4.200-3.100-3 4.300-.6z" fill="#fff6c8"/></svg>'};
  var PAINT=[['Red','#ff3b3b',0],['Blue','#3185ff',250],['Green','#2ecc71',400],['Purple','#9b3bff',600],['Orange','#ff8a1e',800],['Black','#20242a',1000]],
   WRAP=[['No Wrap','none',1,0,'Clean paint'],['Inferno Flames','flame',3,1500,'Hot flames'],['Neon Rush','neon',6,2500,'Bright neon lines'],['Thunder Storm','storm',10,4000,'Lightning bolts'],['Street Tiger','tiger',15,6000,'Tiger stripes'],['Arctic Ice','ice',22,9000,'Cracked ice'],['Galaxy Racer','galaxy',30,14000,'Stars and space']],
-  UPS=[['Engine','engine',250,'+3 km/h top speed each level','#ff9a2e',function(){return engineLevel;},function(){engineLevel++;}],['Handling','handling',200,'Steer faster, with more grip','#4fd6ff',function(){return handlingLevel;},function(){handlingLevel++;}],['Armor','armor',400,'Saves you from one crash every run','#74e39a',function(){return Math.min(1,armorLevel);},function(){armorLevel++;},1],['NOS Tank','turbo',350,'A full NOS tank lasts 1 second longer each level','#ff5d7d',function(){return turboLevel;},function(){turboLevel++;}],['Coin Magnet','magnet',250,'Grab coins from farther away','#ff7ad1',function(){return magnetLevel;},function(){magnetLevel++;}],['Cash Bonus','cash',300,'+10% coins after each run, every level','#ffd23f',function(){return cashLevel;},function(){cashLevel++;}],['Slow-Mo','slow',280,'Slow-Mo lasts 1.5 seconds longer each level','#c79bff',function(){return slowLevel;},function(){slowLevel++;}]],
+  UPS=[['Engine','engine',250,'Much faster car, quicker start','#ff9a2e',function(){return engineLevel;},function(){engineLevel++;}],
+   ['Handling','handling',200,'Quicker steering, less sliding','#4fd6ff',function(){return handlingLevel;},function(){handlingLevel++;}],
+   ['Armor','armor',400,'Drive on after a crash, for free','#74e39a',function(){return Math.min(3,armorLevel);},function(){armorLevel=Math.min(3,armorLevel)+1;},3,[400,1500,4000]],
+   ['NOS Tank','turbo',350,'More NOS, and it fills up faster','#ff5d7d',function(){return turboLevel;},function(){turboLevel++;}],
+   ['Coin Magnet','magnet',250,'Pulls coins to your car','#ff7ad1',function(){return magnetLevel;},function(){magnetLevel++;}],
+   ['Cash Bonus','cash',300,'More money for every run and every road coin','#ffd23f',function(){return cashLevel;},function(){cashLevel++;}],
+   ['Slow-Mo','slow',280,'Longer slow motion, with extra score','#c79bff',function(){return slowLevel;},function(){slowLevel++;}]],
+  /* what you have now and what the next level gives, worked out with the same numbers the game drives with */
+  SHOW={engine:function(){ return ['Top speed',hhTopSpeed()+' km/h']; },handling:function(){ return ['Steering power',Math.round(hhSideMax()/9.2*100)+'%']; },
+   armor:function(){ return ['Free crashes',armorLevel+carStat('armor')+' per run']; },turbo:function(){ return ['Tank',(3+turboLevel)+' s, refill '+Math.round(hhNosFill())+' s']; },
+   magnet:function(){ return ['Magnet reach',magnetLevel?hhMagR().toFixed(1)+' m':'none']; },cash:function(){ return ['Runs','+'+cashLevel*10+'%, coin $'+hhCoinPay()]; },
+   slow:function(){ return ['Lasts',hhSlowTime()+' s, score +'+slowLevel*10+'%']; }},
   KEY={engine:'hhEngineLevel',handling:'hhHandlingLevel',armor:'hhArmorLevel',turbo:'hhTurboLevel',magnet:'hhMagnetLevel',cash:'hhCashLevel',slow:'hhSlowLevel'},
   TOOLS=[['Wrench Set','wrench',0,0,'Your starter tool. It lets you fit upgrades.'],['Tire Kit','tire',0,0,'Your starter tool. It keeps your tires ready.'],['Repair Kit','kit',300,0,'Saves you from one crash. Used up when you crash. You can carry 5.'],['Pro Mechanic Kit','tools',500,5,'All upgrades cost 10% less, forever.'],['Racing Parts Box','gear',850,10,'+10 km/h top speed on every car, forever.']],
   NAV=[['cars','Cars','#ff9a2e'],['paint','Paint','#ff5d7d'],['wraps','Wraps','#c79bff'],['upgrades','Upgrades','#ffd23f'],['tools','Tool Chest','#ff6b5a'],['level','Level','#4fd6ff']];
@@ -6099,7 +6120,9 @@ body.hhGar #gx{display:block}#gx *{box-sizing:border-box}#gx button{pointer-even
  function pay(n,what){ if(currency<n){ hhToast('You need '+money(n-currency)+' more for '+what+'.'); return false; } currency-=n; store.set('highwayHustleCurrency',currency); updateCurrency(); return true; }
  /* tools that really help: Racing Parts Box adds speed, Repair Kit saves one crash */
  var _stat=carStat; carStat=function(k){ return _stat(k)+(k==='top'&&tool(4)?10:0); };
- function upCost(u){ return Math.round(u[2]*(u[5]()+1)*(tool(3)?.9:1)); }
+ var LV={engine:function(d){engineLevel+=d;},handling:function(d){handlingLevel+=d;},armor:function(d){armorLevel+=d;},turbo:function(d){turboLevel+=d;},magnet:function(d){magnetLevel+=d;},cash:function(d){cashLevel+=d;},slow:function(d){slowLevel+=d;}};
+ function peek(k,max){ var a=SHOW[k](),b=''; if(!max){ LV[k](1); b=SHOW[k]()[1]; LV[k](-1); } return '<span class="gxNow">'+a[0]+' <b>'+a[1]+'</b>'+(max?'':' <i>\u25B8</i> <em>'+b+'</em>')+'</span>'; }
+ function upCost(u){ var l=u[5](); return Math.round((u[8]?u[8][Math.min(l,u[8].length-1)]:u[2]*(l+1))*(tool(3)?.9:1)); }
  window.hhUseKit=function(){ var n=kits(); if(n<1)return false; store.set('hhRepairKits',n-1); hhToast('Repair Kit saved you! '+(n-1)+' left'); return true; };
  /* ---- build ---- */
  var gx=document.createElement('div'); gx.id='gx';
@@ -6126,8 +6149,8 @@ body.hhGar #gx{display:block}#gx *{box-sizing:border-box}#gx button{pointer-even
  /* ---- draw ---- */
  function bar(n,v,max,txt){ return '<div class="gxS"><div>'+n+'<b>'+txt+'</b></div><u><i style="width:'+Math.max(4,Math.min(100,v/max*100))+'%"></i></u></div>'; }
  function top(){ var lv=carLevel(),mx=lv>=50,x=mx?500:xpInLevel(),L=$('gxLv'); L.querySelector('i').textContent=lv; L.querySelector('span>span').textContent='Level '+lv; L.querySelector('.gxXp i').style.width=x/5+'%'; L.querySelector('small').textContent=mx?'MAX LEVEL':x+' / 500 XP'; $('gxCoins').children[1].textContent=currency.toLocaleString('en-US'); }
- function stats(){ var c=HH_CARS[view],keep=carType; carType=view; var sp=145+carStat('top')+(engineLevel+carStat('engine'))*3,e=engineLevel+carStat('engine'),h=handlingLevel+carStat('handling'),a=armorLevel+carStat('armor'); carType=keep;
-   $('gxStats').innerHTML='<h3>'+c.name+'</h3><p>'+(view===carType?'Your car now':has(view)?'You own this car':money(c.price))+'</p>'+bar('Top speed',sp-80,220,sp+' km/h')+bar('Engine',e+1,25,''+e)+bar('Handling',h+2,25,''+h)+bar('Crash armor',a>0?1:0,1,a>0?'Yes':'No');
+ function stats(){ var c=HH_CARS[view],keep=carType; carType=view; var sp=hhTopSpeed(),e=engineLevel+carStat('engine'),h=handlingLevel+carStat('handling'),a=armorLevel+carStat('armor'); carType=keep;
+   $('gxStats').innerHTML='<h3>'+c.name+'</h3><p>'+(view===carType?'Your car now':has(view)?'You own this car':money(c.price))+'</p>'+bar('Top speed',sp-80,330,sp+' km/h')+bar('Engine',e+1,25,''+e)+bar('Handling',h+2,25,''+h)+bar('Crash armor',a,4,a>0?a+(a>1?' crashes':' crash'):'No');
    var b=gx.querySelector('#gxPick .gxGo'); b.className='gxGo'+(view===carType?' done':!has(view)&&currency<c.price?' no':''); b.textContent=view===carType?'Selected':has(view)?'Drive this car':'Buy '+money(c.price); }
  function goCar(id){ if(id===carType)return; if(!has(id)){ if(!pay(HH_CARS[id].price,'the '+HH_CARS[id].name))return refresh(); var o=cars(); o.push(id); store.set('hhOwnedCars',JSON.stringify(o)); hhToast('You bought the '+HH_CARS[id].name+'!'); } undo(); wear(id); store.set('hhCarColor',carColor); store.set('hhCarWrap',carWrap); hhSwapCar(id); view=shown=id; dress(); refresh(); }
  var DRAW={
@@ -6139,8 +6162,8 @@ body.hhGar #gx{display:block}#gx *{box-sizing:border-box}#gx button{pointer-even
   wraps:function(){ var cur=pickW||carWrap,lv=carLevel(); body.innerHTML='<div class="gxNote">Tap a wrap to try it on this car for free. Reach its level to unlock it, or buy it now.</div><div class="gxGrid">'+WRAP.map(function(w){ var o=wrapOk(w); return '<button type="button" class="gxCard'+(w[1]===cur?' sel':'')+(o?' own':'')+'" data-i="'+w[1]+'"><img alt="" src="'+PIC['w_'+w[1]]+'">'+w[0]+'<em>'+(o?'Unlocked':'Level '+w[2])+'</em></button>'; }).join('')+'</div>';
     each(function(w){ pickW=w; tryOn((real||{c:carColor}).c,w); refresh(); }); var w=WRAP.filter(function(q){return q[1]===cur;})[0]||WRAP[0],o=wrapOk(w),r=real||{w:carWrap},on=r.w===w[1];
     act('<div>'+w[0]+'<small>'+(o?w[4]:'Free at level '+w[2]+' (you are '+lv+')')+'</small></div>',on?'On your car':o?'Use':'Buy '+money(w[3]),on?'done':!o&&currency<w[3]?'no':'',function(){ if(on)return; if(!o){ if(!pay(w[3],w[0]))return; var a=list('hhOwnedWraps'); a.push(w[1]); store.set('hhOwnedWraps',JSON.stringify(a)); hhToast(w[0]+' is yours!'); } carWrap=w[1]; keepLook(); pickW=null; refresh(); }); },
-  upgrades:function(){ body.innerHTML='<div class="gxNote">Upgrades work on every car you own.'+(tool(3)?' Your Pro Mechanic Kit takes 10% off.':'')+'</div>'+UPS.map(function(u,i){ var X=u[7]||20,l=u[5](),c=upCost(u),m=l>=X; return '<div class="gxC" style="--c:'+u[4]+'">'+I[u[1]]+'<div>'+u[0]+' <span style="color:#ffd45c">'+l+'</span><span style="opacity:.55"> / '+X+'</span><small>'+u[3]+'</small><div class="gxXp"><i style="width:'+l/X*100+'%"></i></div></div><button type="button" class="gxB'+(m?' done':currency<c?' no':'')+'" data-i="'+i+'">'+(m?'MAX':money(c))+'</button></div>'; }).join('');
-    each(function(i){ var u=UPS[+i]; if(u[5]()>=(u[7]||20))return; if(!pay(upCost(u),u[0]))return; u[6](); store.set(KEY[u[1]],u[5]()); hhToast(u[0]+' is now level '+u[5]()+'!'); refresh(); }); act(); },
+  upgrades:function(){ body.innerHTML='<div class="gxNote">Upgrades work on every car you own.'+(tool(3)?' Your Pro Mechanic Kit takes 10% off.':'')+'</div>'+UPS.map(function(u,i){ var X=u[7]||20,l=u[5](),c=upCost(u),m=l>=X; return '<div class="gxC" style="--c:'+u[4]+'">'+I[u[1]]+'<div>'+u[0]+' <span style="color:#ffd45c">'+l+'</span><span style="opacity:.55"> / '+X+'</span><small>'+u[3]+'</small>'+peek(u[1],m)+'<div class="gxXp"><i style="width:'+l/X*100+'%"></i></div></div><button type="button" class="gxB'+(m?' done':currency<c?' no':'')+'" data-i="'+i+'">'+(m?'MAX':money(c))+'</button></div>'; }).join('');
+    each(function(i){ var u=UPS[+i]; if(u[5]()>=(u[7]||20))return; if(!pay(upCost(u),u[0]))return; u[6](); store.set(KEY[u[1]],u[5]()); var q=SHOW[u[1]](); hhToast(u[0]+' level '+u[5]()+': '+q[0]+' '+q[1]); refresh(); var C=body.querySelectorAll('.gxC')[+i]; if(C)C.classList.add('up'); }); act(); },
   tools:function(){ body.innerHTML='<div class="gxNote">Buy a tool once and keep it. Repair Kits are used up.</div>'+TOOLS.map(function(t,i){ var own=i!==2&&tool(i),lock=carLevel()<t[3]&&!own,full=i===2&&kits()>=5; return '<div class="gxC" style="--c:'+['#a9b8e8','#a9b8e8','#ff5d7d','#ffb02e','#4fd6ff'][i]+'">'+I[t[1]]+'<div>'+t[0]+(i===2?' <span style="color:#ffd45c">x'+kits()+'</span>':'')+'<small>'+t[4]+'</small></div><button type="button" class="gxB'+(own||full?' done':lock||currency<t[2]?' no':'')+'" data-i="'+i+'">'+(own?'Owned':full?'Full':lock?'Level '+t[3]:money(t[2]))+'</button></div>'; }).join('');
     each(function(i){ i=+i; var t=TOOLS[i]; if(i!==2&&tool(i))return; if(i===2&&kits()>=5){ hhToast('You can carry 5 Repair Kits.'); return; } if(carLevel()<t[3]){ hhToast('Reach level '+t[3]+' to buy the '+t[0]+'.'); return; } if(!pay(t[2],'the '+t[0]))return; if(i===2)store.set('hhRepairKits',kits()+1); else store.set('hhToolOwned'+i,'1'); hhToast('You got the '+t[0]+'!'); refresh(); }); act(); },
   level:function(){ var lv=carLevel(),mx=lv>=50,x=mx?500:xpInLevel(); body.innerHTML='<div class="gxMid"><div class="gxBig">'+lv+'</div>'+(mx?'You reached the highest level!':'Level '+lv)+'<div class="gxXp"><i style="width:'+x/5+'%"></i></div><small style="font:500 15px Arial,sans-serif;color:#b9c4e6">'+(mx?'MAX LEVEL':x+' / 500 XP. You need '+(500-x)+' more for level '+(lv+1)+'.')+'</small></div><div class="gxNote" style="margin:16px 2px 10px;text-align:center">Every 1 score in a run gives you 1 XP. You keep your XP when you crash.</div>'
@@ -6182,8 +6205,8 @@ body.hhGar #gx{display:block}#gx *{box-sizing:border-box}#gx button{pointer-even
  function flat(a){ var i,c=player.children; for(i=0;i<c.length;i++){ var w=c[i],W=(player.userData.wheels||[]).indexOf(w)>=0; if(!W&&!(w.isMesh&&(w.userData.p0||w.position.z>.004&&w.position.z<.03&&w.position.x===0)))continue; var p=w.userData.p0||(w.userData.p0=w.position.clone()); w.rotation.order='ZYX'; w.rotation.y=-a; w.position.set(p.x*Math.cos(a)-p.z*Math.sin(a),p.y,p.z*Math.cos(a)+p.x*Math.sin(a)); } }
  var tip=store.get('hhSteerTip','')?-1:0,st=0,EDGE=5.88,keyL=0,keyR=0,btnD=0,dragOn=false,scr=0,seq=0;
  window.hhTurnIn=function(){ return dragOn?drag:btnD||(keyL&&keyR?(keyL>keyR?-1:1):keyL?-1:keyR?1:0); };
- window.hhSteer=function(dt){ var P=player.position,ice=window.hhSeason&&hhSeason.get()==='snow',h=handlingLevel+carStat('handling'),eff=speed*vfrac*SPEEDK*(boostT>0?1.45:1),A=Math.min(11.5,9.2+h*.32),
-     side=A*(1-Math.exp(-(eff*1.35+1.4)/A)),grip=(ice?8:18)+h*.3,slip=slipTimer>0,inp=slip?0:hhTurnIn(),left=dt,ax=0,v0;
+ window.hhSteer=function(dt){ var P=player.position,ice=window.hhSeason&&hhSeason.get()==='snow',h=handlingLevel+carStat('handling'),eff=speed*vfrac*SPEEDK*(boostT>0?1.45:1),A=hhSideMax(),
+     side=A*(1-Math.exp(-(eff*1.35+1.4)/A)),grip=(ice?8:18)+carStat('handling')*.3+handlingLevel*.5,slip=slipTimer>0,inp=slip?0:hhTurnIn(),left=dt,ax=0,v0;
    push=Math.max(0,push-dt); if(push>0&&inp*P.x>0){ inp=0; grip=3.5; }
    while(left>1e-5){ var q=Math.min(left,.008); left-=q;
      var r=dragOn?14:inp===0?13:inp*st<0?17:8.5+h*.2; st+=clamp(inp-st,r*q);                                                         // the wheel needs time to turn, and comes back by itself
@@ -6197,7 +6220,7 @@ body.hhGar #gx{display:block}#gx *{box-sizing:border-box}#gx button{pointer-even
    turn+=(st*.92-turn)*Math.min(1,dt*22);
    if(!(window.hhFxOn&&hhFxOn())){ var o=player.rotation; o.z+=(yaw-o.z)*Math.min(1,dt*16); o.y+=(roll-o.y)*Math.min(1,dt*9); o.x+=((brk?.018:thr?-.010:0)-o.x)*Math.min(1,dt*7); flat(o.y); } else flat(0); };
  function rail(s,k){ vfrac=Math.max(6/145,vfrac*(1-.10*k)); if(window.hhScrape)hhScrape(s,k); }
- window.hhSlip=function(){ var P=player.position,d=Math.abs(vx)>1?Math.sign(vx):Math.random()<.5?-1:1; if(P.x*d>3.2)d=-d; vx=d*Math.max(2.6,Math.min(4.2,Math.abs(vx)))*Math.min(1,.35+vfrac); st=0; slipTimer=.6; playerX=P.x+d; };      // oil: the car slides on, you can not steer for a moment
+ window.hhSlip=function(){ var P=player.position,d=Math.abs(vx)>1?Math.sign(vx):Math.random()<.5?-1:1; if(P.x*d>3.2)d=-d; vx=d*Math.max(2.6,Math.min(4.2,Math.abs(vx)))*Math.min(1,.35+vfrac); st=0; slipTimer=.6*(1-Math.min(20,handlingLevel)*.035); playerX=P.x+d; };      // oil: the car slides on, you can not steer for a moment
  /* keys: hold them down. the last one you press wins */
  function side(e){ var c=e.code,k=e.key; return c==='KeyA'||c==='ArrowLeft'||k==='ArrowLeft'||k==='a'||k==='A'?-1:c==='KeyD'||c==='ArrowRight'||k==='ArrowRight'||k==='d'||k==='D'?1:0; }
  addEventListener('keydown',function(e){ var d=side(e); if(!d||e.ctrlKey||e.metaKey||e.altKey)return; if(running&&!paused)e.preventDefault(); if(e.repeat&&(d<0?keyL:keyR))return; if(d<0)keyL=++seq; else keyR=++seq; });
@@ -6461,10 +6484,10 @@ html body #gameover #restart{height:64px;border:0!important;background:linear-gr
  function slow(){ var lv=carLevel(); set($('hhLv').children[0],''+lv); set(H.querySelector('#hhLv em'),'Level '+lv); H.querySelector('#hhLv u').style.width=(lv>=50?100:xpInLevel()/5)+'%';
    if(currency!==money){ if(money!==null&&currency>money){ $('hhCash').classList.remove('pop'); void $('hhCash').offsetWidth; $('hhCash').classList.add('pop'); } money=currency; set($('hhCash').lastChild,currency.toLocaleString('en-US')); }
    set(H.querySelector('#hhScore b'),''+Math.floor(score));
-   [[hhSafe>0,'SAFE '+Math.ceil(hhSafe)],[hasShield,'SHIELD'],[armorReady,'ARMOR'],[slowmoTimer>0,'SLOW-MO '+Math.ceil(slowmoTimer)]].forEach(function(q,i){ cls(CH[i],'on',!!q[0]); if(q[0])set(CH[i],q[1]); }); }
+   [[hhSafe>0,'SAFE '+Math.ceil(hhSafe)],[hasShield,'SHIELD'],[armorReady,armorReady>1?'ARMOR x'+armorReady:'ARMOR'],[slowmoTimer>0,'SLOW-MO '+Math.ceil(slowmoTimer)]].forEach(function(q,i){ cls(CH[i],'on',!!q[0]); if(q[0])set(CH[i],q[1]); }); }
  (function tick(){ requestAnimationFrame(tick); var t=performance.now(),dt=Math.min(.1,Math.max(0,(t-last)/1000)); last=t; var on=running&&!paused;
    if(on!==shown){ shown=on; H.classList.toggle('on',on); if(on){ if(score<1){ money=null; rpm=0; kmh=6; H.classList.remove('in'); void H.offsetWidth; H.classList.add('in'); setTimeout(function(){ H.classList.remove('in'); },1100); } n=0; } } if(!on)return;
-   var top=145+carStat('top')+(engineLevel+carStat('engine'))*3,k=Math.max(6,vfrac*top*(boostT>0?1.3:1)); kmh+=(k-kmh)*Math.min(1,dt*12); rpm=.9+6.7*hhBox.frac; var f=Math.max(0,Math.min(1,rpm/8));
+   var top=hhTopSpeed(),k=Math.max(6,vfrac*top*(boostT>0?1.3:1)); kmh+=(k-kmh)*Math.min(1,dt*12); rpm=.9+6.7*hhBox.frac; var f=Math.max(0,Math.min(1,rpm/8));
    eA.setAttribute('stroke-dashoffset',(SW*(1-f)).toFixed(1)); eT.setAttribute('transform','rotate('+(A0+(A1-A0)*f).toFixed(1)+' 100 100)'); set(eS,''+Math.round(kmh)); set(eG,thr||vfrac>.08?''+(Math.min(5,Math.floor(vfrac*6))+1):'N'); cls(G,'boost',boostT>0); cls(G,'red',rpm>=6.5); cls(H,'inside',!!(window.hhInside&&hhInside()));
    cls(gas,'on2',!!thr); cls(br,'on2',!!brk); if(n++%6===0)slow(); })();
 })();
@@ -6488,7 +6511,7 @@ html body #gameover #gameoverSpinBtn,html body #gameover #gameoverHomeBtn{white-
  var go=document.getElementById('gameover'),re=document.getElementById('restart'),info=document.createElement('div'),b=document.createElement('button'),cost=0; info.id='hhPayInfo'; b.id='hhPay'; b.type='button'; go.insertBefore(info,re); go.insertBefore(b,re);
  function usd(n){ return '$'+n.toLocaleString('en-US'); }
  /* price: what you hit + how fast you were, then x2 for every repair you already bought in this run */
- function price(){ var o=window.hhCrashO,h=o?o.userData.halfH:1,kind=h>2?['a truck',250]:h<.9?['a motorbike',100]:['a car',150],top=145+carStat('top')+(engineLevel+carStat('engine'))*3,v=Math.max(6,Math.round(vfrac*top*(boostT>0?1.3:1)));
+ function price(){ var o=window.hhCrashO,h=o?o.userData.halfH:1,kind=h>2?['a truck',250]:h<.9?['a motorbike',100]:['a car',150],top=hhTopSpeed(),v=Math.max(6,Math.round(vfrac*top*(boostT>0?1.3:1)));
    return {what:kind[0],v:v,cost:Math.round((kind[1]+v)/10)*10*Math.pow(2,hhFixN)}; }
  function paint(){ var no=currency<cost; b.classList.toggle('no',no); b.setAttribute('aria-disabled',no); b.innerHTML='DAMAGE COST '+usd(cost)+'<small>'+(no?'You need '+usd(cost-currency)+' more':'Pay and keep driving')+'</small>'; info.lastChild.innerHTML='You have <b>'+usd(currency)+'</b>'; }
  var _e=window.endGame; window.endGame=function(){ var p=price(),r=_e.apply(this,arguments); cost=p.cost; info.innerHTML='<span>You hit '+p.what+' at '+p.v+' km/h</span><span></span>'; paint(); return r; };
@@ -6528,7 +6551,7 @@ html body #gameover #gameoverSpinBtn,html body #gameover #gameoverHomeBtn{white-
    bottle:function(){ fill(.35); hhPop('NOS +35%','#7cecff'); if(window.hhPlayHit)hhPlayHit('bottle'); }};
  /* a full tank lasts 3 seconds, and 1 second more for each NOS Tank level */
  window.hhNosTick=function(dt){ var want=(held||key)&&!brk&&tank>0; if(want&&!on&&tank<.04)want=false;
-   if(want){ if(!on&&window.hhPlayHit)hhPlayHit('nos'); on=true; tank=Math.max(0,tank-dt/(3+turboLevel)); boostT=.06+dt; if(tank<=0){ on=false; held=held&&false; } } else { on=false; tank=Math.min(1,tank+dt/45); }
+   if(want){ if(!on&&window.hhPlayHit)hhPlayHit('nos'); on=true; tank=Math.max(0,tank-dt/(3+turboLevel)); boostT=.06+dt; if(tank<=0){ on=false; held=held&&false; } } else { on=false; tank=Math.min(1,tank+dt/hhNosFill()); }
    /* CLOSE PASS: you left the lane in the last moment, or the car went by with almost no space */
    var eff=speed*vfrac*SPEEDK*(on?1.45:1),px=player.position.x,py=player.position.y,t=performance.now()/1000; if(vfrac<.35)return;
    for(var i=0;i<obstacles.length;i++){ var o=obstacles[i],u=o.userData; if(!u.lethal||u.nsDone)continue; var dy=o.position.y-py,dx=Math.abs(o.position.x-px)-u.halfW-.55,L=u.halfH+1;
@@ -6701,7 +6724,7 @@ html body #gameover{max-height:calc(100vh - 8px);overflow-y:auto!important;touch
  #gxWin{top:6px;right:10px;bottom:calc(var(--n) + 16px);width:min(440px,52vw);border-radius:15px}#gxWin header{height:36px;font-size:20px;padding:0 4px 0 13px}#gxX{width:34px;height:34px}#gxX svg{width:18px;height:18px}
  #gxBody{padding:8px}#gxFoot{padding:6px 10px 10px;gap:10px}#gxFoot div{font-size:17px;line-height:1.05}#gxFoot small,.gxC small{font-size:12px;line-height:1.2;margin-top:2px}#gxFoot small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}#gxFoot .gxGo{height:36px;min-width:118px;padding:0 13px!important;font-size:17px!important;border-radius:11px}
  .gxGrid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:7px}.gxCard{padding:3px 3px 6px!important;border-radius:11px;font-size:14px!important}.gxCard em{font-size:12.500px;margin-top:1px}.gxPaint{height:40px;margin:1px 1px 5px;border-radius:8px}
- .gxNote{font-size:12.500px;margin:0 2px 7px}.gxC{padding:7px 9px;gap:9px;margin-bottom:6px;border-radius:11px;font-size:16px}.gxC>svg{width:34px;height:34px;padding:6px;border-radius:9px}.gxB{height:36px;min-width:70px;font-size:16px!important}.gxBig{width:54px;height:54px;font-size:29px;border-radius:15px;margin:0 auto 6px}.gxMid{font-size:17px}
+ .gxNow{margin-top:2px;font-size:12.500px}.gxNote{font-size:12.500px;margin:0 2px 7px}.gxC{padding:7px 9px;gap:9px;margin-bottom:6px;border-radius:11px;font-size:16px}.gxC>svg{width:34px;height:34px;padding:6px;border-radius:9px}.gxB{height:36px;min-width:70px;font-size:16px!important}.gxBig{width:54px;height:54px;font-size:29px;border-radius:15px;margin:0 auto 6px}.gxMid{font-size:17px}
  /* driving: more road, but every button is still big enough for a thumb */
  #hhHud{--b:clamp(47px,16.500vh,64px)!important;--g:7px!important;--mb:max(9px,env(safe-area-inset-bottom))!important}
  #hhHud #hhSteerControls .hhSteerArrow{width:calc(var(--b)*1.3)!important;height:calc(var(--b)*1.14)!important}
