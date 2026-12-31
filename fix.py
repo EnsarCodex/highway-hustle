@@ -62,6 +62,7 @@ MEM="""<script>
 /* when the browser blocks saving (file previews), remember things while the game is open */
 (function(){
   try{ var k='hhTest'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return; }catch(e){}
+  window.hhMem=true;
   var m=new Map();
   var mem={getItem:function(k){k=String(k);return m.has(k)?m.get(k):null},setItem:function(k,v){m.set(String(k),String(v))},removeItem:function(k){m.delete(String(k))},clear:function(){m.clear()},key:function(i){var a=Array.from(m.keys());return i<a.length?a[i]:null},get length(){return m.size}};
   try{ Object.defineProperty(window,'localStorage',{value:mem,configurable:true}); }catch(e){}
@@ -126,6 +127,34 @@ i=s.rindex('</html>'); s=s[:i]+open('maps.js',encoding='utf-8').read().replace('
 # every map has its own song (song/make.py writes them)
 import base64 as b64s
 i=s.rindex('</html>'); s=s[:i]+''.join('<script type="text/plain" id="hhSong_'+k+'">'+b64s.b64encode(open('song/'+k+'.mp3','rb').read()).decode()+'</script>\n' for k in ('summer','fall','snow','desert','neon'))+s[i:]
+# small fixes (small.js): settings in the pause menu, very small phones, commas
+r("getElementById('pauseScore').textContent=Math.floor(score);","getElementById('pauseScore').textContent=Math.floor(score).toLocaleString('en-US');")
+r("getElementById('pauseBest').textContent=highScore;","getElementById('pauseBest').textContent=highScore.toLocaleString('en-US');")
+r("getElementById('pauseCash').textContent='$'+currency;","getElementById('pauseCash').textContent='$'+currency.toLocaleString('en-US');")
+r("innerHTML='Score: '+fs+(earn>0?'<br><small style=\"color:#ffd93b\">+'+earn+'","innerHTML='Score: '+fs.toLocaleString('en-US')+(earn>0?'<br><small style=\"color:#ffd93b\">+'+earn.toLocaleString('en-US')+'")
+r("refreshSoundButtons();showPauseDetails('settings')});","refreshSoundButtons()});")
+r("""Your Best Score</div><div class="menuStat">'+highScore+'""","""Your Best Score</div><div class="menuStat">'+highScore.toLocaleString('en-US')+'""")
+i=s.rindex('</html>'); s=s[:i]+open('small.js',encoding='utf-8').read()+s[i:]
+# own layout for phones held sideways (phone.js)
+i=s.rindex('</html>'); s=s[:i]+open('phone.js',encoding='utf-8').read()+s[i:]
+# quitting saves the run, leaving the game pauses it, top buttons work with a second finger (safe.js)
+r("function endGame(){running=false;paused=false;const fresh","""function hhBank(){const fresh=Math.max(0,Math.floor(score)-hhPaid);if(!fresh)return 0;hhPaid+=fresh;carXP+=fresh;store.set('hhCarXP',carXP);const earn=Math.floor(fresh*(1+cashLevel*.10)*(1+(window.hhMaps?hhMaps.bonus():0)));currency+=earn;store.set('highwayHustleCurrency',currency);updateCurrency();const fs=Math.floor(score),old=highScore;if(fs>old){highScore=fs;store.set('highwayHustleHighScore',fs);highUI();if(old>0&&window.hhRoller)hhRoller()}return earn}
+function endGame(){running=false;paused=false;const fresh""")
+r("if(prior>0&&highScore>prior)unlock('roller'); return r; }; }","if(prior>0&&highScore>prior)unlock('roller'); return r; }; } window.hhRoller=function(){unlock('roller')};")
+r("quitHomeBtn.addEventListener('click',quitToHome);","quitHomeBtn.addEventListener('click',()=>quitToHome());")
+# leaderboard on this device (board.js). the old one needed a claude.ai account
+i=s.index('/* ---- Global leaderboard'); a=s.rindex('<script>',0,i); b=s.index('</script>',i)+9; s=s[:a]+s[b:]
+r('<div class="menuItem" id="hhLB">🌎 Global Leaderboard<br>Loading…</div>','<div class="menuItem" id="hhLB"></div>'); r("title.textContent='Leaderboards'","title.textContent='Leaderboard'")
+r("if(!fresh)return 0;hhPaid+=fresh;","if(!fresh)return 0;if(window.hhTopRun)hhTopRun();hhPaid+=fresh;")
+# Spin & Win: no fake ad. one free spin for each run with 200 score or more
+i=s.index("   +'#adLayer{position:absolute"); j=s.index("  document.head.appendChild(css);",i); s=s[:i]+"   ;\n"+s[j:]
+i=s.index("   +'<div id=\"adLayer\">"); j=s.index("  document.body.appendChild(panel);",i); s=s[:i]+"   +'</div>';\n"+s[j:]
+i=s.index("  function watchAd(){"); j=s.index("  document.getElementById('spinGo').onclick",i); s=s[:i]+s[j:]
+r("if(spinning||used)return; spinning=true; this.disabled=true; msg(''); watchAd(); };","if(spinning||used)return; spinning=true; this.disabled=true; msg(''); spin(); };")
+r('WATCH AD &amp; SPIN<','SPIN NOW<'); r('Watch 1 ad to spin the wheel for bonus coins.','One free spin for this run.'); r("g1.innerHTML='WATCH AD &amp; SPIN';","g1.innerHTML='SPIN NOW';")
+r("if(g2){g2.disabled=false;g2.style.opacity='1';g2.textContent='Spin & Win';}","if(g2){var far=Math.floor(score)>=200;g2.disabled=!far;g2.style.opacity=far?'1':'.55';g2.textContent=far?'Spin & Win':'Spin: score 200';}")
+i=s.rindex('</html>'); s=s[:i]+open('board.js',encoding='utf-8').read()+s[i:]
+i=s.rindex('</html>'); s=s[:i]+open('safe.js',encoding='utf-8').read()+s[i:]
 # loading screen (loading.html): first thing on the page, hides the old menu while the file loads
 LS="""<style>
 html{background:#0d1229!important}html:not(.hhReady) body{background:#0d1229!important}

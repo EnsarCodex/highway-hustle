@@ -143,7 +143,7 @@ body.hhGar #gx{display:block}#gx *{box-sizing:border-box}#gx button{pointer-even
  var inside=false; function watch(){ var s=ws.classList.contains('show'); if(s===inside)return; inside=s; document.body.classList.toggle('hhGar',s); if(s){ view=shown=carType; win=''; gx.classList.remove('open'); mark(); refresh(); } else { win=''; undo(); gx.classList.remove('open'); if(shown!==carType){ view=null; show(carType); } } }
  new MutationObserver(watch).observe(ws,{attributes:true,attributeFilter:['class']});
  /* keep the car in the free part of the screen while a window is open */
- var sx=0,sy=0; window.hhGarCam=function(cam,el){ var W=el.clientWidth||innerWidth,H=el.clientHeight||innerHeight,tall=H>W,r=win?$('gxWin'):null,tx=r&&!tall?(r.offsetWidth+14)/2:tall?W*.13:0,ty=tall?(r?H*.38:H*.035):(r?H*.02:H*.085); sx+=(tx-sx)*.16; sy+=(ty-sy)*.16; if(Math.abs(sx)<.5&&Math.abs(sy)<.5){ if(cam.view&&cam.view.enabled)cam.clearViewOffset(); } else cam.setViewOffset(W,H,sx,sy,W,H); };
+ var sx=0,sy=0; window.hhGarCam=function(cam,el){ var W=el.clientWidth||innerWidth,H=el.clientHeight||innerHeight,tall=H>W,r=win?$('gxWin'):null,tx=r&&!tall?(r.offsetWidth+14)/2-(H<=440&&!$('gxStats').classList.contains('hide')?$('gxStats').offsetWidth*.5:0):tall?W*.13:0,ty=tall?(r?H*.38:H*.035):(r?H*.02:H<=440?H*.15:H*.085); sx+=(tx-sx)*.16; sy+=(ty-sy)*.16; if(Math.abs(sx)<.5&&Math.abs(sy)<.5){ if(cam.view&&cam.view.enabled)cam.clearViewOffset(); } else cam.setViewOffset(W,H,sx,sy,W,H); };
  window.hhGarageUI={open:open,close:close};
 })();
 </script>
