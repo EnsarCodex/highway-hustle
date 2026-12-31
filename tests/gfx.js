@@ -1,0 +1,5 @@
+// pictures of the graphics: node gfx.js TAG [cars]
+const L=require('./lib');(async()=>{const tag=process.argv[2],G=process.argv[3]||'high';const p=await L.open({w:1210,h:620,ls:{hhGraphics:G,hhOwnedMaps:'["summer","fall","snow","desert","neon"]',hhOwnedCars:'["pickup","coupe","rally","muscle","hyper","hauler"]'}});
+for(const [m,c,s] of [['neon','hyper',700],['summer','pickup',700]]){await p.evaluate(([m,c,s])=>{if(running)quitToHome();hhSeason.set(m);if(c!==carType)hhSwapCar(c);startBtn.click();mpGo.click();const d=renderer.hhDraw;renderer.hhDraw=()=>{};for(let i=0;i<420;i++){thr=1;hhSafe=2;score=s;__step(1)}renderer.hhDraw=d;hhSafe=0},[m,c,s]);await p.evaluate(()=>{thr=1;hhSafe=.01;__step(2)});await p.pic('gf_'+tag+'_'+m);
+await p.evaluate(()=>{hhNos&&0;boostT=1.5;const d=renderer.hhDraw;renderer.hhDraw=()=>{};for(let i=0;i<50;i++){hhSafe=1;boostT=1.5;thr=1;__step(1)}renderer.hhDraw=d;hhSafe=.01;__step(2)});await p.pic('gf_'+tag+'_'+m+'_nos')}
+console.log([...new Set(p.logs)].slice(0,4));await p.b.close()})()

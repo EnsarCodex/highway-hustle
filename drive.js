@@ -60,7 +60,7 @@
  /* view from outside: low and close behind the car. it glides with the car, leans into turns, and pulls back when you speed up */
  var cx=0,cb=0,cv=0,cr=0; window.hhChase=function(dt){ if(running&&paused)dt=0; var tall=camera.aspect<1,b=boostT>0?1:0,k=function(r){ return Math.min(1,dt*r); };
    cx+=(player.position.x-cx)*k(10.5); cb+=((thr?.35:0)-(brk?.6:0)+b*.45-cb)*k(2.6); cv+=(vfrac+b*.75-cv)*k(3.2); cr+=(clamp(vx*.0042,.05)-cr)*k(7);
-   var X=cx*.90,sh=running&&!paused?vfrac*vfrac*.022+b*.02:0,d=(tall?8.6:6.5)+cv*.2+cb,h=(tall?4.7:3.25)+cv*.25; camera.fov=(tall?65:52)+11*cv;
+   var X=cx*.90,sh=running&&!paused?vfrac*vfrac*.022+b*.02:0,d=(tall?8.6:6.5)+cv*.2+cb,h=(tall?4.7:3.25)+cv*.25; camera.fov=(tall?65:52)+11*cv+4*Math.min(1,window.hhBlur?hhBlur():0);
    camera.position.set(X+(Math.random()-.5)*sh,h+(window.hhJolt||0)*.55+(Math.random()-.5)*sh,-player.position.y+d); camera.lookAt(X+(cx-X)*.5,tall?.7:1.05,-player.position.y-9); camera.rotateZ(-cr); camera.updateProjectionMatrix(); };
  /* the camera sits where the driver's eyes are */
  window.hhInside=function(){ return inside&&running; };

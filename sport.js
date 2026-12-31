@@ -11,21 +11,42 @@
   }
   window.hhStudioEnv=studioEnv;                            // the garage uses the same reflections
   var AY=0.74, AZ=0.275, AR=0.306;                        // wheel arches: position and radius
-  function sportShader(m,arch,tone,coat){                       // cuts clean round wheel arches; tone = keeps colours deep in the bright race scene
-    m.onBeforeCompile=function(s){inject(s,arch,!!tone,coat||0);};
-    m.customProgramCacheKey=function(){return 'sport'+(arch?(arch.r||1)+'_'+(arch.x||0):0)+(tone?1:0)+'c'+(coat||0);};
+  /* HARD SURFACE: vents, grilles and panel gaps are cut into the paint, with a rounded edge and a dark deep inside.
+     each cut: plane (t = seen from above, s = from the side, b = from behind, f = from the front), middle a,b, half size, how many, step, slant */
+  var CUTS={
+   racer:[['t',.215,.800,.085,.0130,4,.048,.30],['t',.455,-.735,.052,.0110,4,.044,.0],['t',.440,.760,.044,.0110,3,.044,.0],['b',.395,.300,.0095,.050,4,.032,.12],['s',.372,.400,.0085,.060,3,.030,.35]],
+   coupe:[['t',.225,.790,.095,.0130,3,.052,.35],['t',.480,-.740,.055,.0115,4,.046,.0],['t',.470,.760,.046,.0115,3,.045,.0],['b',.430,.330,.0100,.055,4,.034,.0],['s',.368,.430,.0090,.066,3,.032,.30]],
+   rally:[['t',.200,.850,.070,.0120,3,.048,.0],['t',.490,.755,.044,.0115,3,.045,.0],['b',.440,.350,.0110,.045,3,.040,.0],['s',.345,.440,.0095,.060,3,.034,.0]],
+   muscle:[['t',.270,.760,.050,.0125,4,.048,.0],['t',.485,-.740,.050,.0115,3,.045,.0],['b',.445,.330,.0110,.046,3,.040,.0],['s',.352,.420,.0100,.060,3,.036,.40]],
+   hyper:[['t',.235,.830,.080,.0125,4,.046,.45],['t',.490,-.735,.060,.0115,5,.043,.0],['t',.455,.740,.050,.0110,3,.043,.0],['b',.440,.350,.0090,.070,5,.028,.18],['s',.350,.360,.0085,.070,4,.028,.45]],
+   hauler:[['t',.260,.760,.080,.0140,4,.054,.0],['b',.455,.640,.0110,.050,3,.040,.0],['s',.300,.640,.0110,.050,3,.042,.0]]};
+  var GAPS={racer:[-.86,.395,.045],coupe:[-.88,.430,.045],rally:[-.86,.500,.050],muscle:[-.90,.470,.050],hyper:[-.92,.430,.045],hauler:[-.86,.640,.055]};      // fuel cap: y, z, radius
+  window.hhPaintU={way:{value:0},night:{value:0},neo:{value:0}};      // lamps and neon that slide over the paint while you drive
+  function carveGLSL(k){ var f=function(v){ v=v.toFixed(4); return v<0?'('+v+')':v; },q='float hhBox2(vec2 p,vec2 h){vec2 d=abs(p)-h;return length(max(d,0.))+min(max(d.x,d.y),0.)-.004;}\nfloat hhCarve(vec3 p,vec3 n){float d=1.,e;vec2 v;float ax=abs(p.x);\n';
+    (CUTS[k]||CUTS.racer).forEach(function(c){ var pl=c[0],on=pl==='t'?'n.z>.45':pl==='s'?'abs(n.x)>.5&&abs(p.x)>.3':pl==='b'?'n.y<-.30&&p.y<-.8':'n.y>.3&&p.y>.8',a=pl==='s'?'p.y':'ax',b=pl==='t'?'p.y':'p.z',row=pl==='t';
+      q+='if('+on+'){v=vec2('+a+'-'+f(c[1])+','+b+'-'+f(c[2])+');'+(row?'v.y+=v.x*'+f(c[7])+';v.y-='+f(c[6])+'*clamp(floor(v.y/'+f(c[6])+'+.5+'+f(c[5]%2?0:.5)+')-'+f(c[5]%2?0:.5)+','+f(-(c[5]-1)/2)+','+f((c[5]-1)/2)+');':'v.x+=v.y*'+f(c[7])+';v.x-='+f(c[6])+'*clamp(floor(v.x/'+f(c[6])+'+.5+'+f(c[5]%2?0:.5)+')-'+f(c[5]%2?0:.5)+','+f(-(c[5]-1)/2)+','+f((c[5]-1)/2)+');')+'d=min(d,hhBox2(v,vec2('+f(c[3])+','+f(c[4])+')));}\n'; });
+    var g=GAPS[k]||GAPS.racer; q+='if(n.x>.5&&p.x>.3)d=min(d,abs(length(p.yz-vec2('+f(g[0])+','+f(g[1])+'))-'+f(g[2])+')-.0026);\n';
+    return q+'return min(d,.05);}\n'; }
+  function sportShader(m,arch,tone,coat,kind){                       // cuts clean round wheel arches; tone = keeps colours deep in the bright race scene
+    m.onBeforeCompile=function(s){inject(s,arch,!!tone,coat||0,kind);};
+    m.customProgramCacheKey=function(){return 'sport'+(arch?(arch.r||1)+'_'+(arch.x||0):0)+(tone?1:0)+'c'+(coat||0)+(kind||'');};
     return m;
   }
-  function inject(s,arch,tone,coat){
+  function inject(s,arch,tone,coat,kind){
     s.vertexShader='varying vec3 vSP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vSP=position;');
     s.fragmentShader='varying vec3 vSP;\n'+s.fragmentShader;
+    if(kind){ s.vertexShader='varying vec3 vNO;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vNO=normal;');
+      s.fragmentShader='varying vec3 vNO;\n'+carveGLSL(kind)+s.fragmentShader
+       .replace('#include <map_fragment>','#include <map_fragment>\n float hhD=hhCarve(vSP,normalize(vNO)),hhW=clamp(length(fwidth(vSP))*.7,.0004,.006),hhIn=1.-smoothstep(-hhW,hhW,hhD),hhDeep=smoothstep(0.,.0075,-hhD);diffuseColor.rgb*=mix(1.,.10,hhIn*(.55+.45*hhDeep));diffuseColor.rgb*=1.-.35*(1.-smoothstep(0.,.010,hhD))*(1.-hhIn);')
+       .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n if(hhD<.0105&&hhW<.0045){float hh=smoothstep(-.0050,.0050,hhD)*.0060;vec3 sp=-vViewPosition,sx=dFdx(sp),sy=dFdy(sp);vec2 dh=vec2(dFdx(hh),dFdy(hh))*(1.-smoothstep(.0018,.0045,hhW));vec3 r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*(gl_FrontFacing?1.:-1.);vec3 gd=sign(dt)*(dh.x*r1+dh.y*r2);normal=normalize(max(abs(dt),1e-9)*normal-gd*1.6);}'); }
+    var P2=window.hhPaintU; s.uniforms.pWay=P2.way; s.uniforms.pNight=P2.night; s.uniforms.pNeo=P2.neo;
     var q=arch&&arch.r?arch:{y:AY,z:AZ,r:AR};
     if(arch)s.fragmentShader=s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n if(abs(vSP.x)>'+(q.x||.36).toFixed(2)+'&&length(vec2(abs(vSP.y)-'+q.y.toFixed(3)+',vSP.z-'+q.z.toFixed(3)+'))<'+q.r.toFixed(3)+')discard;');
     // CLEAR COAT: a thin glass-like layer over the paint with its own sharp mirror and sun spark. coat 2 (garage) also shows metal flakes in the paint
-    if(coat)s.fragmentShader=s.fragmentShader.replace('void main() {','float hFl(vec3 p){return fract(sin(dot(floor(p),vec3(12.98,78.23,37.71)))*43758.5);}\nvoid main() {\n vec3 hhCoat=vec3(0.);float hhF=0.;')
-      .replace('#include <envmap_fragment>',(coat===2?'{float fl=pow(hFl(vSP*230.),9.)*smoothstep(15.,4.,length(vViewPosition));outgoingLight*=.98+fl*.15;}\n':'')+'#include <envmap_fragment>\n#ifdef USE_ENVMAP\n{float nv=clamp(dot(-cameraToFrag,worldNormal),0.,1.);hhF=.05+.95*pow(1.-nv,4.2);vec3 ec=envColor.xyz;hhCoat=ec*(hhF*'+(tone?'.62':'.80')+'+'+(coat===3?'.07':tone?'.08':'.13')+'*smoothstep(.25,1.15,max(ec.r,max(ec.g,ec.b))));\n#if NUM_DIR_LIGHTS > 0\nvec3 hv=normalize(directionalLights[0].direction+normalize(vViewPosition));hhCoat+=directionalLights[0].color*(pow(max(dot(normal,hv),0.),900.)*2.6+pow(max(dot(normal,hv),0.),110.)*.20);\n#endif\n}\n#endif');
+    if(coat)s.fragmentShader=s.fragmentShader.replace('void main() {','uniform float pWay,pNight,pNeo;float hFl(vec3 p){return fract(sin(dot(floor(p),vec3(12.98,78.23,37.71)))*43758.5);}\nvoid main() {\n vec3 hhCoat=vec3(0.);float hhF=0.;')
+      .replace('#include <envmap_fragment>',(coat===2?'{float fl=pow(hFl(vSP*230.),9.)*smoothstep(15.,4.,length(vViewPosition));outgoingLight*=.98+fl*.15;}\n':'')+'#include <envmap_fragment>\n#ifdef USE_ENVMAP\n{float nv=clamp(dot(-cameraToFrag,worldNormal),0.,1.);hhF=.05+.95*pow(1.-nv,4.2);vec3 ec=envColor.xyz;hhCoat=ec*(hhF*'+(tone?'.92':'.95')+'+'+(coat===3?'.07':tone?'.15':'.19')+'*smoothstep(.25,1.15,max(ec.r,max(ec.g,ec.b))));'+(coat!==3&&tone?'{float up=clamp(worldNormal.y,0.,1.),sd=worldNormal.x,g1=pow(.501+.499*sin(vSP.y*2.6+pWay*.42),14.),g2=pow(.501+.499*sin(vSP.y*2.1+pWay*.29+2.),10.);hhCoat*=mix(vec3(1.),mix(vec3(1.,.45,.85),vec3(.45,.85,1.),smoothstep(-.4,.4,sd)),pNeo*.75);hhCoat+=pNight*(vec3(1.,.86,.62)*(1.-pNeo)+pNeo*vec3(1.,.62,.95))*g1*pow(up,3.)*.34;hhCoat+=pNeo*(vec3(1.,.12,.62)*clamp(-sd,0.,1.)+vec3(.10,.75,1.)*clamp(sd,0.,1.))*(.16+.55*g2);}':'')+'\n#if NUM_DIR_LIGHTS > 0\nvec3 hv=normalize(directionalLights[0].direction+normalize(vViewPosition));hhCoat+=directionalLights[0].color*(pow(max(dot(normal,hv),0.),900.)*3.4+pow(max(dot(normal,hv),0.),160.)*.22);\n#endif\n}\n#endif');
     if(tone)s.fragmentShader=s.fragmentShader.replace('#include <encodings_fragment>','gl_FragColor.rgb=pow(min(gl_FragColor.rgb*0.60,vec3(1.0)),vec3(2.0));\n#include <encodings_fragment>');
-    if(coat)s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',(coat===3?'gl_FragColor.a=clamp(gl_FragColor.a+hhF*.6+dot(hhCoat,vec3(.33)),0.,.96);':'')+'gl_FragColor.rgb=gl_FragColor.rgb*(1.-hhF*.8)+hhCoat;\n#include <fog_fragment>');
+    if(coat)s.fragmentShader=s.fragmentShader.replace('#include <fog_fragment>',(coat===3?'gl_FragColor.a=clamp(gl_FragColor.a+hhF*.6+dot(hhCoat,vec3(.33)),0.,.96);':'')+''+(kind?'hhCoat*=1.-hhIn*.92;gl_FragColor.rgb*=1.-hhIn*.75;':'')+'gl_FragColor.rgb=gl_FragColor.rgb*(1.-hhF*.8)+hhCoat;\n#include <fog_fragment>');
   }
   function curve(tab){ return function(y){                 // smooth line through [y,value] points
     var n=tab.length; if(y<=tab[0][0])return tab[0][1]; if(y>=tab[n-1][0])return tab[n-1][1];
@@ -455,8 +476,8 @@
     'float strip=max(front*smoothstep(.22,.0,t)*.62,top*.40);strip=mix(strip,min(strip,.40),step(.119,w.x)*step(w.x,.121));a*=1.-.7*top;c=mix(c,vec3(.03,.07,.14),strip/(strip+a+.001));a=clamp(a+strip,0.,.72);gl_FragColor=vec4(c,a);}'}); }
   function buildSport(g,color,kind){
     var CP=kind==='coupe',HV=kind==='hauler',MG=kind==='muscle',HY=kind==='hyper',RL=kind==='rally',ARC=RL?LARCH:HY?YARCH:MG?MARCH:HV?HARCH:true,S=sportGeo(kind||'racer'),env=studioEnv(),race=(g===window.player);
-    function shiny(o,arch){ o.envMap=env; o.combine=THREE.MixOperation; var ct=o.coat; delete o.coat; return sportShader(new THREE.MeshPhongMaterial(o),arch,race,ct); }
-    var paint=shiny({color:color,specular:0x9a9a9a,shininess:120,reflectivity:.085,coat:race?1:2},ARC), glass=shiny({color:0x0d1217,specular:0xffffff,shininess:140,reflectivity:.07,coat:3,transparent:true,depthWrite:false,opacity:CP?.30:.22},false);
+    function shiny(o,arch,cut){ o.envMap=env; o.combine=THREE.MixOperation; var ct=o.coat; delete o.coat; return sportShader(new THREE.MeshPhongMaterial(o),arch,race,ct,cut); }
+    var paint=shiny({color:color,specular:0x9a9a9a,shininess:120,reflectivity:.085,coat:race?1:2},ARC,kind||'racer'), glass=shiny({color:0x0d1217,specular:0xffffff,shininess:140,reflectivity:.07,coat:3,transparent:true,depthWrite:false,opacity:CP?.30:.22},false);
     var inside=new THREE.MeshPhongMaterial({vertexColors:true,side:THREE.DoubleSide,specular:0x2a2a2a,shininess:26,emissive:0x15171a}),inglow=hhGlow(new THREE.MeshBasicMaterial({vertexColors:true}),.55),lining=new THREE.MeshLambertMaterial({color:0x4a4e56,side:THREE.BackSide,emissive:0x1c1e22});
     var trim=shiny({vertexColors:true,side:THREE.DoubleSide,specular:0x555555,shininess:40,reflectivity:.05},false), rim=shiny({vertexColors:true,side:THREE.DoubleSide,specular:0x999999,shininess:70,reflectivity:.06},false);
     var lamps=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true});
