@@ -14,7 +14,7 @@ A 3D highway driving game by Ensar Games.
 
 ## What's new in the new version
 
-- Three ways to play: Endless, Missions (10 missions and a boss race) and Free Roam (a city with streets, traffic lights and 10 hidden stars)
+- Three ways to play: Endless, Missions (10 missions and a boss race) and Free Roam (5 cities with streets, traffic lights and 10 hidden stars each)
 - Real speed: the road rushes past about 3 times faster, with wind streaks and a stretching camera
 - New graphics: motion blur at high speed, headlight beams in the rain, glowing neon signs, puddles that mirror the city, shinier paint, and vents cut into every car
 - New upgrades: faster Engine (+8 km/h per level), real Coin Magnet, 3 levels of Armor, and every upgrade shows what the next level gives
