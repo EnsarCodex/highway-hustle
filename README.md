@@ -14,6 +14,7 @@ A 3D highway driving game by Ensar Games.
 
 ## What's new in the new version
 
+- New graphics: motion blur at high speed, headlight beams in the rain, glowing neon signs, puddles that mirror the city, shinier paint, and vents cut into every car
 - New upgrades: faster Engine (+8 km/h per level), real Coin Magnet, 3 levels of Armor, and every upgrade shows what the next level gives
 - New layout for phones held sideways: no buttons cover each other
 - Quitting or restarting saves your run (coins, XP and best score)
