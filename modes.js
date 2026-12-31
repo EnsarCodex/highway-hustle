@@ -48,7 +48,7 @@ body:has(#msIntro.on) #hhToast{display:none!important}
  function show(id){ ['hhModes','hhMissions','msEnd'].forEach(function(k){ $(k).classList.toggle('on',k===id); }); at=performance.now(); }
  /* ---------- windows ---------- */
  function menu(){ var P=window.hhMapPics||{},sum=ST.reduce(function(a,b){ return a+b; },0);
-   $('mdCards').innerHTML=[['endless','','Endless',P.summer,'Drive as far as you can. Pass cars, get coins, buy new cars.','PLAY'],['mission',' g','Missions',P.neon,'10 jobs with prizes, and a boss race at the end.',sum?sum+' / 30 ★':'START'],window.hhRoam?['roam',' b','Free Roam',P.roam||P.desert,'A city with streets, turns and traffic. Drive where you want.','DRIVE']:0].filter(Boolean).map(function(c){ return '<button type="button" class="mdC'+c[1]+'" data-m="'+c[0]+'"><i style="background-image:url('+(c[3]||'')+')"></i><b>'+c[2]+'</b><span>'+c[4]+'</span><em>'+c[5]+'</em></button>'; }).join('');
+   $('mdCards').innerHTML=[['endless','','Endless',P.summer,'Drive as far as you can. Pass cars, get coins, buy new cars.','PLAY'],['mission',' g','Missions',P.neon,'10 jobs with prizes, and a boss race at the end.',sum?sum+' / 30 ★':'START'],window.hhRoam?['roam',' b','Free Roam',P.roam||P.desert,'5 cities with streets, turns and traffic. Drive where you want.','DRIVE']:0].filter(Boolean).map(function(c){ return '<button type="button" class="mdC'+c[1]+'" data-m="'+c[0]+'"><i style="background-image:url('+(c[3]||'')+')"></i><b>'+c[2]+'</b><span>'+c[4]+'</span><em>'+c[5]+'</em></button>'; }).join('');
    $('mdCards').style.gridTemplateColumns=window.hhRoam?'':innerWidth>innerHeight?'1fr 1fr':''; show('hhModes'); }
  function list(){ var nx=open1(); $('msSum').textContent=ST.reduce(function(a,b){ return a+b; },0)+' / 30 ★';
    $('msList').innerHTML=MIS.map(function(m,i){ var lock=i>nx; return '<button type="button" class="msC'+(i===nx?' next':'')+(lock?' lock':'')+(m.boss?' boss':'')+'" data-i="'+i+'"><small>'+(m.boss?'BOSS':'MISSION '+(i+1))+(lock?' 🔒':'')+'</small><b>'+m.n.replace('BOSS: ','')+'</b><u>'+(ST[i]>=3?'DONE':'Prize '+usd(ST[i]?Math.round(m.p*.5)*(3-ST[i]):m.p))+'</u>'+stars(ST[i])+'</button>'; }).join(''); show('hhMissions'); }
@@ -59,7 +59,7 @@ body:has(#msIntro.on) #hhToast{display:none!important}
  addEventListener('keydown',function(e){ if(e.key==='Escape'&&($('hhModes').classList.contains('on')||$('hhMissions').classList.contains('on'))){ e.stopImmediatePropagation(); show(''); } },true);
  /* PLAY on the home screen asks hhMaps first. it now opens the mode window; the map window comes after ENDLESS */
  var maps=hhMaps.open,rdy=hhMaps.ready,get=hhMaps.get,bon=hhMaps.bonus,nam=hhMaps.name; hhMaps.open=menu; hhMaps.ready=function(){ return go||rdy(); };
- hhMaps.get=function(){ return M?M.map:MODE==='roam'?'summer':get(); }; hhMaps.bonus=function(){ return MODE==='endless'?bon():0; }; hhMaps.name=function(){ return M?'Mission':nam(); };
+ hhMaps.get=function(){ return M?M.map:MODE==='roam'&&window.hhRoam?hhRoam.map:get(); }; hhMaps.bonus=function(){ return MODE==='endless'?bon():0; }; hhMaps.name=function(){ return M?'Mission':nam(); };
  $('mpGo').addEventListener('click',function(){ show(''); MODE='endless'; M=null; },true);
  window.hhMode=function(v){ if(v){ MODE=v; M=null; } return MODE; };
  /* ---------- a mission ---------- */

@@ -46,7 +46,7 @@
    b.addEventListener('pointermove',function(e){ if(e.pointerId===bid)where(e); }); ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){ b.addEventListener(t,function(e){ if(e.pointerId===bid){ bid=null; btnD=0; show(); } }); });
    b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); }); b.addEventListener('contextmenu',function(e){ e.preventDefault(); }); });
  window.hhSteerReset=function(){ G.now=0; G.x=-1; G.y=1; G.reach=0; G.hold=0; vx=0; st=0; push=0; flat(0); turn=0; look=0; scr=0; if(!dragOn)drag=0; };
- function wheels(a){ var w=player.userData.wheels; if(!w)return; for(var i=0;i<2;i++){ w[i].rotation.order='ZYX'; w[i].rotation.z=-clamp(a*.17,.24); } }
+ function wheels(a){ var w=player.userData.wheels; if(!w)return; for(var i=0;i<2;i++){ w[i].rotation.order='ZYX'; w[i].rotation.z=window.hhRoam&&hhRoam.on?-clamp(a*.50,.50):-clamp(a*.17,.24); } }
  /* changing gear: the right hand goes to the knob, moves the stick to the new gear (1-3-5 front, 2-4-6 back) and returns to the wheel */
  var G={now:0,x:-1,y:1,reach:0,hold:0}; window.hhGearHand=G; window.hhWheelTurn=function(v){ turn=v; };
  function gears(dt){ var g=Math.min(5,Math.floor(vfrac*6)),tx=(g>>1)-1,ty=g%2?-1:1,m; if(g!==G.now){ G.now=g; G.hold=1; }
