@@ -180,6 +180,10 @@ r('WATCH AD &amp; SPIN<','SPIN NOW<'); r('Watch 1 ad to spin the wheel for bonus
 r("if(g2){g2.disabled=false;g2.style.opacity='1';g2.textContent='Spin & Win';}","if(g2){var far=Math.floor(score)>=200;g2.disabled=!far;g2.style.opacity=far?'1':'.55';g2.textContent=far?'Spin & Win':'Spin: score 200';}")
 i=s.rindex('</html>'); s=s[:i]+open('board.js',encoding='utf-8').read()+s[i:]
 i=s.rindex('</html>'); s=s[:i]+open('safe.js',encoding='utf-8').read()+s[i:]
+# mode screen and missions (modes.js)
+i=s.rindex('</html>'); s=s[:i]+open('modes.js',encoding='utf-8').read()+s[i:]
+# Free Roam city (roam.js)
+i=s.rindex('</html>'); s=s[:i]+open('roam.js',encoding='utf-8').read()+s[i:]
 # loading screen (loading.html): first thing on the page, hides the old menu while the file loads
 LS="""<style>
 html{background:#0d1229!important}html:not(.hhReady) body{background:#0d1229!important}

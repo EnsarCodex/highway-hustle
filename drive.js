@@ -48,7 +48,7 @@
  window.hhSteerReset=function(){ G.now=0; G.x=-1; G.y=1; G.reach=0; G.hold=0; vx=0; st=0; push=0; flat(0); turn=0; look=0; scr=0; if(!dragOn)drag=0; };
  function wheels(a){ var w=player.userData.wheels; if(!w)return; for(var i=0;i<2;i++){ w[i].rotation.order='ZYX'; w[i].rotation.z=-clamp(a*.17,.24); } }
  /* changing gear: the right hand goes to the knob, moves the stick to the new gear (1-3-5 front, 2-4-6 back) and returns to the wheel */
- var G={now:0,x:-1,y:1,reach:0,hold:0}; window.hhGearHand=G;
+ var G={now:0,x:-1,y:1,reach:0,hold:0}; window.hhGearHand=G; window.hhWheelTurn=function(v){ turn=v; };
  function gears(dt){ var g=Math.min(5,Math.floor(vfrac*6)),tx=(g>>1)-1,ty=g%2?-1:1,m; if(g!==G.now){ G.now=g; G.hold=1; }
    if(G.hold>0){ G.reach=Math.min(1,G.reach+dt/.15); if(G.reach>=1){ m=dt/.055; if(G.x!==tx&&Math.abs(G.y)>.01)G.y-=Math.sign(G.y)*Math.min(Math.abs(G.y),m); else if(G.x!==tx)G.x+=Math.sign(tx-G.x)*Math.min(Math.abs(tx-G.x),m); else if(G.y!==ty)G.y+=Math.sign(ty-G.y)*Math.min(Math.abs(ty-G.y),m); else if(G.hold===1)G.hold=.16; else G.hold=Math.max(0,G.hold-dt); } }
    else G.reach=Math.max(0,G.reach-dt/.20); }
@@ -58,7 +58,7 @@
    var st=on?turn+(fx?Math.sin(time*19)*.9:0)+Math.sin(time*31)*.012*vfrac:Math.sin(time*.5)*.09; look+=(clamp(st*.30,.4)-look)*Math.min(1,dt*7); if(on)gears(dt); if(on&&inside){ hhGlassU.m.value=(hhGlassU.m.value+speed*vfrac*SPEEDK*(boostT>0?1.45:1)*dt/20)%1; hhGlassU.n.value=hhWorld.night?hhWorld.night():0; } D.set(st,-look+(on?0:Math.sin(time*.37)*.25),Math.sin(time*1.7)*.012-(on?G.reach*.05:0),on?G.x:0,on?G.y:0,on?G.reach:0); wheels(on?turn:0);
    D.head.visible=!(inside&&running); if(on){ var g=Math.min(6,Math.floor(vfrac*6)+1); hhDash.draw(kmEl?(+kmEl.textContent||0):0,vfrac,Math.min(1,.12+.85*hhBox.frac),g); } }
  /* view from outside: low and close behind the car. it glides with the car, leans into turns, and pulls back when you speed up */
- var cx=0,cb=0,cv=0,cr=0; window.hhChase=function(dt){ if(running&&paused)dt=0; var tall=camera.aspect<1,b=boostT>0?1:0,k=function(r){ return Math.min(1,dt*r); };
+ var cx=0,cb=0,cv=0,cr=0; window.hhChase=function(dt){ if(window.hhRoam&&hhRoam.on)return hhRoam.cam(dt); if(running&&paused)dt=0; var tall=camera.aspect<1,b=boostT>0?1:0,k=function(r){ return Math.min(1,dt*r); };
    cx+=(player.position.x-cx)*k(10.5); cb+=((thr?.35:0)-(brk?.6:0)+b*.45-cb)*k(2.6); cv+=(vfrac+b*.75-cv)*k(3.2); cr+=(clamp(vx*.0042,.05)-cr)*k(7);
    var X=cx*.90,f=Math.min(1.25,cv),bl=Math.min(1.25,window.hhBlur?hhBlur():0),sh=running&&!paused?vfrac*vfrac*.018+bl*bl*.018+b*.025:0,d=(tall?8.6:6.5)-f*.75+cb,h=(tall?4.7:3.25)-f*.55; camera.fov=(tall?65:51)+15*f+7*bl;
    camera.position.set(X+(Math.random()-.5)*sh,h+(window.hhJolt||0)*.55+(Math.random()-.5)*sh,-player.position.y+d); camera.lookAt(X+(cx-X)*.5,tall?.7:1.05,-player.position.y-9); camera.rotateZ(-cr); camera.updateProjectionMatrix(); };
@@ -71,7 +71,7 @@
  /* the rear-view mirror really works: a small picture of the road behind you, made every third frame */
  var rt=null,mc=null,odd=0; function rear(){ var m=player.userData.mirror; if(!m)return; if(window.hhGraphics&&hhGraphics.get()==='low'){ if(m.material.map){ m.material.map=null; m.material.color.setHex(0xaebfd0); m.material.needsUpdate=true; } return; }
    if(!rt){ rt=new T.WebGLRenderTarget(384,100,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,stencilBuffer:true}); mc=new T.PerspectiveCamera(17,3.84,.3,90); mc.layers.enable(2); } if(m.material.map!==rt.texture){ m.material.map=rt.texture; m.material.color.setHex(0xffffff); m.material.needsUpdate=true; } if((odd++)%3)return;
-   var W=hhWorld.mir,o=W.on.value; W.on.value=0; player.visible=false; mc.position.set(player.position.x,1.25,-player.position.y+1.3); mc.rotation.set(-.035,Math.PI,0,'YXZ'); mc.updateMatrixWorld(); renderer.setRenderTarget(rt); renderer.hhRaw(scene,mc); renderer.setRenderTarget(null); player.visible=true; W.on.value=o; }
+   var W=hhWorld.mir,o=W.on.value; W.on.value=0; player.visible=false; mc.position.set(player.position.x,1.25,-player.position.y+1.3); mc.rotation.set(-.035,Math.PI,0,'YXZ'); if(window.hhRoam&&hhRoam.on)hhRoam.back(mc); mc.updateMatrixWorld(); renderer.setRenderTarget(rt); renderer.hhRaw(scene,mc); renderer.setRenderTarget(null); player.visible=true; W.on.value=o; }
  function paint(){ btn.classList.toggle('in',inside); btn.setAttribute('aria-pressed',inside); btn.title=inside?'View from outside':'View from inside the car'; }
  window.hhView=function(v){ if(v!==undefined){ inside=v==='in'; store.set('hhView',v); paint(); } return inside?'in':'out'; };
  btn.onclick=function(e){ e.stopPropagation(); hhView(inside?'out':'in'); if(typeof hhToast==='function')hhToast(inside?'Inside view':'Outside view'); if(paused)renderer.render(scene,camera); }; paint();

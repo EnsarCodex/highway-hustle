@@ -1,0 +1,15 @@
+// robots in the city: a player who drives wild, traffic for 5 minutes, menus. node roam2.js
+const L=require('./lib');(async()=>{const p=await L.open({w:900,h:460,ls:{hhGraphics:'high'}});
+console.log(await p.evaluate(()=>{startBtn.click();document.querySelector('[data-m=roam]').click();const S=hhRoam.state();window.__D=renderer.hhDraw;renderer.hhDraw=()=>{};let seed=5;const R=()=>(seed=seed*16807%2147483647)/2147483647;
+ const K=(d,on)=>dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{code:d<0?'KeyA':'KeyD',key:d<0?'a':'d'}));let key=0;const press=d=>{if(d===key)return;if(key)K(key,0);if(d)K(d,1);key=d};
+ let out=0,maxd=0,stuckT=0,lx=0,ly=0,stuck=0,over=0,dist=0,still={},maxstill=0,seen=0,n=0,ts=[];const boxes=[];
+ for(let i=0;i<60*300;i++){if(i%25===0)press([-1,0,0,0,1][Math.floor(R()*5)]);const back=stuckT>90&&stuckT<220;thr=back?0:1;brk=back?1:0;const t=Date.now();__step(1);ts.push(Date.now()-t);const s=hhRoam.state();
+  if(s.pos.x<-9||s.pos.y<-9||s.pos.x>393||s.pos.y>393||isNaN(s.pos.x))out++;const m=Math.hypot(s.pos.x-lx,s.pos.y-ly);dist+=m;lx=s.pos.x;ly=s.pos.y;if(m<.02||stuckT>90)stuckT++;else stuckT=0;if(stuckT>220){stuck++;stuckT=0}
+  if(i%30===0){const c=s.cars.filter(c=>c.x>-900);seen+=c.filter(c=>c.o.visible&&Math.hypot(c.x-s.pos.x,c.y-s.pos.y)<90).length;n++;for(let a=0;a<c.length;a++){for(let b=a+1;b<c.length;b++)if(Math.hypot(c[a].x-c[b].x,c[a].y-c[b].y)<1.3)over++}
+   s.cars.forEach((c,k)=>{if(c.v<.3){still[k]=(still[k]||0)+.5;maxstill=Math.max(maxstill,still[k])}else still[k]=0})}}
+ press(0);brk=0;ts.sort((a,b)=>b-a);const s=hhRoam.state();return JSON.stringify({out,times_stuck:stuck,km:(dist/.24/3600).toFixed(1),overlapsPerCheck:(over/n).toFixed(3),longestStop:maxstill,carsNear:(seen/n).toFixed(1),stars:s.got.length,coins:currency,worst:ts.slice(0,5),avg:(ts.reduce((a,b)=>a+b)/ts.length).toFixed(2)})}));
+console.log(await p.evaluate(()=>{const o=[];const s=()=>[running,paused,hhRoam.on,hhMode(),hhWorld.inst.visible,hhWorld.tar.visible,+player.position.y.toFixed(1),startscreen.style.display];pauseBtn.click();__step(3);o.push(s());resumeBtn.click();__step(3);o.push(s());pauseBtn.click();restartPauseBtn.click();__step(5);o.push(['restart',...s()]);pauseBtn.click();quitHomeBtn.click();__step(5);o.push(['quit',...s()]);
+ startBtn.click();document.querySelector('[data-m=endless]').click();o.push(['maps',hhMaps&&document.getElementById('hhMaps').classList.contains('on')]);mpGo.click();for(let i=0;i<120;i++){thr=1;hhSafe=2;__step(1)}o.push(['endless',...s(),obstacles.length,Math.floor(score)]);renderer.hhDraw=__D;__step(1);return JSON.stringify(o)}));await p.pic('r_end');
+console.log(await p.evaluate(()=>{quitToHome();__step(3);renderer.hhDraw=()=>{};let r=[];for(let k=0;k<4;k++){startBtn.click();document.querySelector('[data-m=roam]').click();for(let i=0;i<60;i++)__step(1);quitToHome();__step(3);r.push(renderer.info.memory.geometries+'/'+renderer.info.memory.textures)}return r.join(' ')}));
+await p.evaluate(()=>{renderer.hhDraw=__D;__step(2)});await p.pic('r_home');
+console.log([...new Set(p.logs)].slice(0,6));await p.b.close()})()

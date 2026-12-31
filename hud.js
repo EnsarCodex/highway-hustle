@@ -128,7 +128,7 @@ html body #gameover #restart{height:64px;border:0!important;background:linear-gr
    [[hhSafe>0,'SAFE '+Math.ceil(hhSafe)],[hasShield,'SHIELD'],[armorReady,armorReady>1?'ARMOR x'+armorReady:'ARMOR'],[slowmoTimer>0,'SLOW-MO '+Math.ceil(slowmoTimer)]].forEach(function(q,i){ cls(CH[i],'on',!!q[0]); if(q[0])set(CH[i],q[1]); }); }
  (function tick(){ requestAnimationFrame(tick); var t=performance.now(),dt=Math.min(.1,Math.max(0,(t-last)/1000)); last=t; var on=running&&!paused;
    if(on!==shown){ shown=on; H.classList.toggle('on',on); if(on){ if(score<1){ money=null; rpm=0; kmh=6; H.classList.remove('in'); void H.offsetWidth; H.classList.add('in'); setTimeout(function(){ H.classList.remove('in'); },1100); } n=0; } } if(!on)return;
-   var top=hhTopSpeed(),k=Math.max(6,vfrac*top*(boostT>0?1.3:1)); kmh+=(k-kmh)*Math.min(1,dt*12); rpm=.9+6.7*hhBox.frac; var f=Math.max(0,Math.min(1,rpm/8));
+   var top=hhTopSpeed(),k=Math.max(window.hhRoam&&hhRoam.on?0:6,vfrac*top*(boostT>0?1.3:1)); if(k<1&&kmh<1)kmh=0; kmh+=(k-kmh)*Math.min(1,dt*12); rpm=.9+6.7*hhBox.frac; var f=Math.max(0,Math.min(1,rpm/8));
    eA.setAttribute('stroke-dashoffset',(SW*(1-f)).toFixed(1)); eT.setAttribute('transform','rotate('+(A0+(A1-A0)*f).toFixed(1)+' 100 100)'); set(eS,''+Math.round(kmh)); set(eG,thr||vfrac>.08?''+(Math.min(5,Math.floor(vfrac*6))+1):'N'); cls(G,'boost',boostT>0); cls(G,'red',rpm>=6.5); cls(H,'inside',!!(window.hhInside&&hhInside()));
    cls(gas,'on2',!!thr); cls(br,'on2',!!brk); if(n++%6===0)slow(); })();
 })();

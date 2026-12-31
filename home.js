@@ -106,7 +106,7 @@ body.hhHome #playerInfo,body.hhHome #muteBtn{display:none!important}
  var fromP=new T.Vector3(),fromQ=new T.Quaternion(),fromF=50;
  window.hhHomeCam=function(){                                  // called by the game camera
    if(shown()){ camera.fov=pose(); camera.updateProjectionMatrix(); camera.position.copy(P); camera.quaternion.copy(Q); fromP.copy(P); fromQ.copy(Q); fromF=camera.fov; blend=0; }
-   else if(blend<1&&running){ var k=blend*blend*(3-2*blend),f=camera.fov; camera.fov=fromF+(f-fromF)*k; camera.updateProjectionMatrix(); P.copy(camera.position); Q.copy(camera.quaternion); camera.position.lerpVectors(fromP,P,k); camera.quaternion.copy(fromQ).slerp(Q,k); }
+   else if(blend<1&&running&&!(window.hhRoam&&hhRoam.on)){ var k=blend*blend*(3-2*blend),f=camera.fov; camera.fov=fromF+(f-fromF)*k; camera.updateProjectionMatrix(); P.copy(camera.position); Q.copy(camera.quaternion); camera.position.lerpVectors(fromP,P,k); camera.quaternion.copy(fromQ).slerp(Q,k); }
    camera.updateMatrixWorld(true); };
  function enter(){ on=true; document.body.classList.add('hhHome'); obstacles.forEach(function(o){ scene.remove(o); }); powerups.forEach(function(o){ scene.remove(o); }); obstacles=[]; powerups=[]; boostT=0; hasShield=false; shield.visible=false; player.rotation.set(0,0,0); player.position.x=0; player.position.z=0; W.set(10);
    /* the camera floats in lane -2.5, so nobody drives there; one speed per lane, so nobody catches the car in front */

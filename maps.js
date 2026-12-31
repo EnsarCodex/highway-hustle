@@ -20,7 +20,7 @@
 <div id="hhMaps" role="dialog" aria-label="Maps"><div id="mpBox"><header><b>CHOOSE YOUR MAP</b><div id="mpCash"></div><button id="mpX" type="button" aria-label="Close">✕</button></header><div id="mpList"></div><footer><button id="mpGo" type="button"><svg viewBox="0 0 24 26" fill="#fff"><path d="M3 2.6v20.800c0 1.500 1.600 2.300 2.800 1.500l16-10.400c1.100-.7 1.100-2.300 0-3L5.800 1.100C4.600.3 3 1.100 3 2.600z"/></svg><span></span></button></footer></div></div>
 <script>
 (function(){
- var $=function(i){return document.getElementById(i)},PIC=__MAPPICS__,W=$('hhMaps'),L=$('mpList'),ask='',
+ var $=function(i){return document.getElementById(i)},PIC=window.hhMapPics=__MAPPICS__,W=$('hhMaps'),L=$('mpList'),ask='',
   MAPS=[{id:'summer',n:'Summer',c:0,b:0,t:'Green fields, farms and a sunny city.'},{id:'fall',n:'Fall',c:1500,b:.25,t:'Orange trees, pumpkins and falling leaves.'},{id:'snow',n:'Snow',c:4000,b:.5,t:'Falling snow and snowmen. The road is a bit slippery!'},{id:'desert',n:'Desert',c:8000,b:.75,t:'Sand, cactus and dust in the wind.'},{id:'neon',n:'Neon City',c:15000,b:1,t:'Always night, with rain and bright lights.'}];
  function usd(n){ return '$'+n.toLocaleString('en-US'); }
  function owned(){ var a; try{ a=JSON.parse(store.get('hhOwnedMaps','')||'[]'); }catch(e){ a=[]; } if(!Array.isArray(a))a=[]; if(a.indexOf('summer')<0)a.unshift('summer'); return a; }
