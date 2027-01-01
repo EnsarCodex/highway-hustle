@@ -1,0 +1,9 @@
+// steal motorbikes: from a rider in the traffic and parked ones. pictures and checks
+const L=require('./lib');(async()=>{const p=await L.open({w:1210,h:620,ls:{hhGraphics:'high',hhCarType:'hyper',hhOwnedCars:'["pickup","hyper"]',hhFootTip:'1'}});
+await p.evaluate(()=>{window.S=()=>hhRoam.state();window.__D=renderer.hhDraw;window.run=(n,f)=>{renderer.hhDraw=()=>{};for(let i=0;i<n;i++){f&&f(i);__step(1)}renderer.hhDraw=__D;__step(1)};window.T0=hhTurnIn});
+for(const v of [0,4,6]){console.log(v,await p.evaluate(v=>{hhView('out');hhRoam.go('summer');run(120);S().put(133.5,86,0);run(10);S().foot.getOut();run(10);const F=S().foot,c=S().cars.find(c=>c.kind==='bike');const o=hhTraffic.make('bike',0xd8262c,v);c.o.parent.add(o);c.o.parent.remove(c.o);c.o=o;o.userData.kind='bike';c.path=null;c.d=1;c.li=2;c.lane=1;c.s=100;c.v=0;c.stun=9;F.test.ME.x=134.3;F.test.ME.y=100;run(3);const t=document.getElementById('ftIn').textContent;F.getIn();run(80);S().life.wanted(0);return [t,'bike '+F.bike,'kind '+(F.ride&&F.ride.k),'top '+hhTopSpeed(),c.x.toFixed(1)].join(', ')},v));await p.pic('b'+v+'0');
+console.log(await p.evaluate(()=>{thr=1;run(110);S().life.wanted(0);window.hhTurnIn=()=>1;run(22);return 'v '+S().v.toFixed(1)+' lean '+S().foot.ride.o.rotation.y.toFixed(2)}));await p.pic('b'+v+'1');
+await p.evaluate(()=>{window.hhTurnIn=()=>0;S().put(133.5,100,0);run(20);hhView('in');run(5)});await p.pic('b'+v+'2');
+console.log(await p.evaluate(()=>{hhView('out');thr=0;brk=1;S().put(133.5,100,0);run(3);brk=0;run(2);S().life.wanted(0);S().foot.getOut();run(20);const F=S().foot;const r=['out '+F.on,document.getElementById('ftIn').textContent];F.getIn();run(10);r.push('on again '+F.bike);F.getOut();run(10);return r.join(', ')}));await p.pic('b'+v+'3');}
+console.log('parked bikes',await p.evaluate(()=>S().life.park.filter(c=>c.kind==='bike').length+' of '+S().life.park.length));
+console.log([...new Set(p.logs)].slice(0,6));await p.b.close()})()

@@ -38,7 +38,7 @@
     return AX[key]=W.geo(); }
   var SUIT=[[0x1b1d22,0xd8262c,0xf4f6f8],[0xf0f2f4,0x1f5fd0,0x15171b],[0x1b1d22,0x2fae5a,0xe8ecef],[0x15161a,0xf2c21c,0x15161a]];
   /* a rider: hip h, neck c, hands g, feet f (all half: the other side is mirrored) */
-  function rider(D,o){ var h=o.h,c=o.c,L=PV().subVectors(c,h),len=L.length(),til=Math.atan2(L.z,L.y),mx=(h.y+c.y)/2,mz=(h.z+c.z)/2,A=o.col[0],B=o.col[1],W=o.col[2];
+  var RIDER=null,NORID=false; function rider(D,o){ RIDER={h:o.h,c:o.c,g:o.g,k:o.k,f:o.f,who:[o.col[0],0xd9a074,0x2a1c14]}; if(NORID)return; var h=o.h,c=o.c,L=PV().subVectors(c,h),len=L.length(),til=Math.atan2(L.z,L.y),mx=(h.y+c.y)/2,mz=(h.z+c.z)/2,A=o.col[0],B=o.col[1],W=o.col[2];
     function on(g,k){ D.add(g,k,0,mx,mz,til,0,0); }                                               // the back is a smooth body between hip and neck
     on(loft([[-len*.60,0,.070,.060],[-len*.50,0,.118,.088,2.3],[-len*.28,0,.116,.086,2.3],[0,.004,.122,.088,2.4],[len*.25,.008,.150,.092,2.6],[len*.42,.004,.150,.076,2.6],[len*.52,0,.090,.056],[len*.60,0,.046,.044]],20),A);
     on(loft([[-len*.40,.040,.052,.054],[-len*.1,.046,.060,.056],[len*.24,.050,.084,.056,2.6],[len*.40,.036,.080,.050,2.6]],14),B); on(loft([[len*.02,.052,.030,.056],[len*.20,.057,.038,.056],[len*.34,.050,.034,.052]],10),W); if(o.hump)on(loft([[-len*.02,.070,.026,.030],[len*.16,.098,.048,.042],[len*.36,.102,.056,.046],[len*.46,.080,.040,.036]],14),A);
@@ -83,4 +83,5 @@
     Lm.add(ball(.062,.026,.048,14),0xf6fbff,0,.462,.838); mirrors(D,.235,.30,.855,.985); plateLamp(D,Lm,Br,-.752,.560,.14);
     rider(D,{h:PV(0,-.30,.755),c:PV(0,-.20,1.135),hd:[.035,.135],g:PV(.245,.262,.860),k:PV(.120,.085,.640),f:PV(.090,.075,.345),col:[OR,0xf4f6f8,0x2a2d31],hel:0xf4f6f8,glove:0x23272e,leg:0x2a3140,knee:0x2a3140,boot:0xe8ecef});
     return {paint:P.geo(),trim:D.geo(),lamps:Lm.geo(),brake:Br.geo(),axles:axList,wheel:'scooter'}; }
-  function bikeGeo(v){ if(v===undefined)v=Math.floor(Math.random()*7); return TG['bike'+v]||(TG['bike'+v]=v<4?sport(v):v<6?cruiser(v-4):scooter()); }
+  /* empty = the same bike with nobody on it */
+  function bikeGeo(v,empty){ if(v===undefined)v=Math.floor(Math.random()*7); var k='bike'+v+(empty?'e':''); if(!TG[k]){ NORID=!!empty; TG[k]=v<4?sport(v):v<6?cruiser(v-4):scooter(); NORID=false; TG[k].v=v; TG[k].rider=RIDER; } return TG[k]; }

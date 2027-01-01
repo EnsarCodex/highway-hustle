@@ -1,0 +1,5 @@
+const L=require('./lib');(async()=>{const p=await L.open({w:1210,h:620,ls:{hhGraphics:'high',hhCarType:'hyper',hhOwnedCars:'["pickup","hyper"]',hhFootTip:'1'}});
+await p.evaluate(()=>{window.S=()=>hhRoam.state();window.__D=renderer.hhDraw;window.run=(n,f)=>{renderer.hhDraw=()=>{};for(let i=0;i<n;i++){f&&f(i);__step(1)}renderer.hhDraw=__D;__step(1)}});
+for(const c of ['summer','neon']){await p.evaluate(c=>{hhRoam.go(c);run(100);S().put(197,70,0);run(5);S().life.wanted(3);run(1400,i=>{S().put(197,70+(i*.2)%250,0);S().cars.forEach(c=>{c.x=-998});thr=1})},c);await p.pic('e_'+c+'0');await p.evaluate(()=>{thr=0;run(150,i=>{S().put(197,90,0)})});await p.pic('e_'+c+'1');
+await p.evaluate(()=>{const s=S();window.C9=window.hhChase;window.hhChase=()=>{camera.fov=60;camera.position.set(s.pos.x-14,5,-(s.pos.y+12));camera.lookAt(s.pos.x+4,6,-(s.pos.y+22));camera.updateProjectionMatrix()}});await p.pic('e_'+c+'2');await p.evaluate(()=>{window.hhChase=C9})}
+console.log([...new Set(p.logs)].slice(0,6));await p.b.close()})()

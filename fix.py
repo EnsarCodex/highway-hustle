@@ -185,7 +185,7 @@ i=s.rindex('</html>'); s=s[:i]+open('modes.js',encoding='utf-8').read()+s[i:]
 # police: lights and siren (police.js)
 i=s.rindex('</html>'); s=s[:i]+open('police.js',encoding='utf-8').read()+s[i:]
 # Free Roam city (roam.js)
-i=s.rindex('</html>'); s=s[:i]+open('roam.js',encoding='utf-8').read().replace('/*LIFE*/',open('life.js',encoding='utf-8').read().replace('/*TRACK*/',open('track.js',encoding='utf-8').read()).replace('/*RACE*/',open('race.js',encoding='utf-8').read()).replace('/*NAV*/',open('nav.js',encoding='utf-8').read())+open('foot.js',encoding='utf-8').read().replace('/*AVATAR*/',open('avatar.js',encoding='utf-8').read()))+s[i:]
+i=s.rindex('</html>'); s=s[:i]+open('roam.js',encoding='utf-8').read().replace('/*LIFE*/',open('life.js',encoding='utf-8').read().replace('/*HELI*/',open('heli.js',encoding='utf-8').read()).replace('/*TRACK*/',open('track.js',encoding='utf-8').read()).replace('/*RACE*/',open('race.js',encoding='utf-8').read()).replace('/*NAV*/',open('nav.js',encoding='utf-8').read())+open('foot.js',encoding='utf-8').read().replace('/*AVATAR*/',open('avatar.js',encoding='utf-8').read())+open('jail.js',encoding='utf-8').read())+s[i:]
 # keys, controllers, turn signals, button editor (ctl.js). keys.js comes first on the page, see below
 i=s.rindex('</html>'); s=s[:i]+open('ctl.js',encoding='utf-8').read()+open('charpage.js',encoding='utf-8').read()+s[i:]
 # real walls, windows and leaves (real.js), inside world.js
