@@ -328,7 +328,7 @@
  var SF={car:.88,truck:.80,bike:.94};
  function mk(type,y){ var hh=HH[type]||.65,sf=SF[type]||hhRoadK(); if(!SF[type]&&y>=FAR)y=Math.min(165,FAR*(1+(sf-1)*.45)); var L=LN.slice().sort(function(){ return Math.random()-.5; }),x=null,i;
    for(i=0;i<5;i++)if(roomAt(L[i],y,hh,type==='hole'||type==='oil'?1.2:2.4)&&!onPath(L[i],y,hh,sf)&&(HH[type]===undefined||queue(L[i],y,hh,sf))){ x=L[i]; break; } if(x===null)return null;
-   var o,u,k=''; if(type==='car'){ k=['sedan','sedan','suv','hatch','pickup','van','taxi','suv'][Math.floor(Math.random()*8)]; o=TR.make(k); u={halfW:.55,halfH:1,speedFactor:.88}; }
+   var o,u,k=''; if(type==='car'){ k=['sedan','sedan','suv','hatch','pickup','van','taxi','suv'][Math.floor(Math.random()*8)]; if(window.hhPolKind)k=hhPolKind(k); o=TR.make(k); if(k==='police')hhPolRoad(o); u={halfW:.55,halfH:1,speedFactor:.88}; }
    else if(type==='truck'){ k=['truck','truck2','tanker','bus'][Math.floor(Math.random()*4)]; o=TR.make(k); u={halfW:.82,halfH:2.75,speedFactor:.80}; }
    else if(type==='bike'){ o=TR.make('bike'); u={halfW:.3,halfH:.7,speedFactor:.94,baseX:x,phase:Math.random()*6.28}; }
    else{ o=type==='hole'?hole():oil(); u={halfW:.6,halfH:.6,speedFactor:sf}; }

@@ -1,0 +1,8 @@
+const L=require('./lib');(async()=>{const p=await L.open({w:1210,h:620,ls:{hhGraphics:process.argv[2]||'high',hhCarType:'coupe',hhOwnedCars:'["pickup","coupe"]',highwayHustleCurrency:'5000'}});
+await p.evaluate(()=>{window.__D=renderer.hhDraw;window.S=()=>hhRoam.state();window.run=(n,f)=>{renderer.hhDraw=()=>{};for(let i=0;i<n;i++){f&&f(i);__step(1)}renderer.hhDraw=__D;__step(1)}});
+await p.evaluate(()=>{hhRoam.go('summer');run(120);S().put(197,40,0);run(10);S().life.wanted(2);let n=0;run(330,()=>{thr=1;if(S().v>24)thr=0;S().cars.forEach(c=>{if(!c.patrol)c.x=-500})})});
+console.log(await p.evaluate(()=>JSON.stringify({v:S().v.toFixed(1),cops:S().life.cops.map(c=>[(c.x-S().pos.x).toFixed(1),(c.y-S().pos.y).toFixed(1),c.v.toFixed(0)]),loud:hhPolice.loud.toFixed(2)})));await p.pic('p0');
+await p.evaluate(()=>{const c=S().life.cops[0];hhRoam.cam=()=>{const a=c.h;camera.fov=34;camera.position.set(c.x+3.6,1.5,-(c.y+4.6));camera.lookAt(c.x,.6,-c.y);camera.updateProjectionMatrix()};__step(3)});await p.pic('p1');
+await p.evaluate(()=>{const c=S().life.cops[1];hhRoam.cam=()=>{camera.fov=34;camera.position.set(c.x-3.8,1.9,-(c.y-4.6));camera.lookAt(c.x,.6,-c.y);camera.updateProjectionMatrix()};S().life.day(6);__step(2)});await p.pic('p2');
+await p.evaluate(()=>{quitToHome();hhMode('endless');hhMis.go();let t=0;run(1);renderer.hhDraw=()=>{};while(t++<6000){thr=1;hhSafe=2;__step(1);const q=hhPolice.list.find(q=>q.road&&q.on&&q.o.parent);if(q&&q.o.position.y<11&&q.o.position.y>7)break}renderer.hhDraw=__D;__step(1);window.__t=t});console.log('highway police after',await p.evaluate(()=>(__t/60).toFixed(0)+' s, loud '+hhPolice.loud.toFixed(2)));await p.pic('p3');
+console.log([...new Set(p.logs)].slice(0,6).join('\n').slice(0,2500));await p.b.close()})()
