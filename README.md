@@ -6,14 +6,15 @@ A 3D highway driving game by Ensar Games.
 
 | File | Version | Date |
 | --- | --- | --- |
-| **`Highway_Hustle.html`** | ✅ **NEW: use this one** | December 31, 2026 |
-| `index.html` | ➡️ Opens the newest game | December 31, 2026 |
+| **`Highway_Hustle.html`** | ✅ **NEW: use this one** | January 1, 2027 |
+| `index.html` | ➡️ Opens the newest game | January 1, 2027 |
 | `OLD_game_November.html` | ⛔ OLD: kept only as a backup | November 18, 2026 |
 
 **Play:** https://ensarcodex.github.io/highway-hustle/
 
 ## What's new in the new version
 
+- Much smaller file: 4.3 MB instead of 9.5 MB, same graphics
 - Three ways to play: Endless, Missions (10 missions and a boss race) and Free Roam (5 cities with streets, traffic lights and 10 hidden stars each)
 - Real speed: the road rushes past about 3 times faster, with wind streaks and a stretching camera
 - New graphics: motion blur at high speed, headlight beams in the rain, glowing neon signs, puddles that mirror the city, shinier paint, and vents cut into every car
