@@ -14,6 +14,7 @@ A 3D highway driving game by Ensar Games.
 
 ## What's new in the new version
 
+- The runway is free now, so planes do not drive through a ramp
 - Police cars with flashing lights and a real siren sound, in the city and on the highway
 - Realistic look: brick and stone buildings with rooms behind the windows, leafy trees, real-looking people, new planes, ramps and sidewalks, and many bugs fixed
 - New in Free Roam: people, day and night, parked cars, police chases, taxi jobs, street races, jump ramps and drifting, working gas stations, a garage in the city, and a bigger map with a beach, a bridge and an airport
