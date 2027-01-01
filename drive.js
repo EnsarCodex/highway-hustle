@@ -6,7 +6,7 @@
 <button id="hhView" type="button" aria-label="Change view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
 <script>
 (function(){
- var T=THREE,vx=0,turn=0,look=0,time=0,V=new T.Vector3(),Q=new T.Quaternion(),q2=new T.Quaternion(),E=new T.Euler(),btn=document.getElementById('hhView'),inside=store.get('hhView','out')==='in',drag=0;
+ var T=THREE,vx=0,turn=0,wh=0,look=0,time=0,V=new T.Vector3(),Q=new T.Quaternion(),q2=new T.Quaternion(),E=new T.Euler(),btn=document.getElementById('hhView'),inside=store.get('hhView','out')==='in',drag=0;
  function clamp(v,a){ return Math.max(-a,Math.min(a,v)); }
  /* REAL STEERING: there are no lanes for your car. hold left or right and the WHOLE car glides sideways, front and back together, with only a small turn of the nose (like highway racing games).
     let go and the wheel comes back and the car drives straight on, wherever it is. a short tap is a small correction.
@@ -45,8 +45,8 @@
  [BL,BR].forEach(function(b){ b.addEventListener('pointerdown',function(e){ e.preventDefault(); e.stopPropagation(); bid=e.pointerId; try{ b.setPointerCapture(bid); }catch(_){} where(e); });
    b.addEventListener('pointermove',function(e){ if(e.pointerId===bid)where(e); }); ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){ b.addEventListener(t,function(e){ if(e.pointerId===bid){ bid=null; btnD=0; show(); } }); });
    b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); }); b.addEventListener('contextmenu',function(e){ e.preventDefault(); }); });
- window.hhSteerReset=function(){ G.now=0; G.x=-1; G.y=1; G.reach=0; G.hold=0; vx=0; st=0; push=0; flat(0); turn=0; look=0; scr=0; if(!dragOn)drag=0; };
- function wheels(a){ var w=player.userData.wheels; if(!w)return; for(var i=0;i<2;i++){ w[i].rotation.order='ZYX'; w[i].rotation.z=window.hhRoam&&hhRoam.on?-clamp(a*.50,.50):-clamp(a*.17,.24); } }
+ window.hhSteerReset=function(){ G.now=0; G.x=-1; G.y=1; G.reach=0; G.hold=0; vx=0; st=0; push=0; flat(0); turn=wh=0; look=0; scr=0; if(!dragOn)drag=0; };
+ function wheels(a){ var w=player.userData.wheels; if(!w)return; for(var i=0;i<2;i++){ w[i].rotation.order='ZYX'; w[i].rotation.z=window.hhRoam&&hhRoam.on?-clamp(a*.66,.66):-clamp(a*.26,.30); } }
  /* changing gear: the right hand goes to the knob, moves the stick to the new gear (1-3-5 front, 2-4-6 back) and returns to the wheel */
  var G={now:0,x:-1,y:1,reach:0,hold:0}; window.hhGearHand=G; window.hhWheelTurn=function(v){ turn=v; };
  function gears(dt){ var g=Math.min(5,Math.floor(vfrac*6)),tx=(g>>1)-1,ty=g%2?-1:1,m; if(g!==G.now){ G.now=g; G.hold=1; }
@@ -55,7 +55,8 @@
  /* the driver: turns the wheel, looks where he goes, breathes */
  var kmEl=null,opened=null; function drive(dt){ time+=dt; kmEl=document.getElementById('hhKmh');      // ask every time: each car gets a new speedometer
    var D=player.userData.drv; if(!D)return; var on=running&&!paused,fx=window.hhFxOn&&hhFxOn(); if(running&&paused)return;
-   var st=on?turn+(fx?Math.sin(time*19)*.9:0)+Math.sin(time*31)*.012*vfrac:Math.sin(time*.5)*.09; look+=(clamp(st*.30,.4)-look)*Math.min(1,dt*7); if(on)gears(dt); if(on&&inside){ hhGlassU.m.value=(hhGlassU.m.value+speed*vfrac*SPEEDK*(boostT>0?1.45:1)*dt/20)%1; hhGlassU.n.value=hhWorld.night?hhWorld.night():0; } D.set(st,-look+(on?0:Math.sin(time*.37)*.25),Math.sin(time*1.7)*.012-(on?G.reach*.05:0),on?G.x:0,on?G.y:0,on?G.reach:0); wheels(on?turn:0);
+   /* the steering wheel: hold left or right = one whole turn, 360 degrees. the tires turn with it */
+   var wt=on?clamp(turn/.92,1)*Math.PI*2:0,wd=wt-wh; wh+=Math.max(-17*dt,Math.min(17*dt,wd*Math.min(1,dt*16))); var st=on?wh+(fx?Math.sin(time*19)*.9:0)+Math.sin(time*31)*.012*vfrac:Math.sin(time*.5)*.09; look+=(clamp((on?turn:st)*.30,.4)-look)*Math.min(1,dt*7); if(on)gears(dt); if(on&&inside){ hhGlassU.m.value=(hhGlassU.m.value+speed*vfrac*SPEEDK*(boostT>0?1.45:1)*dt/20)%1; hhGlassU.n.value=hhWorld.night?hhWorld.night():0; } D.set(st,-look+(on?0:Math.sin(time*.37)*.25),Math.sin(time*1.7)*.012-(on?G.reach*.05:0),on?G.x:0,on?G.y:0,on?G.reach:0); wheels(on?wh/(Math.PI*2):0);
    D.head.visible=!hhInside()&&!(window.hhFoot&&(hhFoot()||hhRide())); if(on){ var g=Math.min(6,Math.floor(vfrac*6)+1); hhDash.draw(kmEl?(+kmEl.textContent||0):0,vfrac,Math.min(1,.12+.85*hhBox.frac),g); } }
  /* view from outside: low and close behind the car. it glides with the car, leans into turns, and pulls back when you speed up */
  var cx=0,cb=0,cv=0,cr=0; window.hhChase=function(dt){ if(window.hhRoam&&hhRoam.on)return hhRoam.cam(dt); if(running&&paused)dt=0; var tall=camera.aspect<1,b=boostT>0?1:0,k=function(r){ return Math.min(1,dt*r); };

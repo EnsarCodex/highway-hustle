@@ -1,0 +1,8 @@
+// steering wheels make one whole turn, tires turn with them, and the real F key gets you out and in
+const L=require('./lib');(async()=>{for(const c of (process.argv[2]||'hyper,pickup').split(',')){const p=await L.open({w:1210,h:620,ls:{hhGraphics:'high',hhCarType:c,hhView:'in',hhOwnedCars:JSON.stringify(['pickup',c]),hhFootTip:'1'}});
+await p.evaluate(()=>{window.S=()=>hhRoam.state();window.__D=renderer.hhDraw;window.run=(n,f)=>{renderer.hhDraw=()=>{};for(let i=0;i<n;i++){f&&f(i);__step(1)}renderer.hhDraw=__D;__step(1)};hhRoam.go('summer');run(200);S().put(133.5,86,0);run(20);window.__T=hhTurnIn});
+for(const [i,d] of [[0,0],[1,-1],[2,-1],[3,-1],[4,-1],[5,-1],[6,1]]){console.log(c,i,await p.evaluate(([i,d])=>{window.hhTurnIn=()=>d;run(i==6?60:i?4:5);const D=player.userData.drv;return 'wheel '+(-D.wheel.rotation.z*180/Math.PI|0)+' tire '+(-player.userData.wheels[0].rotation.z*180/Math.PI|0)},[i,d]));await p.pic('w_'+c+i)}
+await p.evaluate(()=>{window.hhTurnIn=()=>1;hhView('out');run(40);const f=hhRoam.cam;window.hhChase=()=>{const s=S(),fx=-Math.sin(s.h),fy=Math.cos(s.h);camera.fov=40;camera.position.set(s.pos.x+fx*3.2+fy*1.6,1.3,-(s.pos.y+fy*3.2-fx*1.6));camera.lookAt(s.pos.x+fx*.4,.5,-(s.pos.y+fy*.4));camera.updateProjectionMatrix()}});await p.pic('w_'+c+'7');
+await p.evaluate(()=>{window.hhTurnIn=__T;run(60)});const st=()=>p.evaluate(()=>{run(40);return S().foot.on});
+const a=await st();await p.keyboard.press('f');const b=await st();await p.pic('w_'+c+'8');await p.keyboard.press('f');const d=await st();console.log('F key: walking',a,b,d,await p.evaluate(()=>getComputedStyle(ftOut,'::after').content));
+console.log([...new Set(p.logs)].slice(0,4));await p.b.close()}})()
