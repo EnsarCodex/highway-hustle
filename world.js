@@ -426,7 +426,7 @@
  renderer.render=function(sc,cam){
    if(sc!==scene)return _r.call(renderer,sc,cam);
    var t=performance.now(),dt=Math.min((t-last)/1000,.1),d=window.hhMoved; last=t; window.hhMoved=0; tt+=dt;
-   if(running&&!paused){ mixTo(Math.min(1,dt*.9)); paint(); }
+   if(running&&!paused){ mixTo(Math.min(1,dt*slowMix)); paint(); }
    PU.way.value=(PU.way.value+d)%(200*PI); wind(d,dt); HL.mat.uniforms.rt.value=TL.uniforms.rt.value=tt%600; trafficBeams(now[10]); GT.offset.y=(GT.offset.y+d/16)%1; RT.offset.y=(RT.offset.y+d/RL)%1; way.value=(way.value+d)%2048; hhSeason.tick(dt,d); __railLeft(); beam.position.x=player.position.x; beam.position.y=player.position.y+6.8; beamG.position.copy(player.position); beamG.rotation.z=player.rotation.z;
    scroll(d); spinMills(tt); watchSpeed(t);
    clouds.forEach(function(c){ c.userData.a+=dt*.0016; if(c.userData.a>1.5)c.userData.a-=3; var a=c.userData.a; c.position.x=Math.sin(a)*290; c.position.z=-Math.cos(a)*290; });
@@ -502,9 +502,9 @@
  })();
  DAY.push([0x4a78dc,0xffc27a,0xc07090,0xffb45e,.80,0xffead2,0xc08a62,.66,0xffdcac,0xffeedc,.10]);                      // warm sunset, only for the home screen
  if(pick0)setLite(GL[pick0]);
- var CITY=null; window.hhWorld={beams:beamG,beam:beam,PR:PR,pbr:pbr,tex:tex,RN:RN,GT:GT,GN:GN,tar:tar,grass:ground,
+ var CITY=null,slowMix=.9; window.hhWorld={time:function(k){ goal=k; slowMix=.14; },beams:beamG,beam:beam,PR:PR,pbr:pbr,tex:tex,RN:RN,GT:GT,GN:GN,tar:tar,grass:ground,
   /* Free Roam: the city blocks take the place of the highway pieces */
-  city:function(L,p){ if(!L){ if(!CITY)return; CITY=null; chunks.length=0; keep0.forEach(function(c){ c.lod=-1; chunks.push(c); }); scroll(0); return; } if(!CITY){ CITY=L; keep0=chunks.slice(); chunks.length=0; L.forEach(function(b){ b.lod=-1; chunks.push(b); }); inst.position.y=0; } var e=camera.matrixWorld.elements,dx=-e[8],dy=e[10],n=Math.hypot(dx,dy)||1,cx=e[12],cy=-e[14],dirty=false; dx/=n; dy/=n;
+  city:function(L,p){ if(!L){ if(!CITY)return; CITY=null; slowMix=.9; chunks.length=0; keep0.forEach(function(c){ c.lod=-1; chunks.push(c); }); scroll(0); return; } if(!CITY){ CITY=L; keep0=chunks.slice(); chunks.length=0; L.forEach(function(b){ b.lod=-1; chunks.push(b); }); inst.position.y=0; } var e=camera.matrixWorld.elements,dx=-e[8],dy=e[10],n=Math.hypot(dx,dy)||1,cx=e[12],cy=-e[14],dirty=false; dx/=n; dy/=n;
    L.forEach(function(b){ var x=b.x-cx,y=b.y-cy,q=Math.hypot(x,y),al=x*dx+y*dy,l=q>215+b.r||al<-b.r-6||(q>b.r+25&&(al+b.r)/q<.42)?0:q<b.r+38?2:1; if(l!==b.lod){ b.lod=l; dirty=true; } }); if(dirty)rebuild(); },night:function(){ return now[10]; },mir:mir,chunks:chunks,restart:restart,inst:inst,lite:function(n){ if(n!==undefined)setLite(n); return lite; },mk:mk,set:function(k){ goal=k; mixTo(1); paint(); }};
 })();
 </script>
