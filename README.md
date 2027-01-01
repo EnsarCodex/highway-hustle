@@ -14,6 +14,7 @@ A 3D highway driving game by Ensar Games.
 
 ## What's new in the new version
 
+- Free Roam maps are twice as big: every city has its own racetrack with pits, grandstands, lap times and 3 lap races against 5 rivals
 - The runway is free now, so planes do not drive through a ramp
 - Police cars with flashing lights and a real siren sound, in the city and on the highway
 - Realistic look: brick and stone buildings with rooms behind the windows, leafy trees, real-looking people, new planes, ramps and sidewalks, and many bugs fixed
