@@ -14,6 +14,7 @@ A 3D highway driving game by Ensar Games.
 
 ## What's new in the new version
 
+- The turn signals and MPH show on the dashboard, and the hands turn the wheel like in real life
 - Steering wheels turn a full 360 degrees now, in all cars, and the front tires turn further
 - New: turn signals, your own character, all keys and buttons can be changed, controllers, race levels, street race with barriers and directions, pull drivers out of their cars
 - The front tires and steering wheels of all cars turn now, and you can look out of the cars you take
