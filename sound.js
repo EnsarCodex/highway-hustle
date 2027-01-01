@@ -99,6 +99,6 @@
   ['pointerdown','keydown','touchstart'].forEach(function(t){ addEventListener(t,init,{passive:true,capture:true}); });
   window.hhPlayHit=function(kind){ if(!sideOn())return; init(); if(!ac)return; try{ if(kind==='hole'||kind==='oil'){ duckTill=ac.currentTime+.8; if(kind==='oil')slipTill=ac.currentTime+.8; } hitSound(ac,bus,ac.currentTime+.005,kind); }catch(e){} };
   setInterval(function(){ if(!ac)return; var id=(typeof carType!=='undefined'&&CAR[carType])?carType:'pickup',b=bufs(ac,id); if(!b.ready){ b.step(); return; } var t=ac.currentTime,dt=Math.max(0,Math.min(.2,t-last)); last=t;
-    eng.set(t,dt,{id:id,on:!!running&&!paused&&sideOn(),box:hhBox,v:vfrac,boost:boostT>0,duck:t<duckTill,shiftSound:function(at,dir,car){ hitSound(ac,bus,at,dir>0?'up':'down',car); }}); },40);
+    eng.set(t,dt,{id:id,on:!!running&&!paused&&sideOn()&&!(window.hhFoot&&hhFoot()),box:hhBox,v:vfrac,boost:boostT>0,duck:t<duckTill,shiftSound:function(at,dir,car){ hitSound(ac,bus,at,dir>0?'up':'down',car); }}); },40);
   window.hhSoundLab={CAR:CAR,Engine:Engine,hit:hitSound,make:function(id){ var b=bufs(null,id); while(!b.step()); }};
 })();

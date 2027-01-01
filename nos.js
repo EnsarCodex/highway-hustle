@@ -36,7 +36,7 @@
  function cone(r,l,c,o){ var g=new T.ConeGeometry(r,l,14,1,true); g.translate(0,l/2,0); g.rotateX(Math.PI); return new T.Mesh(g,new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide})); }
  var G=new T.Group(),jets=[0,1].map(function(){ var j=new T.Group(); j.add(cone(.105,1.25,0x1668ff,.55),cone(.070,.85,0x3fd4ff,.75),cone(.036,.48,0xffffff,.95)); G.add(j); return j; }); G.visible=false; scene.add(G); var s=0,last=performance.now(),n=0;
  (function tick(){ requestAnimationFrame(tick); var t=performance.now(),dt=Math.min(.1,Math.max(0,(t-last)/1000)); last=t; if(paused)return; if(!running)on=false; s+=((on?1:0)-s)*Math.min(1,dt*(on?16:9)); G.visible=s>.03&&running&&!(window.hhInside&&hhInside());
-   if(G.visible){ G.position.copy(player.position); G.rotation.copy(player.rotation); var P=EX[carType]||EX.pickup; jets.forEach(function(j,i){ var p=P[i]; j.visible=!!p; if(!p)return; j.position.set(p[0],-1.26,p[1]); j.scale.set(s*(.9+Math.random()*.25),s*(.75+Math.random()*.5),s*(.9+Math.random()*.25)); }); }
+   if(G.visible){ var me=window.hhMe?hhMe():player; G.position.copy(me.position); G.rotation.copy(me.rotation); var P=EX[carType]||EX.pickup; jets.forEach(function(j,i){ var p=P[i]; j.visible=!!p; if(!p)return; j.position.set(p[0],-1.26,p[1]); j.scale.set(s*(.9+Math.random()*.25),s*(.75+Math.random()*.5),s*(.9+Math.random()*.25)); }); }
    edge.classList.toggle('on',on); if(!running)return; var q=Math.round(tank*200); if(q!==shown){ shown=q; bar.style.transform='scaleY('+tank.toFixed(3)+')'; b.classList.toggle('no',tank<.04); b.classList.toggle('full',tank>=.995); } b.classList.toggle('on3',on); })();
 })();
 </script>

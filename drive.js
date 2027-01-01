@@ -56,15 +56,15 @@
  var kmEl=null,opened=null; function drive(dt){ time+=dt; kmEl=document.getElementById('hhKmh');      // ask every time: each car gets a new speedometer
    var D=player.userData.drv; if(!D)return; var on=running&&!paused,fx=window.hhFxOn&&hhFxOn(); if(running&&paused)return;
    var st=on?turn+(fx?Math.sin(time*19)*.9:0)+Math.sin(time*31)*.012*vfrac:Math.sin(time*.5)*.09; look+=(clamp(st*.30,.4)-look)*Math.min(1,dt*7); if(on)gears(dt); if(on&&inside){ hhGlassU.m.value=(hhGlassU.m.value+speed*vfrac*SPEEDK*(boostT>0?1.45:1)*dt/20)%1; hhGlassU.n.value=hhWorld.night?hhWorld.night():0; } D.set(st,-look+(on?0:Math.sin(time*.37)*.25),Math.sin(time*1.7)*.012-(on?G.reach*.05:0),on?G.x:0,on?G.y:0,on?G.reach:0); wheels(on?turn:0);
-   D.head.visible=!(inside&&running); if(on){ var g=Math.min(6,Math.floor(vfrac*6)+1); hhDash.draw(kmEl?(+kmEl.textContent||0):0,vfrac,Math.min(1,.12+.85*hhBox.frac),g); } }
+   D.head.visible=!hhInside()&&!(window.hhFoot&&(hhFoot()||hhRide())); if(on){ var g=Math.min(6,Math.floor(vfrac*6)+1); hhDash.draw(kmEl?(+kmEl.textContent||0):0,vfrac,Math.min(1,.12+.85*hhBox.frac),g); } }
  /* view from outside: low and close behind the car. it glides with the car, leans into turns, and pulls back when you speed up */
  var cx=0,cb=0,cv=0,cr=0; window.hhChase=function(dt){ if(window.hhRoam&&hhRoam.on)return hhRoam.cam(dt); if(running&&paused)dt=0; var tall=camera.aspect<1,b=boostT>0?1:0,k=function(r){ return Math.min(1,dt*r); };
    cx+=(player.position.x-cx)*k(10.5); cb+=((thr?.35:0)-(brk?.6:0)+b*.45-cb)*k(2.6); cv+=(vfrac+b*.75-cv)*k(3.2); cr+=(clamp(vx*.0042,.05)-cr)*k(7);
    var X=cx*.90,f=Math.min(1.25,cv),bl=Math.min(1.25,window.hhBlur?hhBlur():0),sh=running&&!paused?vfrac*vfrac*.018+bl*bl*.018+b*.025:0,d=(tall?8.6:6.5)-f*.75+cb,h=(tall?4.7:3.25)-f*.55; camera.fov=(tall?65:51)+15*f+7*bl;
    camera.position.set(X+(Math.random()-.5)*sh,h+(window.hhJolt||0)*.55+(Math.random()-.5)*sh,-player.position.y+d); camera.lookAt(X+(cx-X)*.5,tall?.7:1.05,-player.position.y-9); camera.rotateZ(-cr); camera.updateProjectionMatrix(); };
  /* the camera sits where the driver's eyes are */
- window.hhInside=function(){ return inside&&running; };
- window.hhDriveCam=function(dt){ drive(dt); var D=player.userData.drv,want=inside&&running&&D; if(!want){ if(opened){ opened(false); opened=null; } hhWorld.mir.k.value=1; if(camera.near<.1){ camera.near=.1; camera.updateProjectionMatrix(); } return; }
+ window.hhInside=function(){ return inside&&running&&!(window.hhFoot&&(hhFoot()||hhRide())); };
+ window.hhDriveCam=function(dt){ drive(dt); var D=player.userData.drv,want=hhInside()&&D; if(!want){ if(opened){ opened(false); opened=null; } hhWorld.mir.k.value=1; if(camera.near<.1){ camera.near=.1; camera.updateProjectionMatrix(); } return; }
    var op=player.userData.open; if(opened!==op){ op(true); opened=op; } var e=D.info.eye,tall=camera.aspect<1,b=vfrac*vfrac*.0016; camera.near=.03; camera.fov=(tall?90:75)+12*vfrac+(boostT>0?7:0); player.updateMatrixWorld(true);
    V.set(e[0]+clamp(vx*.0022,.022)+Math.sin(time*41)*b*.5,e[1],e[2]+Math.sin(time*53)*b+(window.hhJolt||0)*.05); player.localToWorld(V); camera.position.copy(V);
    player.getWorldQuaternion(Q); Q.multiply(q2.setFromEuler(E.set(Math.PI/2,0,0))).multiply(q2.setFromEuler(E.set(-.095,-look*.42,0,'YXZ'))); camera.quaternion.copy(Q); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); hhWorld.mir.k.value=.55; rear(); };

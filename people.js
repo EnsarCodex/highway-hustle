@@ -8,7 +8,7 @@
   function loft(secs,n){ n=Math.max(8,(n||18)*Q|0); var P=[],I=[],i,k,S=secs; for(i=0;i<S.length;i++)for(k=0;k<n;k++){ var a=k/n*Math.PI*2,e=2/(S[i][4]||2),c=Math.cos(a),s=Math.sin(a); P.push(S[i][2]*Math.sign(c)*Math.pow(Math.abs(c),e),S[i][0],S[i][1]+S[i][3]*Math.sign(s)*Math.pow(Math.abs(s),e)); }
     for(i=0;i<S.length-1;i++)for(k=0;k<n;k++){ var q=i*n+k,r=i*n+(k+1)%n; I.push(q,q+n,r,r,q+n,r+n); } [0,S.length-1].forEach(function(e){ var m=P.length/3; P.push(0,S[e][0],S[e][1]); for(k=0;k<n;k++)e?I.push(m,e*n+(k+1)%n,e*n+k):I.push(m,k,(k+1)%n); });
     var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setIndex(I); g.computeVertexNormals(); return g; }
-  var SKIN=[0xf0c4a0,0xd9a074,0xa8703f,0x6b4327],HAIR=[0x2a1c14,0x6b4423,0xd8b063,0x15131a,0x8f2f1c],SHIRT=[0xd8372f,0x2f6fd0,0xf2f2ee,0x2f9a5a,0xf0a52a,0x7a4ac0,0x1f7f8f,0xe86a9a];
+  var SKIN=[0xf0c4a0,0xd9a074,0xa8703f,0x6b4327],HAIR=[0x2a1c14,0x6b4423,0xd8b063,0x15131a,0x8f2f1c],SHIRT=[0xd8372f,0x2f6fd0,0xf2f2ee,0x2f9a5a,0xf0a52a,0x7a4ac0,0x1f7f8f,0xe86a9a,0x2d333d];
   /* somebody on a seat. hip = seat, head = under the roof but above the head rest */
   function sitter(M,s,roof,o){ var hx=s.x,hy=s.y-.15-(s.back?.02:0),hz=Math.min(s.z+s.h+.115,roof(hy)-.118),sh=hz-.150,hip=s.z+.09,sk=SKIN[o.sk],hr=HAIR[o.hr],T=sh-hip,w=o.kid?.8:1;
     M.add(loft([[-T*.55,0,.095*w,.060,2.6],[-T*.2,0,.100*w,.066,2.6],[T*.25,0,.122*w,.070,2.6],[T*.46,0,.118*w,.058,2.4],[T*.56,0,.050,.042]],14).rotateX(Math.PI/2),SHIRT[o.sh],hx,(hy+s.y-.10)/2,hip+T*.5,.12).add(rod(PV(hx,hy,sh),PV(hx,hy+.012,hz),.034,.032),sk);
@@ -18,8 +18,8 @@
     if(Q<.6&&!s.drive)return; var E=PV(hx,hy+.02,sh-.035),wh=s.drive&&WHEEL; [-1,1].forEach(function(e){ var a=PV(hx+e*.118*w,hy,sh-.035),b=wh?PV(hx+e*.165,hy+.13,sh-.165):PV(hx+e*.140,hy+.05,sh-.20),c=wh?PV(wh.x+e*wh.r*.92,wh.y-.02,wh.z+.03):PV(hx+e*.07,hy+.20,hip+.07); M.add(ball(.045,.045,.045,10),SHIRT[o.sh],a.x,a.y,a.z).add(rod(a,b,.040,.034),SHIRT[o.sh]).add(ball(.034,.034,.034,8),SHIRT[o.sh],b.x,b.y,b.z).add(rod(b,c,.030,.022),sk).add(ball(.027,.030,.027,8),sk,c.x,c.y,c.z); }); }
   function dice(n){ var S=n*7919+13; return function(k){ S=(S*48271)%2147483647; return S%k; }; }
   /* the same inside with other people in it, four times per kind of car. in one piece, so it costs no extra drawing */
-  function fillCar(In,roof,seed,bus){ var out=[],v; Q=bus?.55:.8; for(v=0;v<4;v++){ var M=new TM(),d=dice(seed*10+v+1); d(9); M.p=In.p.slice(); M.n=In.n.slice(); M.c=In.c.slice();
-      SEATS.forEach(function(s){ if(s.drive||(s.back?d(100)<34:d(100)<52))sitter(M,s,roof,{sk:d(4),hr:d(5),sh:d(8),st:d(4),kid:s.back&&d(2)}); });
+  function fillCar(In,roof,seed,bus){ var out=[],v; Q=bus?.55:.8; /* 4 = nobody inside (parked cars), 5 = only you */ for(v=0;v<(bus?4:6);v++){ var M=new TM(),d=dice(seed*10+v+1); d(9); M.p=In.p.slice(); M.n=In.n.slice(); M.c=In.c.slice();
+      SEATS.forEach(function(s){ if(v>3){ if(v===5&&s.drive)sitter(M,s,roof,{sk:1,hr:0,sh:8,st:0}); return; } if(s.drive||(s.back?d(100)<34:d(100)<52))sitter(M,s,roof,{sk:d(4),hr:d(5),sh:d(8),st:d(4),kid:s.back&&d(2)}); });
       if(bus)for(var i=0;i<6;i++)[-1,1].forEach(function(e){ [-.12,.12].forEach(function(u){ if(d(100)<48)sitter(M,{x:e*.43+u,y:-1.86+i*.60,z:.93,h:.50,back:true},roof,{sk:d(4),hr:d(5),sh:d(8),st:d(4)}); }); }); out.push(M.geo()); }
     Q=1; SEATS=[]; WHEEL=null; LOWSEAT=0; return out; }
   /* ================= MOTORBIKES: sport bike, cruiser and delivery scooter ================= */
