@@ -14,6 +14,7 @@ A 3D highway driving game by Ensar Games.
 
 ## What's new in the new version
 
+- Free Roam: get out of the car, walk, run and jump, and take parked cars
 - Free Roam: tap the small map, pick a place or write its name, and follow the blue line on the road
 - Free Roam maps are twice as big: every city has its own racetrack with pits, grandstands, lap times and 3 lap races against 5 rivals
 - The runway is free now, so planes do not drive through a ramp
