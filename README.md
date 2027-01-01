@@ -14,6 +14,7 @@ A 3D highway driving game by Ensar Games.
 
 ## What's new in the new version
 
+- Realistic look: brick and stone buildings with rooms behind the windows, leafy trees, real-looking people, new planes, ramps and sidewalks, and many bugs fixed
 - New in Free Roam: people, day and night, parked cars, police chases, taxi jobs, street races, jump ramps and drifting, working gas stations, a garage in the city, and a bigger map with a beach, a bridge and an airport
 - Much smaller file: 4.3 MB instead of 9.5 MB, same graphics
 - Three ways to play: Endless, Missions (10 missions and a boss race) and Free Roam (5 cities with streets, traffic lights and 10 hidden stars each)
