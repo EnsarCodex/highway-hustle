@@ -1,0 +1,2 @@
+const L=require('./lib');(async()=>{for(const g of ['high','low']){const p=await L.open({w:900,h:460,ls:{hhGraphics:g}});
+console.log(g,await p.evaluate(()=>{const o=[];for(const id of ['summer','neon'])for(const q of [[197,90,0],[197,330,0],[190,473,-1.57],[460,476,-1.57],[300,474,1.57]]){hhRoam.go(id);hhRoam.state().put(...q);for(let i=0;i<30;i++)__step(1);const r=renderer.info;r.autoReset=false;r.reset();__step(1);o.push(id+' '+q[0]+','+q[1]+': '+r.render.calls+' draws '+(r.render.triangles/1000|0)+'k');r.autoReset=true}return o.join('\n')}));await p.b.close()}})()
