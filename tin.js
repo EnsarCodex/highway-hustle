@@ -13,10 +13,10 @@
     rows=[]; for(i=0;i<=4;i++){ y=yR+(y0-yR)*i/4; rows.push([-1,-.5,0,.5,1].map(function(u){ return [u*(cB(y)-.012),y,T(y)+.018]; })); } tgrid(D,C[2],rows);
     rows=[[yF-.01,.012],[yD+.07,.034],[yD+.01,.034],[yD-.004,.010],[yD+.02,-.09],[yD+.08,-.20]].map(function(p){ var w=cB(p[0])-.022; return [-1,-.4,.4,1].map(function(u){ return [u*w,p[0],Math.min(T(p[0])+p[1],cH(p[0])-.03)]; }); }); tgrid(D,C[2],rows);
     var xd=-.20,zD=T(yD); D.add(trb(.24,.10,.05,.02),0x15171b,xd,yD+.02,zD+.050); [-.05,.05].forEach(function(u){ Lm.add(new THREE.CylinderGeometry(.024,.024,.006,10),0xdfeaff,xd+u,yD-.034,zD+.050); }); Lm.add(new THREE.BoxGeometry(.13,.006,.065),kind==='taxi'?0xffb02e:0x3f8cff,0,yD-.012,zD-.022); D.add(new THREE.BoxGeometry(.155,.012,.09),0x0c0d10,0,yD-.004,zD-.022);
-    twheel(D,0x17181b,xd,yD-.085,zD+.035,.10);
+    DASH={yf:yF-.006,dash:[xd,yD-.036,zD+.052],mir:[0,q.rf+.040,cH(q.rf+.05)-.035]}; twheel(D,0x17181b,xd,yD-.085,zD+.035,.10);
     var z=fl+.06,lim=Math.min(cH(yS-.18),cH(yS-.26))-.05,h=lim-z-.03; tseat(D,C[0],C[1],-.20,yS,z,.24,h); tseat(D,C[0],C[1],.20,yS,z,.24,h);
     if(back){ var y2=yS-.33,h2=Math.min(cH(y2-.16),cH(y2-.24))-.05-z-.03; tseat(D,C[0],C[1],0,y2,z,.66,Math.max(.2,h2),true); }
-    D.add(new THREE.BoxGeometry(.09,.42,.11),C[2],0,yS+.16,fl+.06).add(new THREE.CylinderGeometry(.006,.006,.09,6).rotateX(Math.PI/2),0xc3c8cf,0,yS+.24,fl+.15).add(new THREE.SphereGeometry(.018,7,5),0x15161a,0,yS+.24,fl+.20); D.add(new THREE.BoxGeometry(.10,.014,.032),0x15161a,0,q.rf+.05,cH(q.rf+.05)-.05);
+    D.add(new THREE.BoxGeometry(.09,.42,.11),C[2],0,yS+.16,fl+.06).add(new THREE.CylinderGeometry(.006,.006,.09,6).rotateX(Math.PI/2),0xc3c8cf,0,yS+.24,fl+.15).add(new THREE.SphereGeometry(.018,7,5),0x15161a,0,yS+.24,fl+.20); D.add(new THREE.BoxGeometry(.10,.014,.032),0x15161a,0,q.rf+.05,cH(q.rf+.05)-.034);
     return function(y,x,zz){ return y>y0-.05&&y<yD+.07&&x<cB(y)-.045&&zz>T(y)-.10; }; }      // which part of the painted lid is cut open
   /* bus and truck: a hollow body made from rounded rings. each step = [height, how far in] */
   function rings(w,l,r,list,capA,capB){ var P=[],N=[],I=[],k,i,n=4,C=[]; [[1,1,0],[-1,1,1],[-1,-1,2],[1,-1,3]].forEach(function(q){ for(i=0;i<=n;i++)C.push([q[0],q[1],(q[2]+i/n)*Math.PI/2]); }); var R=C.length;
