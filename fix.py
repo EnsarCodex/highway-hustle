@@ -185,7 +185,9 @@ i=s.rindex('</html>'); s=s[:i]+open('modes.js',encoding='utf-8').read()+s[i:]
 # police: lights and siren (police.js)
 i=s.rindex('</html>'); s=s[:i]+open('police.js',encoding='utf-8').read()+s[i:]
 # Free Roam city (roam.js)
-i=s.rindex('</html>'); s=s[:i]+open('roam.js',encoding='utf-8').read().replace('/*LIFE*/',open('life.js',encoding='utf-8').read().replace('/*TRACK*/',open('track.js',encoding='utf-8').read()).replace('/*NAV*/',open('nav.js',encoding='utf-8').read())+open('foot.js',encoding='utf-8').read())+s[i:]
+i=s.rindex('</html>'); s=s[:i]+open('roam.js',encoding='utf-8').read().replace('/*LIFE*/',open('life.js',encoding='utf-8').read().replace('/*TRACK*/',open('track.js',encoding='utf-8').read()).replace('/*RACE*/',open('race.js',encoding='utf-8').read()).replace('/*NAV*/',open('nav.js',encoding='utf-8').read())+open('foot.js',encoding='utf-8').read().replace('/*AVATAR*/',open('avatar.js',encoding='utf-8').read()))+s[i:]
+# keys, controllers, turn signals, button editor (ctl.js). keys.js comes first on the page, see below
+i=s.rindex('</html>'); s=s[:i]+open('ctl.js',encoding='utf-8').read()+open('charpage.js',encoding='utf-8').read()+s[i:]
 # real walls, windows and leaves (real.js), inside world.js
 r('/*REAL*/',open('real.js',encoding='utf-8').read())
 # loading screen (loading.html): first thing on the page, hides the old menu while the file loads
@@ -200,7 +202,7 @@ html:not(.hhReady) body>*:not(#hhLoad){visibility:hidden!important}
 """
 i=s.index('<style'); s=s[:i]+LS+s[i:]
 i=s.index('<body>')+6; assert i<s.index('<div'); logo=open('logo.svg').read().replace('id="hhLogo"','id="hhLoadLogo"').replace('lgA','ldA').replace('lgB','ldB').replace('lgC','ldC')
-s=s[:i]+open('loading.html',encoding='utf-8').read().replace('__LOGO__',logo)+s[i:]
+s=s[:i]+open('keys.js',encoding='utf-8').read()+open('loading.html',encoding='utf-8').read().replace('__LOGO__',logo)+s[i:]
 # three.js r128 goes inside the file, so the game works without internet (last step, so no other patch can touch it)
 T=open('three.min.js',encoding='utf-8',newline='').read(); assert '</script' not in T.lower()
 r('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>','<script>'+T+'</script>')

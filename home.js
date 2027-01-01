@@ -118,7 +118,7 @@ body.hhHome #playerInfo,body.hhHome #muteBtn{display:none!important}
  (function tick(){ requestAnimationFrame(tick); var n=performance.now(),dt=Math.min(Math.max(0,(n-t0)/1000),.1); t0=n;
    if(running){ if(on)leave(); if(blend<1&&!paused)blend=Math.min(1,blend+dt/.9); return; }
    var s=shown(); if(s&&!on)enter(); if(!s){ if(on)leave(); return; }
-   var g=$('garageWorkshop').classList.contains('show'); document.body.classList.toggle('hhHome',!g); if(g||document.hidden)return;
+   var g=$('garageWorkshop').classList.contains('show'); document.body.classList.toggle('hhHome',!g); if(g||document.hidden||$('hhChar')&&$('hhChar').classList.contains('on'))return;
    time+=dt; var d=17*dt; window.hhMoved=(window.hhMoved||0)+d; dashes.forEach(function(q){ q.position.y-=d; if(q.position.y<-16)q.position.y+=q.userData.span||48; if(!q.visible&&q.userData.span)q.visible=true; });
    friends.forEach(function(o){ window.hhTraffic.spin(o,o.userData.axles,o.userData.wheelR,d); o.position.y-=d*o.userData.f*.42; if(o.position.y<-24)o.position.y+=125; });
    if(player.userData.wheels)player.userData.wheels.forEach(function(w){ w.rotation.x-=Math.min(.55,d/.3); });

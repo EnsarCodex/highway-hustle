@@ -1,7 +1,7 @@
 // presses everything in the city in strange orders and looks for errors
 const L=require('./lib');(async()=>{const p=await L.open({w:900,h:460,ls:{hhGraphics:'low',highwayHustleCurrency:'5000',hhOwnedCars:JSON.stringify(['pickup','coupe','rally','muscle','hyper','hauler'])}});
 console.log(await p.evaluate(()=>{const S=()=>hhRoam.state(),o=[],D=renderer.hhDraw;renderer.hhDraw=()=>{};const go=n=>{for(let i=0;i<n;i++)__step(1)},ok=(n,c)=>o.push((c?'OK  ':'BAD ')+n);
-const ring=k=>S().life.rings().find(r=>r.k===k),race=()=>{const r=ring('race');S().put(r.x,r.y-12,0);go(10);S().put(r.x,r.y,0);go(10)};
+const ring=k=>S().life.rings().find(r=>r.k===k),race=()=>{const r=ring('race');S().put(r.x,r.y-12,0);go(10);S().put(r.x,r.y,0);go(10);const q=document.querySelector('#lfRace.on [data-l=normal]');q&&q.click();go(5)};
 hhRoam.go('summer');go(60);race();ok('race starts',S().life.job&&S().life.job.k==='race');pauseBtn.click();go(5);ok('pause in race',paused);const c0=S().life.job.cnt;go(60);ok('countdown waits in pause',S().life.job.cnt===c0);resumeBtn.click();go(300);ok('race runs',S().life.job&&S().life.job.t>0);
 quitToHome();go(5);ok('quit in a race',!hhRoam.on&&!running);hhMode('endless');hhMis.go();go(120);ok('highway after race',running&&!hhRoam.on&&isFinite(player.position.x)&&Math.abs(player.position.x)<6);quitToHome();go(5);
 for(const id of ['fall','snow','desert','neon','summer']){hhRoam.go(id);go(20);race();const a=!!S().life.job;quitToHome();go(3);hhRoam.go(id);go(30);ok(id+' race, quit, again',a&&!S().life.job)}

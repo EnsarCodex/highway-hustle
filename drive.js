@@ -41,7 +41,7 @@
  function letGo(){ keyL=keyR=0; btnD=0; bid=null; show(); if(id!==null){ id=null; dragOn=false; drag=0; } } addEventListener('blur',letGo); document.addEventListener('visibilitychange',function(){ if(document.hidden)letGo(); });
  /* the two buttons: hold one. you can also slide your thumb from one to the other without lifting it */
  var BL=document.getElementById('hhSteerLeft'),BR=document.getElementById('hhSteerRight'),bid=null; function show(){ BL.classList.toggle('pressed',btnD<0); BR.classList.toggle('pressed',btnD>0); }
- function where(e){ var a=BL.getBoundingClientRect(),b=BR.getBoundingClientRect(); btnD=e.clientX<(a.right+b.left)/2?-1:1; show(); }
+ function where(e){ var a=BL.getBoundingClientRect(),b=BR.getBoundingClientRect(); var x=e.clientX,y=e.clientY; function on(r){ return x>=r.left&&x<=r.right&&y>=r.top-30&&y<=r.bottom+30; } btnD=on(a)?-1:on(b)?1:b.left>=a.right-4?(x<(a.right+b.left)/2?-1:1):btnD; show(); }
  [BL,BR].forEach(function(b){ b.addEventListener('pointerdown',function(e){ e.preventDefault(); e.stopPropagation(); bid=e.pointerId; try{ b.setPointerCapture(bid); }catch(_){} where(e); });
    b.addEventListener('pointermove',function(e){ if(e.pointerId===bid)where(e); }); ['pointerup','pointercancel','lostpointercapture'].forEach(function(t){ b.addEventListener(t,function(e){ if(e.pointerId===bid){ bid=null; btnD=0; show(); } }); });
    b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); }); b.addEventListener('contextmenu',function(e){ e.preventDefault(); }); });

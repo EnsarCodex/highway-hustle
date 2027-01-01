@@ -43,7 +43,7 @@
       +card('<span class="k ped brk" style="height:36px;border-bottom-color:#ffc23a">HORN</span>','Horn','Tap it. Traffic in front moves over if there is room.')
       +card('<span class="k ped brk" style="height:46px;border-bottom-color:#38d6ff;color:#9cf1ff;font-size:14px">NOS</span>','NOS','Hold it for extra speed. A full tank lasts '+boost+' seconds. Let go to save the rest.')
       +card('<span class="k rnd">'+pauseIcon+'</span>','Pause','Stops the game until you come back.')
-      +'</div><div class="hhHelpKeys">Keyboard: Hold ← → or A / D to steer · ↑ or W gas · ↓ or S brake · H or Space horn · Shift or N NOS · C view · P pause</div>'
+      +'</div><div class="hhHelpKeys">Keyboard: Hold ← → or A / D to steer · ↑ or W gas · ↓ or S brake · Q and E turn signals · H or Space horn · Shift or N NOS · C view · F get in or out · M map · P pause. You can change every key, use a controller, and move the screen buttons: Settings, Controls.</div>'
       +'<h3>Collect these</h3><div class="hhHelpGrid">'
       +card(img('coin','Gold coin'),'Coin','+'+hhCoinPay()+' coins and +50 score.')
       +card(img('shield','Blue shield'),'Shield','Saves you from one crash.')
