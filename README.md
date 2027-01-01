@@ -14,6 +14,7 @@ A 3D highway driving game by Ensar Games.
 
 ## What's new in the new version
 
+- New: turn signals, your own character, all keys and buttons can be changed, controllers, race levels, street race with barriers and directions, pull drivers out of their cars
 - The front tires and steering wheels of all cars turn now, and you can look out of the cars you take
 - Free Roam: get out of the car, walk, run and jump, and take parked cars
 - Free Roam: tap the small map, pick a place or write its name, and follow the blue line on the road
