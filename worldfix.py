@@ -39,7 +39,7 @@ def world(s):
     r(" function startMusic(){wake();if(musicTimer)return;musicTimer=setInterval(musicTick,250)}",open('songplay.js',encoding='utf-8').read().replace('__LOOPS__',__import__('json').dumps(dict(home=48*4*60/118,**__import__('json').load(open('song/loops.json'))))))
     r(" function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}}","")
     i=s.index(" function musicTick(){"); j=s.index(" let song=null"); s=s[:i]+s[j:]
-    r("<!-- HIGHWAY HUSTLE AUDIO PACK: appended only -->","<script type=\"text/plain\" id=\"hhSong\">"+base64.b64encode(open('song/song.mp3','rb').read()).decode()+"</script>\n<!-- HIGHWAY HUSTLE AUDIO PACK -->")
+    r("<!-- HIGHWAY HUSTLE AUDIO PACK: appended only -->","<script type=\"text/plain\" id=\"hhSong\">"+__import__('b91').enc(open('music/home.ogg','rb').read())+"</script>\n<!-- HIGHWAY HUSTLE AUDIO PACK -->")
     # new How to Play
     i=s.index("<!-- FOCUS STEP 3: HOW TO PLAY BUTTON -->"); j=s.index("</script>",i)+9
     s=s[:i]+open('help.js',encoding='utf-8').read().replace('__PICS__',open('pics.json').read())+s[j:]

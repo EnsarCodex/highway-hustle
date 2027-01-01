@@ -1,6 +1,6 @@
 # Highway Hustle: notes for the next chat
 
-Last updated: December 31, 2026. Written by Claude for Ensar's next chat in this Project.
+Last updated: January 1, 2027. Written by Claude for Ensar's next chat in this Project.
 
 ## Where things are
 
@@ -115,8 +115,10 @@ Run from the main folder: `node tests/NAME.js Highway_Hustle.html`. They need `n
 - FREE ROAM 2 (December 31, after Ensar drove it on his tablet). 1) He said the back of the car swings out wildly and the front should lead: the car now turns around its BACK axle (`AX` in `drive` in `roam.js`), slower and softer, no extra slide, the camera follows the back axle, the front wheels turn more. 2) Seats and people in the city traffic near you (38 units, 16 on Low). 3) Five cities in the table `CITY`: Sunny City, Maple Town, Snow Village, Desert Town, Neon City, all free, each with its own streets, weather, song and 10 stars (`hhRoamStars`, `hhRoamStars_fall` ...). DRIVE opens the city window (`rmPick`), `hhRoam.go('neon')` starts one directly. City pictures: `city_...` in `maps.json`.
 - CITY TURNING (December 31, evening): Ensar said turning was far too slow and the car could not turn. The turn formula `w` in `drive` (`roam.js`) is now about twice as fast, steering reacts faster, BRAKE turns tighter, and a hard turn takes speed away so corners work with the gas held. Still around the back axle. Test `corner`: a 90 degree corner must be clearly under 14 wide (one street) up to 80 km/h. Now 60 km/h = 0.7 s and 6.6 wide, 100 km/h = 13.2 wide.
 - CITY CAMERA (December 31, night): Ensar sent a picture, the front seemed to swing out. The camera was too slow, so the car stood sideways on the screen. Now the camera in `cam` (`roam.js`) turns together with the car (rate 15) and looks at a point between the middle and the back axle. Car on the screen turned 9 degrees at most (was 19). Also: smoother turn start (`yr`), a bit more grip, the body leans, and the car straightens itself along a street when you let go. Test `angle` measures it.
-- Last build (December 31, eighth): city camera and turning. Tests `angle`, `corner`, `safe`, `small`, `steer`, `roam_robot` (3 cities) passed.
-- Build before that (December 31, seventh): city turning. Tests `corner`, `safe`, `small`, `roam_robot` (2 cities) passed.
+- SMALL FILE (January 1, 2027): Ensar wanted the file as small as possible with sharp details. 9.49 MB became 4.32 MB. Songs are Opus now (`music/*.ogg`: map songs 40k made from the full recordings of `song/make.py`, home song 56k), big menu pictures are AVIF, and `pack.py` (last step of `fix.py`) squeezes the code. `Highway_Hustle.html` is the packed game, `Highway_Hustle_open.html` is the same game readable, for searching mistakes. Needs `npm i esbuild fflate` (folder in `HH_MIN`) and `pip install zopfli`. Test `same` compares two files pixel by pixel: 0 pixels different in 3 scenes. Test `locked`: starts in a window without saving, like the Claude app. Music is still about 80% of the file. Very old iPhones may play no music (Opus).
+- Last build (January 1, 2027): small file. Tests `same`, `locked`, `safe`, `small`, `board`, `steer` passed.
+- Build before that (December 31, eighth): city camera and turning. Tests `angle`, `corner`, `safe`, `small`, `steer`, `roam_robot` (3 cities) passed.
+- Older build (December 31, seventh): city turning. Tests `corner`, `safe`, `small`, `roam_robot` (2 cities) passed.
 - Older build (December 31, sixth): Free Roam 2. Tests `safe`, `small`, `board`, `steer`, `missions` (1 and boss), `roam_robot` in all 5 cities passed.
 - Older build (December 31, fifth): modes, missions, Free Roam. Tests `safe`, `small`, `board`, `arm`, `steer`, `save`, `maps`, `missions`, `roam_robot` passed.
 - Older build (December 31, fourth): real speed. Tests `steer`, `safe`, `small`, `arm`, `drivebot` passed.

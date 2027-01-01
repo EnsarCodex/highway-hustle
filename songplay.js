@@ -4,7 +4,7 @@
  const TRACKS=__LOOPS__,PAD=1,BUF={},ASK={};
  function loadSong(id,done){
    if(BUF[id]){ if(done)done(); return; } if(ASK[id])return; const el=document.getElementById(id==='home'?'hhSong':'hhSong_'+id); if(!el)return; ASK[id]=1;
-   const raw=atob(el.textContent),u=new Uint8Array(raw.length); for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);
+   const u=hh91(el.textContent);      // hh91 is in pack.py
    ctx.decodeAudioData(u.buffer,function(buf){ ASK[id]=0; for(const k in BUF)if(k!=='home'&&k!==id&&!(song&&song.id===k))delete BUF[k]; BUF[id]=buf; if(done)done(); },function(e){ console.warn('song',id,e); });      // ASK stays on after an error: do not try again and again
  }
  function playSong(id){                                    // the old song fades out, the new one starts from its beginning

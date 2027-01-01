@@ -129,7 +129,7 @@ r("' 💰 coins earned</small>'","' 💰 coins earned'+(mapB?' ('+hhMaps.name()+
 i=s.rindex('</html>'); s=s[:i]+open('maps.js',encoding='utf-8').read().replace('__MAPPICS__',open('maps.json').read())+s[i:]
 # every map has its own song (song/make.py writes them)
 import base64 as b64s
-i=s.rindex('</html>'); s=s[:i]+''.join('<script type="text/plain" id="hhSong_'+k+'">'+b64s.b64encode(open('song/'+k+'.mp3','rb').read()).decode()+'</script>\n' for k in ('summer','fall','snow','desert','neon'))+s[i:]
+i=s.rindex('</html>'); s=s[:i]+''.join('<script type="text/plain" id="hhSong_'+k+'">'+__import__('b91').enc(open('music/'+k+'.ogg','rb').read())+'</script>\n' for k in ('summer','fall','snow','desert','neon'))+s[i:]
 # small fixes (small.js): settings in the pause menu, very small phones, commas
 r("getElementById('pauseScore').textContent=Math.floor(score);","getElementById('pauseScore').textContent=Math.floor(score).toLocaleString('en-US');")
 r("getElementById('pauseBest').textContent=highScore;","getElementById('pauseBest').textContent=highScore.toLocaleString('en-US');")
@@ -200,4 +200,6 @@ s=s[:i]+open('loading.html',encoding='utf-8').read().replace('__LOGO__',logo)+s[
 # three.js r128 goes inside the file, so the game works without internet (last step, so no other patch can touch it)
 T=open('three.min.js',encoding='utf-8',newline='').read(); assert '</script' not in T.lower()
 r('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>','<script>'+T+'</script>')
-open('Highway_Hustle.html','w',encoding='utf-8',newline='').write(s)
+# the readable game goes to Highway_Hustle_open.html (for searching mistakes), the small packed game to Highway_Hustle.html
+open('Highway_Hustle_open.html','w',encoding='utf-8',newline='').write(s)
+__import__('pack').pack(s)

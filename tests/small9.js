@@ -1,0 +1,5 @@
+// the packed game: does it start, same look, do all songs open, how long does it take. node small9.js
+const L=require('./lib');(async()=>{const p=await L.open({w:1210,h:620,ls:{hhGraphics:'high',hhOwnedCars:'["pickup","hyper"]'}});await p.pic('z_home');
+console.log(await p.evaluate(async()=>{const o=[];const c=new OfflineAudioContext(2,44100,44100);for(const id of ['hhSong','hhSong_summer','hhSong_fall','hhSong_snow','hhSong_desert','hhSong_neon']){const u=hh91(document.getElementById(id).textContent);const b=await c.decodeAudioData(u.slice().buffer);o.push(id+' '+b.duration.toFixed(3)+' s')}return o.join(', ')+' | images '+Object.keys(hhMapPics).length+' | font '+document.fonts.check('italic 800 20px HHBar')}));
+await p.evaluate(()=>startBtn.click());await p.waitForTimeout(400);await p.pic('z_modes');await p.evaluate(()=>{document.querySelector('[data-m=roam]').click()});await p.waitForTimeout(400);await p.pic('z_city');
+await p.evaluate(()=>{hhRoam.go('neon');for(let i=0;i<90;i++){thr=1;__step(1)}});await p.pic('z_neon');console.log([...new Set(p.logs)].slice(0,6));await p.b.close()})()
