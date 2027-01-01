@@ -36,7 +36,7 @@ body:has(#msIntro.on) #hhToast{display:none!important}
   {n:'Collect 10 coins',k:'coin',g:10,t:[55,38],p:400,map:'fall',h:'Drive through the gold coins on the road.',u:'coins'},
   {n:'Drive 3 km without a crash',k:'km',g:3000,t:[95,82],p:500,map:'fall',h:'Stay safe and keep your eyes on the road.',u:'km'},
   {n:'Use NOS 3 times',k:'nos',g:3,t:[40,26],p:500,map:'desert',h:'Hold NOS for 1 second, let go, and do it again. Blue bottles and close passes fill the tank.',u:'times'},
-  {n:'Make 5 close passes',k:'close',g:5,t:[60,35],p:700,map:'desert',h:'Drive past other cars with almost no space, or change lanes in the last moment.',u:'close'},
+  {n:'Make 3 close passes',k:'close',g:3,t:[75,45],p:700,map:'desert',h:'Drive past other cars with almost no space, or change lanes in the last moment.',u:'close'},
   {n:'2 km in the rain',k:'km',g:2000,t:[68,57],p:900,map:'neon',h:'It is night in Neon City, and the road is wet.',u:'km'},
   {n:'1 km from the driver\'s seat',k:'in',g:1000,t:[42,33],p:900,map:'snow',h:'This mission uses the inside view.',u:'km'},
   {n:'Beat the clock',k:'km',g:2500,lim:85,t:[76,69],p:1200,map:'snow',h:'Reach the finish line in 85 seconds!',u:'km'},

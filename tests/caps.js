@@ -1,0 +1,3 @@
+// is any model shown more often than there is room for? (then things would be invisible but still hit you)
+const L=require('./lib');(async()=>{const p=await L.open({w:900,h:460,ls:{hhGraphics:process.argv[2]||'high'}});
+console.log(await p.evaluate(()=>{renderer.hhDraw=()=>{};const o=[];for(const id of ['summer','fall','snow','desert','neon']){hhRoam.go(id);const S=hhRoam.state();for(let x=5;x<680;x+=64)for(let y=-30;y<390;y+=64)for(const a of [0,1.57,3.14,-1.57]){S.put(x+.25,y,a);__step(2);for(const k in hhWorld.PR)for(const P of [hhWorld.PR[k].hi,hhWorld.PR[k].lo])P&&P.parts.forEach(m=>{const q=id+' '+k+' '+m.count+'/'+m.cap;if(m.count>=m.cap&&!o.includes(q))o.push(q)})}}return o.join('\n')||'room for everything'}));await p.b.close()})()

@@ -1,0 +1,3 @@
+const L=require('./lib');(async()=>{const p=await L.open({w:1210,h:620,ls:{hhGraphics:process.argv[2]||'high',hhOwnedMaps:'["summer","fall","snow","desert","neon"]'}});await p.pic('g_home');
+for(const m of ['summer','fall','snow','desert','neon']){await p.evaluate(m=>{localStorage.hhMap=m;store.set('hhMap',m);hhMaps.set&&hhMaps.set(m);hhMode('endless');hhSeason.set(m);hhMis.go();hhSeason.set(m);const D=renderer.hhDraw;renderer.hhDraw=()=>{};for(let i=0;i<700;i++){thr=1;hhSafe=2;__step(1)}renderer.hhDraw=D;__step(1)},m);await p.pic('g_'+m);await p.evaluate(()=>{quitToHome();__step(3)})}
+console.log([...new Set(p.logs)].slice(0,6).join('\n').slice(0,2500));await p.b.close()})()

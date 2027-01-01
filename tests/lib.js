@@ -1,7 +1,7 @@
 // shared: opens the game with a controlled clock
 const {chromium}=require('/home/claude/npm/node_modules/playwright');const fs=require('fs');
 exports.open=async(o={})=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
- const c=await b.newContext({viewport:{width:o.w||1210,height:o.h||620},hasTouch:true,isMobile:true});const p=await c.newPage();p.logs=[];p.on('pageerror',e=>p.logs.push('ERR '+e.message+' '+(e.stack||'').split('\n')[1]));p.on('console',m=>{if(m.type()=='error'||m.type()=='warning'){const t=m.text();if(!/GL Driver|GPU stall/.test(t))p.logs.push(m.type()+' '+t.slice(0,200))}});
+ const c=await b.newContext({viewport:{width:o.w||1210,height:o.h||620},hasTouch:true,isMobile:true,deviceScaleFactor:o.dpr||1});const p=await c.newPage();p.logs=[];p.on('pageerror',e=>p.logs.push('ERR '+e.message+' '+(e.stack||'').split('\n')[1]));p.on('console',m=>{if(m.type()=='error'||m.type()=='warning'){const t=m.text();if(!/GL Driver|GPU stall/.test(t))p.logs.push(m.type()+' '+t.slice(0,200))}});
  await p.addInitScript(L=>{for(const k in L)if(localStorage.getItem(k)===null)localStorage.setItem(k,L[k]);let T=1000,q=[];const real=performance.now.bind(performance);window.__on=true;performance.now=()=>T;window.requestAnimationFrame=f=>{q.push(f);return 1};window.__step=(n,ms)=>{for(let i=0;i<n;i++){T+=ms||16.7;const c=q;q=[];c.forEach(f=>f(T))}};},Object.assign({hhGraphics:'low'},o.ls||{}));
  await p.goto('file:///home/claude/test/g.html');await p.waitForTimeout(3500);await p.evaluate(()=>__step(5));p.b=b;
  p.pic=async n=>{await p.evaluate(()=>__step(2));await p.screenshot({path:'/tmp/tr/'+n+'.png'})};return p};
