@@ -14,6 +14,7 @@ A 3D highway driving game by Ensar Games.
 
 ## What's new in the new version
 
+- Three stores in every city: guns, clothes and food. Walk in, look at everything in 3D, buy it, wear it, hold it or eat it
 - Every motorbike has its own engine sound: 7 different engines
 - Motorbikes: the handlebar and front wheel turn, hands hold the grips, real mirrors and a speed gauge
 - Many more parked motorbikes, in their own parking places on the sidewalk
