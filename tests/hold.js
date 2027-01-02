@@ -1,0 +1,9 @@
+const L=require('./lib');(async()=>{const p=await L.open({w:1210,h:620,ls:{hhGraphics:'high',hhFootTip:'1',highwayHustleCurrency:'50000',hhBag:JSON.stringify({c:{vs1:1,hat1:1,top5:1},g:{pistol:1,revolver:1,smg:1,shotgun:1,rifle:1,sniper:1},f:{burger:3,soda:2,pizza:1},h:''})}});
+await p.evaluate(()=>{window.S=()=>hhRoam.state();window.__D=renderer.hhDraw;window.run=(n,f)=>{renderer.hhDraw=(s,c,raw)=>{if(s!==scene)raw.call(renderer,s,c)};for(let i=0;i<n;i++){if(f&&f(i)===false)break;__step(1)}renderer.hhDraw=__D;__step(1)};hhRoam.go('summer');run(40);S().put(140,80,0);vfrac=0;run(5);S().foot.getOut();run(5);const M=S().foot.test;M.ME.x=137;M.ME.y=100;M.ME.a=0});
+await p.waitForTimeout(600);
+const cam=(a,d,z)=>p.evaluate(([a,d,z])=>{const P=renderer.hhDraw;renderer.hhDraw=(s,c,raw)=>{if(s===scene){const M=S().foot.test.ME,h=M.a+a;c.position.set(M.x-Math.sin(h)*d,M.z+z,-(M.y+Math.cos(h)*d));c.lookAt(M.x,M.z+.85,-M.y);c.fov=34;c.updateProjectionMatrix()}P(s,c,raw)};__step(1);renderer.hhDraw=P},[a,d,z]);
+let n=0;for(const g of ['pistol','revolver','smg','shotgun','rifle','sniper'])for(const w of [0,1]){await p.evaluate(([g,w])=>{hhAvatar.bag.h=g;const F=S().foot.test;F.stick(0,0);run(6);if(w){F.look(0,.2);F.stick(0,1);run(44)}},[g,w]);await cam(w?-1.2:.5,1.9,1.15);await p.screenshot({path:'/tmp/tr/h'+(n++)+'.png',clip:{x:300,y:0,width:620,height:620}})}
+await p.evaluate(()=>{S().foot.test.stick(0,0);hhAvatar.bag.h='';run(20);document.getElementById('ftBag').click();run(3)});await p.pic('bag');
+console.log(await p.evaluate(()=>{document.querySelector('[data-f=burger]').click();run(32);return JSON.stringify([S().foot.eating,hhAvatar.bag.f])}));await p.pic('e0');await p.evaluate(()=>run(66));await p.pic('e1');
+await p.evaluate(()=>{run(140);S().shop.test.eat('soda');run(95)});await p.pic('e2');await p.evaluate(()=>run(160));await p.pic('e3');
+console.log([...new Set(p.logs)].slice(0,5));await p.b.close()})()

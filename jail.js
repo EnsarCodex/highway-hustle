@@ -128,6 +128,6 @@
    var L=todo(); mark.forEach(function(m,i){ var q=L[i]; m.visible=!!q&&!act&&!lock; if(q){ m.position.set(q.mx,q.my,q.z+.06+Math.sin(clock2*4+i)*.05); m.rotation.z=clock2*2; } });
    if(st0.gate&&ly()>6.5&&lx()>11.3){ free('esc'); return; } ui(); }
   function fadeTick(dt){ if(!next)return false; if((wait-=dt)<=0){ var f=next; next=null; f(); FD.style.opacity=0; } return true; }
-  return {get on(){ return on; },get busy(){ return !!next; },get walls(){ return walls; },Z:Z0,H:HT,send:send,use:use,get lock(){ return !!lock; },label:function(){ if(next||act||lock)return ''; var b=begin(); return b?b.n:''; },tick:tick,fade:fadeTick,quit:quit,forget:function(){ times=0; },
+  return {black:function(t,f,w){ goBlack(t,f); wait=w; },stride:function(g,v,dt,t){ clock2=t; stride(g,v,dt); },get on(){ return on; },get busy(){ return !!next; },get walls(){ return walls; },Z:Z0,H:HT,send:send,use:use,get lock(){ return !!lock; },label:function(){ if(next||act||lock)return ''; var b=begin(); return b?b.n:''; },tick:tick,fade:fadeTick,quit:quit,forget:function(){ times=0; },
    test:{get s(){ return st0; },get J(){ return J; },get left(){ return left; },set left(v){ left=v; },get times(){ return times; },get lk(){ return lock; },tap:tapLock,at:function(x,y){ FOOT.test.ME.x=OX+x; FOOT.test.ME.y=OY+y; },where:function(){ return [lx(),ly()]; },get seen(){ return seenK; },get noise(){ return noise; },free:free}};
  })();
