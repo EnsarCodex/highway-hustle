@@ -14,6 +14,7 @@ A 3D highway driving game by Ensar Games.
 
 ## What's new in the new version
 
+- Health bar, body armor, police officers and SWAT on foot who shoot back, a hospital in every city
 - Shoot the guns, run with Shift or the RUN button, first person view on foot
 - Three stores in every city: guns, clothes and food. Walk in, look at everything in 3D, buy it, wear it, hold it or eat it
 - Every motorbike has its own engine sound: 7 different engines
