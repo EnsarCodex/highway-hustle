@@ -4,7 +4,7 @@ await p.evaluate(c=>{window.S=()=>hhRoam.state();window.__D=renderer.hhDraw;wind
 window.at=(x,y)=>{const F=S().foot.test;F.ME.x=x;F.ME.y=y;run(4)};
 window.go=(x,y)=>{const F=S().foot.test;run(500,()=>{const w=X().where(),d=Math.hypot(x-w[0],y-w[1]);if(d<.12){F.stick(0,0);return false}const a=Math.atan2(-(x-w[0]),y-w[1])-F.cy;F.stick(-Math.sin(a),Math.cos(a))});F.stick(0,0);run(6);const w=X().where();return Math.hypot(x-w[0],y-w[1])<.4};
 hhRoam.go(c);run(60)},city);
-ok('three stores',await p.evaluate(()=>{const d=S().shop.doors;return {ok:d.length===4&&new Set(d.map(z=>z.cx+','+z.cy)).size===4,d:d.map(z=>[z.k,z.x,z.y])}}));
+ok('three stores',await p.evaluate(()=>{const d=S().shop.doors;return {ok:d.length===5&&new Set(d.map(z=>z.cx+','+z.cy)).size===5,d:d.map(z=>[z.k,z.x,z.y])}}));
 ok('no bike, tree or bench in the door',await p.evaluate(()=>{let b=[];S().shop.doors.forEach(d=>{const N=S().life.nav;for(let y=0;y<=1.8;y+=.3)if(!N.free(d.x,d.y-y,.25))b.push([d.k,y])});return {ok:!b.length,b}}));
 ok('search finds them',await p.evaluate(()=>{const f=q=>(S().life.nav.find(q)[0]||{}).n;const r=[f('guns'),f('burger'),f('clothes')];return {ok:r[0]==='Gun store'&&r[1]==='Burger place'&&r[2]==='Clothes store',r}}));
 ok('in the car: no door',await p.evaluate(()=>{const d=S().shop.doors[0];S().put(d.x-5,d.y-3.85,-1.57);vfrac=0;run(5);S().foot.getOut();run(10);return S().foot.on}));
