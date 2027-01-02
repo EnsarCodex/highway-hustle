@@ -15,7 +15,7 @@ A 3D highway driving game by Ensar Games.
 ## What's new in the new version
 
 - Motorbikes: the handlebar and front wheel turn, hands hold the grips, real mirrors and a speed gauge
-- Many more parked motorbikes on the streets
+- Many more parked motorbikes, in their own parking places on the sidewalk
 - Steal motorbikes. Busted = jail: wait, or escape with lockpick and keycard. Police get a helicopter and SWAT
 - The turn signals and MPH show on the dashboard, and the hands turn the wheel like in real life
 - Steering wheels turn a full 360 degrees now, in all cars, and the front tires turn further
