@@ -1,0 +1,13 @@
+const L=require('./lib');(async()=>{const a=process.argv,ph=a[2]==='p',city=a[3]||'summer';const p=await L.open({w:ph?740:1210,h:ph?360:620,ls:{hhGraphics:'high',hhFootTip:'1',highwayHustleCurrency:'50000',hhBag:JSON.stringify({c:{},g:{pistol:1,revolver:1,smg:1,shotgun:1,rifle:1,sniper:1},f:{burger:3},h:'rifle'})}});
+await p.evaluate(c=>{window.S=()=>hhRoam.state();window.__D=renderer.hhDraw;window.run=(n,f)=>{renderer.hhDraw=(s,c,raw)=>{if(s!==scene)raw.call(renderer,s,c)};for(let i=0;i<n;i++){if(f&&f(i)===false)break;__step(1)}renderer.hhDraw=__D;__step(1)};hhRoam.go(c);run(40);S().put(133.5,90,0);vfrac=0;run(5);S().foot.getOut();run(5)},city);await p.waitForTimeout(600);
+const T=(ph?'gp':'k')+(city[0]==='s'?'':city[0]);
+/* stands 7 m from a parked car and shoots it until it burns */
+console.log(await p.evaluate(()=>{const M=S().foot.test;S().foot.eyes(true);let c=null;for(const [x,y] of [[136.6,100],[200,150],[136.6,214],[72,150],[264,86]]){M.ME.x=x;M.ME.y=y;run(70);c=S().life.park.filter(c=>c.id!==undefined&&c.o.visible&&!c.bk).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];if(c)break}window.CC=c;const fx=-Math.sin(c.h),fy=Math.cos(c.h);M.ME.x=c.x+fx*4.5+fy*1.5;M.ME.y=c.y+fy*4.5-fx*1.5;const dx=c.x-M.ME.x,dy=c.y-M.ME.y;M.look(Math.atan2(-dx,dy),.11);run(20);return [c.kind,c.x,c.y]}));
+await p.evaluate(()=>{S().gun.press(true);__step(1)});await p.pic(T+'1');await p.evaluate(()=>{run(20);S().gun.press(false);run(12)});await p.pic(T+'2');
+console.log(await p.evaluate(()=>[CC.dm,CC.burn,S().gun.test.ammo('rifle'),S().life.level]));
+await p.evaluate(()=>{S().gun.press(true);run(70);S().gun.press(false);run(50)});await p.pic(T+'3');await p.evaluate(()=>{run(400,()=>!CC.wreck);run(4)});await p.pic(T+'4');await p.evaluate(()=>run(25));await p.pic(T+'5');await p.evaluate(()=>run(160));await p.pic(T+'6');
+console.log(await p.evaluate(()=>[CC.dm,CC.wreck,S().gun.test.wr.length,S().life.level,S().gun.test.crime]));
+/* people */
+await p.evaluate(()=>{S().life.wanted(0);const M=S().foot.test,P=S().life.people;hhAvatar.bag.h='pistol';const q=P.filter((p,i)=>i&&p.on&&!p.run&&!p.fall).sort((a,b)=>Math.hypot(a.x-M.ME.x,a.y-M.ME.y)-Math.hypot(b.x-M.ME.x,b.y-M.ME.y))[0];window.QQ=q;M.ME.x=q.x+2.2;M.ME.y=q.y+2.2;run(3);M.look(Math.atan2(-(q.x-M.ME.x),q.y-M.ME.y),.10);run(8);M.look(Math.atan2(-(q.x-M.ME.x),q.y-M.ME.y),.10);S().gun.press(true);run(2);S().gun.press(false);run(40)});await p.pic(T+'7');console.log(await p.evaluate(()=>!!QQ.fall));
+await p.evaluate(()=>{hhAvatar.bag.h='sniper';S().foot.test.look(0,.02);run(30);S().gun.aim();run(40)});await p.pic(T+'8');
+console.log([...new Set(p.logs)].slice(0,5));await p.b.close()})()

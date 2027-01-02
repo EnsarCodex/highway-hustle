@@ -66,7 +66,7 @@
  /* the camera sits where the driver's eyes are */
  window.hhInside=function(){ return inside&&running&&!(window.hhFoot&&hhFoot()); };
  var rideIn=null; function car(){ return window.hhMe?hhMe():player; }
- window.hhDriveCam=function(dt){ drive(dt); var me=car(),taken=me!==player,D=taken?me.userData.info&&{info:me.userData.info}:player.userData.drv,want=hhInside()&&D,ri=taken&&want?me:null; if(ri!==rideIn){ if(rideIn){ if(rideIn===me)hhRideIn(false); hhTraffic.cabin(rideIn,false); } rideIn=ri; if(ri)hhRideIn(true); } else if(ri)hhTraffic.cabin(ri,true); if(!want||taken){ if(opened){ opened(false); opened=null; } } if(!want){ if(opened){ opened(false); opened=null; } hhWorld.mir.k.value=1; if(camera.near<.1){ camera.near=.1; camera.updateProjectionMatrix(); } return; }
+ window.hhDriveCam=function(dt){ drive(dt); var me=car(),taken=me!==player,D=taken?me.userData.info&&{info:me.userData.info}:player.userData.drv,want=hhInside()&&D,ri=taken&&want?me:null; if(ri!==rideIn){ if(rideIn){ if(rideIn===me)hhRideIn(false); hhTraffic.cabin(rideIn,false); } rideIn=ri; if(ri)hhRideIn(true); } else if(ri)hhTraffic.cabin(ri,true); if(!want||taken){ if(opened){ opened(false); opened=null; } } if(!want){ if(opened){ opened(false); opened=null; } hhWorld.mir.k.value=1; if(camera.near<.1&&!window.hhEye){ camera.near=.1; camera.updateProjectionMatrix(); } return; }
    if(!taken){ var op=player.userData.open; if(opened!==op){ op(true); opened=op; } } var e=D.info.eye,tall=camera.aspect<1,b=vfrac*vfrac*.0016; camera.near=.03; camera.fov=(tall?90:75)+12*vfrac+(boostT>0?7:0); me.updateMatrixWorld(true);
    V.set(e[0]+clamp(vx*.0022,.022)+Math.sin(time*41)*b*.5,e[1],e[2]+Math.sin(time*53)*b+(window.hhJolt||0)*.05); me.localToWorld(V); camera.position.copy(V);
    me.getWorldQuaternion(Q); if(D.info.pitch)Q.multiply(q2.setFromAxisAngle(V.set(0,1,0),-me.rotation.y*.45)); Q.multiply(q2.setFromEuler(E.set(Math.PI/2,0,0))).multiply(q2.setFromEuler(E.set(-(D.info.pitch||.095),-look*(D.info.pitch?.85:.42),0,'YXZ'))); camera.quaternion.copy(Q); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); hhWorld.mir.k.value=.55; rear(); };
@@ -77,7 +77,7 @@
  function paint(){ btn.classList.toggle('in',inside); btn.setAttribute('aria-pressed',inside); btn.title=inside?'View from outside':'View from inside the car'; }
  window.hhView=function(v){ if(v!==undefined){ inside=v==='in'; store.set('hhView',v); paint(); } return inside?'in':'out'; };
  btn.onclick=function(e){ e.stopPropagation(); hhView(inside?'out':'in'); if(typeof hhToast==='function')hhToast(inside?'Inside view':'Outside view'); if(paused)renderer.render(scene,camera); }; paint();
- addEventListener('keydown',function(e){ if((e.key==='c'||e.key==='C'||e.key==='v'||e.key==='V')&&running&&!e.repeat)btn.click(); });
+ addEventListener('keydown',function(e){ if((e.key==='c'||e.key==='C'||e.key==='v'||e.key==='V')&&running&&!e.repeat&&!(window.hhFoot&&hhFoot()))btn.click(); });
  /* inside the car you can also grab the steering wheel with a finger and turn it: the further you pull, the more the car turns */
  var id=null,x0=0,C=document.getElementById('game')||renderer.domElement;
  function onWheel(e){ var me=car(),D=me!==player?me.userData.info&&{info:me.userData.info}:player.userData.drv; if(!D||!hhInside()||paused)return false; V.set(D.info.wheel[0],D.info.wheel[1],D.info.wheel[2]); me.localToWorld(V); V.project(camera); var wx=(V.x*.5+.5)*innerWidth,wy=(-V.y*.5+.5)*innerHeight; return Math.hypot(e.clientX-wx,(e.clientY-wy)*.8)<Math.min(innerWidth,innerHeight)*.36; }
