@@ -14,6 +14,7 @@ A 3D highway driving game by Ensar Games.
 
 ## What's new in the new version
 
+- Every motorbike has its own engine sound: 7 different engines
 - Motorbikes: the handlebar and front wheel turn, hands hold the grips, real mirrors and a speed gauge
 - Many more parked motorbikes, in their own parking places on the sidewalk
 - Steal motorbikes. Busted = jail: wait, or escape with lockpick and keycard. Police get a helicopter and SWAT
