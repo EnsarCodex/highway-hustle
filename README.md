@@ -14,6 +14,7 @@ A 3D highway driving game by Ensar Games.
 
 ## What's new in the new version
 
+- Hustle Ember: the first realistic car (it replaces the Red Racer)
 - Bank heist in every city: keycard, gate, drill, vault, police, escape with the money
 - Hand brake button (Space) for drifting in the city, normal brake without drifting, stronger Handling upgrade
 - Health bar, body armor, police officers and SWAT on foot who shoot back, a hospital in every city
