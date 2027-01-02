@@ -83,7 +83,7 @@ html body:has(#lfNav.on) #hhToast{top:calc(max(8px,env(safe-area-inset-top)) + 1
    var sh=new T.Shape(); for(i=0;i<10;i++){ var r=i%2?.48:1.1,an=i*PI/5+PI/2; i?sh.lineTo(Math.cos(an)*r,Math.sin(an)*r):sh.moveTo(Math.cos(an)*r,Math.sin(an)*r); } var sg=new T.ExtrudeGeometry(sh,{depth:.34,bevelEnabled:true,bevelSize:.08,bevelThickness:.08,bevelSegments:2}); sg.rotateX(PI/2); var sm=new T.MeshPhongMaterial({color:0xffe04a,emissive:0xa86a00,specular:0xffffff,shininess:90});
    var SP=[[1,1],[3,1],[2,2],[4,3],[1,4],[3,2],[2,0],[0,2],[1,5],[2,3]]; if(ID!=='summer'){ SP=[]; while(SP.length<10){ var a1=Math.floor(rnd()*N),a2=Math.floor(rnd()*N); if(!SP.some(function(q){ return q[0]===a1&&q[1]===a2; }))SP.push([a1,a2]); } }
    SP.forEach(function(q,n){ var t=MAP[q[1]][q[0]],x=q[0]*P+32,y=q[1]*P+32; if(t==='P')y+=n%2?-13:13; if(t==='K')y+=3; if(t==='G')y+=14; for(var z=0;z<8&&near(x,y).some(function(o){ return o.r&&o.r>=1&&Math.hypot(o.x-x,o.y-y)<o.r+2; });z++)x+=2; var m=new T.Mesh(sg,sm); m.position.set(x,y,1.5); clear(x,y); G.add(m); starM.push(m); stars.push([x,y]); });
-   if(!cars.length)for(i=0;i<32;i++)cars.push(car(i)); mini(); }
+   if(!cars.length)for(i=0;i<32;i++)cars.push(car(i)); LIFE.bays(); mini(); }
  function clear(x,y){ var k=key(Math.floor(x/P),Math.floor(y/P)); boxes[k]=near(x,y).filter(function(o){ return !(o.r&&o.r<1&&Math.hypot(o.x-x,o.y-y)<2.2); }); }
  function place(c){ var i=Math.floor(Math.random()*(N+1)),s=Math.random()*N*P,l=LANE[Math.random()<.5?0:1]*(Math.random()<.5?-1:1); if(Math.random()<.5){ c.x=i*P+l; c.y=s; } else{ c.y=i*P+l; c.x=s; } return c; }
  /* ---------- traffic: keeps right, stops at red, turns at crossings, stops for you ---------- */
