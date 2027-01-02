@@ -134,14 +134,14 @@
    rifle:{k:'g',n:'Talon R4',t:'Assault rifle',p:5500,f:rifle,s:[55,72,82,72],a:30,d:'Good at everything: fast, strong and far.'},
    sniper:{k:'g',n:'Farsight',t:'Sniper rifle',p:9000,f:sniper,s:[100,100,12,98],a:5,d:'Hits things that are very far away. Look through the scope.'},
    vest:{k:'v',n:'Body armor',t:'Bulletproof vest',p:1800,f:vest,d:'Keeps you safer. You wear it over your clothes.'},
-   burger:{k:'f',n:'Big Bite Burger',t:'Two patties, two cheese',p:35,f:burger,e:60,d:'Gives you energy for 60 seconds: you run faster.'},
-   pizza:{k:'f',n:'Pepperoni slice',t:'Hot from the oven',p:20,f:pizza,e:35,d:'Gives you energy for 35 seconds: you run faster.'},
-   hotdog:{k:'f',n:'Hot dog',t:'Mustard and ketchup',p:22,f:hotdog,e:40,d:'Gives you energy for 40 seconds: you run faster.'},
-   fries:{k:'f',n:'French fries',t:'Crispy and salty',p:15,f:fries,e:25,d:'Gives you energy for 25 seconds: you run faster.'},
-   donut:{k:'f',n:'Pink donut',t:'With sprinkles',p:12,f:donut,e:20,d:'Gives you energy for 20 seconds: you run faster.'},
-   cone:{k:'f',n:'Ice cream',t:'Three scoops and a cherry',p:18,f:cone,e:30,d:'Gives you energy for 30 seconds: you run faster.'},
-   soda:{k:'f',n:'Cold soda',t:'Large, with ice',p:10,f:function(M){ return cup(M,false); },e:20,drink:1,d:'Gives you energy for 20 seconds: you run faster.'},
-   coffee:{k:'f',n:'Luna coffee',t:'Hot and strong',p:14,f:function(M){ return cup(M,true); },e:50,drink:1,d:'Gives you energy for 50 seconds: you run faster.'}};
+   burger:{k:'f',n:'Big Bite Burger',t:'Two patties, two cheese',p:35,f:burger,e:60,d:'Gives you energy for 60 seconds. Good for your health too.'},
+   pizza:{k:'f',n:'Pepperoni slice',t:'Hot from the oven',p:20,f:pizza,e:35,d:'Gives you energy for 35 seconds. Good for your health too.'},
+   hotdog:{k:'f',n:'Hot dog',t:'Mustard and ketchup',p:22,f:hotdog,e:40,d:'Gives you energy for 40 seconds. Good for your health too.'},
+   fries:{k:'f',n:'French fries',t:'Crispy and salty',p:15,f:fries,e:25,d:'Gives you energy for 25 seconds. Good for your health too.'},
+   donut:{k:'f',n:'Pink donut',t:'With sprinkles',p:12,f:donut,e:20,d:'Gives you energy for 20 seconds. Good for your health too.'},
+   cone:{k:'f',n:'Ice cream',t:'Three scoops and a cherry',p:18,f:cone,e:30,d:'Gives you energy for 30 seconds. Good for your health too.'},
+   soda:{k:'f',n:'Cold soda',t:'Large, with ice',p:10,f:function(M){ return cup(M,false); },e:20,drink:1,d:'Gives you energy for 20 seconds. Good for your health too.'},
+   coffee:{k:'f',n:'Luna coffee',t:'Hot and strong',p:14,f:function(M){ return cup(M,true); },e:50,drink:1,d:'Gives you energy for 50 seconds. Good for your health too.'}};
 
   /* ---------- the look: a small photo studio inside the shader ---------- */
   /* where the thing is, as little cubes. the shader reads from it how deep a corner is and where a shadow falls */

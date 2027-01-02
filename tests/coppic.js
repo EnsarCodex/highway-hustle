@@ -1,0 +1,13 @@
+const L=require('./lib');(async()=>{const a=process.argv,ph=a[2]==='p',city=a[3]||'summer';const p=await L.open({w:ph?740:1210,h:ph?360:620,ls:{hhGraphics:'high',hhFootTip:'1',highwayHustleCurrency:'50000',hhBag:JSON.stringify({c:{vs1:1},g:{pistol:1,rifle:1},f:{burger:3},h:''})}});
+await p.evaluate(c=>{window.S=()=>hhRoam.state();window.__D=renderer.hhDraw;window.run=(n,f)=>{renderer.hhDraw=(s,c,raw)=>{if(s!==scene)raw.call(renderer,s,c)};for(let i=0;i<n;i++){if(f&&f(i)===false)break;__step(1)}renderer.hhDraw=__D;__step(1)};hhRoam.go(c);run(40);S().put(133.5,90,0);vfrac=0;run(5);S().foot.getOut();run(5);const M=S().foot.test;M.ME.x=136.8;M.ME.y=104;run(5);console.log(JSON.stringify(S().shop.doors.map(d=>[d.k,d.x,d.y])))},city);await p.waitForTimeout(500);const T=ph?'cp':'co';
+p.on('console',m=>{if(/hos|OFF/.test(m.text()))console.log(m.text())});
+const aim=`(()=>{const m=S().off.men[0],M=S().foot.test;if(m)M.look(Math.atan2(-(m.x-M.ME.x),m.y-M.ME.y),.08)})()`;
+console.log(await p.evaluate(aim=>{S().life.wanted(2);let n=0;run(1400,()=>{n++;return !(S().off.men.length>1&&S().off.nearest<9)});eval(aim);run(2);return [n,S().off.men.length,S().off.nearest,S().hp.hp,S().jail.on]},aim));await p.pic(T+'1');
+console.log(await p.evaluate(aim=>{S().off.hot=true;run(50);eval(aim);run(3);return [S().hp.hp,S().hp.arm,S().off.men.map(m=>[m.d|0,m.up.toFixed(2),m.clear,m.md])]},aim));await p.pic(T+'2');
+await p.evaluate(()=>{const m=S().off.men[0],g=m.g;const P=renderer.hhDraw;renderer.hhDraw=(s,c,raw)=>{if(s===scene){const h=m.a+.6;c.position.set(m.x-Math.sin(h)*2.1,m.z+1.1,-(m.y+Math.cos(h)*2.1));c.lookAt(m.x,m.z+.8,-m.y);c.fov=36;c.updateProjectionMatrix()}P(s,c,raw)};__step(1);renderer.hhDraw=P});await p.pic(T+'3');
+await p.evaluate(aim=>{hhAvatar.bag.h='rifle';S().foot.eyes(true);run(20);eval(aim);run(2)},aim);await p.pic(T+'4');
+await p.evaluate(aim=>{const m=S().off.men[0];window.MM=m;S().off.hurt(m,100,0);run(40);const M=S().foot.test;M.look(Math.atan2(-(m.x-M.ME.x),m.y-M.ME.y),.15);run(2)},aim);await p.pic(T+'5');
+console.log(await p.evaluate(()=>{S().hp.set(22);S().foot.eyes(false);run(30);return [S().hp.hp,S().off.men.length]}));await p.pic(T+'6');
+await p.evaluate(()=>{S().hp.hurt(200,S().pos.x+5,S().pos.y);run(60)});await p.pic(T+'7');await p.evaluate(()=>{run(260)});await p.pic(T+'8');console.log(await p.evaluate(()=>[S().hp.hp,S().pos,currency,S().off.men.length,S().life.level]));
+await p.evaluate(()=>{const d=S().shop.doors.find(d=>d.k==='hos'),M=S().foot.test;M.ME.x=d.x+1.5;M.ME.y=d.y-5;M.look(.25,.05);run(30)});await p.pic(T+'9');
+console.log([...new Set(p.logs)].slice(0,5));await p.b.close()})()

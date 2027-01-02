@@ -434,7 +434,7 @@
    if(sc!==scene)return _r.call(renderer,sc,cam);
    var t=performance.now(),dt=Math.min((t-last)/1000,.1),d=window.hhMoved; last=t; window.hhMoved=0; tt+=dt;
    if(running&&!paused){ mixTo(Math.min(1,dt*slowMix)); paint(); }
-   PU.way.value=(PU.way.value+d)%(200*PI); wind(d,dt); HL.mat.uniforms.rt.value=TL.uniforms.rt.value=tt%600; trafficBeams(now[10]); GT.offset.y=(GT.offset.y+d/16)%1; RT.offset.y=(RT.offset.y+d/RL)%1; way.value=(way.value+d)%2048; hhSeason.tick(dt,d); __railLeft(); beam.position.x=player.position.x; beam.position.y=player.position.y+6.8; beamG.position.copy(player.position); beamG.rotation.z=player.rotation.z;
+   PU.way.value=(PU.way.value+d)%(200*PI); wind(d,dt); HL.mat.uniforms.rt.value=TL.uniforms.rt.value=tt%600; trafficBeams(now[10]); GT.offset.y=(GT.offset.y+d/16)%1; RT.offset.y=(RT.offset.y+d/RL)%1; way.value=(way.value+d)%2048; hhSeason.tick(dt,d); __railLeft(); beam.position.x=player.position.x; beam.position.y=player.position.y+6.8; beamG.position.copy(player.position); beamG.rotation.z=player.rotation.z; if(window.hhFoot&&hhFoot())beam.position.x=beamG.position.x=-999; /* on foot: the lights of your parked car are off */
    scroll(d); spinMills(tt); watchSpeed(t);
    clouds.forEach(function(c){ c.userData.a+=dt*.0016; if(c.userData.a>PI)c.userData.a-=2*PI; var a=c.userData.a; c.position.x=Math.sin(a)*290; c.position.z=-Math.cos(a)*290; });
    balloons.forEach(function(b,i){ b.position.y=b.userData.y+Math.sin(tt*.35+i*2)*2; b.rotation.y+=dt*.08; });
