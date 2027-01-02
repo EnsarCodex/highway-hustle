@@ -30,7 +30,7 @@
  #hhHud{--b:clamp(47px,16.500vh,64px)!important;--g:7px!important;--mb:max(9px,env(safe-area-inset-bottom))!important}
  #hhHud #hhSteerControls .hhSteerArrow{width:calc(var(--b)*1.3)!important;height:calc(var(--b)*1.14)!important}
  #hhRight{grid-template-columns:var(--b) calc(var(--b)*1.18);grid-template-rows:calc(var(--b)*.82) calc(var(--b)*.76) var(--b)!important}#hhHud button,#hhHud .hhSteerArrow{border-radius:15px!important;border-bottom-width:3px!important}
- #hhHud #hhGas,#hhHud #hhBrake,#hhHud #hhHorn{font-size:calc(var(--b)*.24*var(--z,1))!important}#hhHud #hhNos{font-size:calc(var(--b)*.31*var(--z,1))!important}
+ #hhHud #hhGas,#hhHud #hhBrake,#hhHud #hhHorn{font-size:calc(var(--b)*.24*var(--z,1))!important}#hhHud #hhNos{font-size:calc(var(--b)*.31*var(--z,1))!important}#hhHud #hhHand{font-size:calc(var(--b)*.215*var(--z,1))!important}
  #hhDialBox{right:calc(max(clamp(10px,2.4vmin,20px),env(safe-area-inset-right)) + var(--b)*2.18 + var(--g)*2.2);width:calc(var(--b)*1.5);height:calc(var(--b)*1.5)}#hhHud.inside #hhDialBox{display:none}
  #hhMe,#hhBar{top:max(6px,env(safe-area-inset-top));gap:6px}.hhTile{height:var(--n)}#hhHud #hhBar button{width:var(--n)!important;height:var(--n)!important;border-radius:12px!important}#hhHud #hhBar button svg{width:20px!important;height:20px!important}
  #hhLv{padding:0 5px}#hhLv i,#hhLv span{display:none}#hhLv b{width:calc(var(--n) - 10px);height:calc(var(--n) - 10px);font-size:calc(17px*var(--z,1))}#hhCash{padding:0 11px 0 7px;gap:6px;font-size:calc(18px*var(--z,1))}#hhCash svg{width:22px;height:22px}

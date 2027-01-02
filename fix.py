@@ -97,7 +97,7 @@ r("let eff=speed*vfrac*SPEEDK;if(boostT>0){boostT-=dt;vfrac=Math.min(1,vfrac+dt*
 r("if(p.userData.type==='shield'){hasShield=true;","if(p.userData.type==='nos')hhNos.bottle();if(p.userData.type==='shield'){hasShield=true;")
 r("function reset(){hhPaid=0;","function reset(){if(window.hhNos)hhNos.reset();hhPaid=0;")
 r("['boost','🚀','Booster Rider','Hit a booster pad.',200]","['boost','🚀','NOS Rider','Use NOS during a run.',200]"); r("if(boostT>2)unlock('boost');","if(window.hhNos&&hhNos.on())unlock('boost');")
-i=s.rindex('</html>'); s=s[:i]+open('nos.js',encoding='utf-8').read()+s[i:]
+i=s.rindex('</html>'); s=s[:i]+open('nos.js',encoding='utf-8').read()+open('hand.js',encoding='utf-8').read()+s[i:]
 # gearbox: one model for sound, gauge and dashboard
 r("if(window.hhSafeTick)hhSafeTick(dt);","if(window.hhSafeTick)hhSafeTick(dt);hhBox.tick(dt,vfrac,(!!thr&&!brk)||boostT>0,boostT>0,slipTimer>0);")
 r("function reset(){if(window.hhNos)hhNos.reset();","function reset(){if(window.hhNos)hhNos.reset();hhBox.reset();")
@@ -142,7 +142,7 @@ i=s.rindex('</html>'); s=s[:i]+open('small.js',encoding='utf-8').read()+s[i:]
 r("function carStat(k){","""function hhTopSpeed(){return 145+carStat('top')+carStat('engine')*3+Math.min(20,engineLevel)*8}
 function hhRoadK(){var b=boostT>0,top=.36*hhTopSpeed()*(b?1.3:1)*(1+Math.min(1,Math.max(0,speed-hhSpeed0())/14)*.25);return Math.max(1,Math.min(135,top)/(speed*SPEEDK*(b?1.45:1)))}
 function hhSpeed0(){return 9+carStat('top')*.062+carStat('engine')*.35+Math.min(20,engineLevel)*.5}
-function hhSideMax(){return Math.min(14,9.2+carStat('handling')*.32+4*(1-Math.exp(-handlingLevel/7)))}
+function hhSideMax(){return Math.min(18,9.2+carStat('handling')*.32+Math.min(20,handlingLevel)*.38)}
 function hhNosFill(){return 45/(1+Math.min(20,turboLevel)*.15)}
 function hhMagR(){return 2.2+Math.min(20,magnetLevel)*.5}
 function hhCoinPay(){return 50+cashLevel*5}

@@ -73,7 +73,7 @@ body.hhGar #gx{display:block}#gx *{box-sizing:border-box}#gx button{pointer-even
  var PAINT=[['Red','#ff3b3b',0],['Blue','#3185ff',250],['Green','#2ecc71',400],['Purple','#9b3bff',600],['Orange','#ff8a1e',800],['Black','#20242a',1000]],
   WRAP=[['No Wrap','none',1,0,'Clean paint'],['Inferno Flames','flame',3,1500,'Hot flames'],['Neon Rush','neon',6,2500,'Bright neon lines'],['Thunder Storm','storm',10,4000,'Lightning bolts'],['Street Tiger','tiger',15,6000,'Tiger stripes'],['Arctic Ice','ice',22,9000,'Cracked ice'],['Galaxy Racer','galaxy',30,14000,'Stars and space']],
   UPS=[['Engine','engine',250,'Much faster car, quicker start','#ff9a2e',function(){return engineLevel;},function(){engineLevel++;}],
-   ['Handling','handling',200,'Quicker steering, less sliding','#4fd6ff',function(){return handlingLevel;},function(){handlingLevel++;}],
+   ['Handling','handling',200,'Turn harder and faster, and lose less speed in corners','#4fd6ff',function(){return handlingLevel;},function(){handlingLevel++;}],
    ['Armor','armor',400,'Drive on after a crash, for free','#74e39a',function(){return Math.min(3,armorLevel);},function(){armorLevel=Math.min(3,armorLevel)+1;},3,[400,1500,4000]],
    ['NOS Tank','turbo',350,'More NOS, and it fills up faster','#ff5d7d',function(){return turboLevel;},function(){turboLevel++;}],
    ['Coin Magnet','magnet',250,'Pulls coins to your car','#ff7ad1',function(){return magnetLevel;},function(){magnetLevel++;}],

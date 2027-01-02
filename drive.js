@@ -22,7 +22,7 @@
      side=A*(1-Math.exp(-(eff*1.35+1.4)/A)),grip=(ice?8:18)+carStat('handling')*.3+handlingLevel*.5,slip=slipTimer>0,inp=slip?0:hhTurnIn(),left=dt,ax=0,v0;
    push=Math.max(0,push-dt); if(push>0&&inp*P.x>0){ inp=0; grip=3.5; }
    while(left>1e-5){ var q=Math.min(left,.008); left-=q;
-     var r=dragOn?14:inp===0?13:inp*st<0?17:8.5+h*.2; st+=clamp(inp-st,r*q);                                                         // the wheel needs time to turn, and comes back by itself
+     var r=dragOn?14:inp===0?13:inp*st<0?17:8.5+h*.3; st+=clamp(inp-st,r*q);                                                         // the wheel needs time to turn, and comes back by itself
      v0=vx; vx+=((slip?vx*.97:st*side)-vx)*(1-Math.exp(-q*(slip?2:grip))); ax+=(vx-v0)/dt; P.x+=vx*q;
      var s=Math.sign(P.x),room=EDGE-Math.abs(P.x); if(vx*s>2.6+Math.max(0,room)*8)vx=s*(2.6+Math.max(0,room)*8);                       // softer and softer close to the rail
      if(room<0){ P.x=s*EDGE; if(vx*s>0){ rail(s,Math.min(1,vx*s/4.5)); vx=-s*Math.max(.9,vx*s*.42); push=.24; st*=.3; } } }              // touch: a small push back to the road
