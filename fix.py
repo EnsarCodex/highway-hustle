@@ -206,6 +206,12 @@ s=s[:i]+open('keys.js',encoding='utf-8').read()+open('loading.html',encoding='ut
 # three.js r128 goes inside the file, so the game works without internet (last step, so no other patch can touch it)
 T=open('three.min.js',encoding='utf-8',newline='').read(); assert '</script' not in T.lower()
 r('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>','<script>'+T+'</script>')
+# the realistic cars (lite.js), packed. the unpacker is only needed in the readable file, the small file has its own
+import b91,subprocess,os
+INF=subprocess.run(['node','-e',"console.log(require(process.argv[1]+'/node_modules/esbuild').buildSync({stdin:{contents:\"import{inflateSync,unzlibSync}from'fflate';window.hhInflate=inflateSync\",resolveDir:process.argv[1]},bundle:true,minify:true,format:'iife',write:false,target:'es2019'}).outputFiles[0].text.trim())",os.environ.get('HH_MIN','/home/claude/min')],capture_output=True,text=True,check=True).stdout.strip()
+CAR='<script type="text/plain" id="hhEmber">'+b91.enc(open('ember.bin','rb').read()[2:-4])+'</script>\n'
+k=s.index('<body>')+6; s=s[:k]+'\n<script>/*unpack*/'+b91.JS+INF+'</script>\n'+CAR+s[k:]
+r("pickup:{name:'Red Racer',price:0,desc:'Balanced sports coupe. Your starter car.","pickup:{name:'Hustle Ember',price:0,desc:'Realistic sports coupe. Your starter car.")
 # the readable game goes to Highway_Hustle_open.html (for searching mistakes), the small packed game to Highway_Hustle.html
 open('Highway_Hustle_open.html','w',encoding='utf-8',newline='').write(s)
 __import__('pack').pack(s)

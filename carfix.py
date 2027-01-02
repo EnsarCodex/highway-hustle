@@ -2,7 +2,7 @@ def car(s):
     def r(a,b,n=1):
         nonlocal s
         assert s.count(a)==n,(a,s.count(a)); s=s.replace(a,b)
-    r("  window.hhRacer={\n",open('sport.js',encoding='utf-8').read().replace('/*CABIN*/',open('cabin.js',encoding='utf-8').read())+"  window.hhRacer={\n")
+    r("  window.hhRacer={\n",open('sport.js',encoding='utf-8').read().replace('/*CABIN*/',open('cabin.js',encoding='utf-8').read()).replace('/*LITE*/',open('lite.js',encoding='utf-8').read())+"  window.hhRacer={\n")
     r("      if(type==='coupe')return window.hhRacer.buildCoupe(g,color);","      delete g.userData.sculpt; delete g.userData.skin;\n      if(type==='pickup')return buildSport(g,color,'racer');\n      if(type==='coupe')return buildSport(g,color,'coupe');\n      if(type==='hauler')return buildSport(g,color,'hauler');\n      if(type==='muscle')return buildSport(g,color,'muscle');\n      if(type==='hyper')return buildSport(g,color,'hyper');\n      if(type==='rally')return buildSport(g,color,'rally');")
     r("      WK=kind||'flame';\n","      WK=kind||'flame';\n      if(car.userData.skin){ car.userData.skin(list); return; }\n")
     r("if(!root||enhanced.has(root))return;","if(!root||enhanced.has(root)||root.userData.sculpt)return;",2)

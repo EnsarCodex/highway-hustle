@@ -5,6 +5,9 @@ MIN=os.environ.get('HH_MIN','/home/claude/min')
 def pack(s,out='Highway_Hustle.html'):
     songs=re.findall(r'<script type="text/plain" id="hhSong[^"]*">[^\n]*?</script>\n?',s); assert len(songs)==6,len(songs)
     for x in songs: s=s.replace(x,'')
+    cars=re.findall(r'<script type="text/plain" id="hhEmber">[^\n]*?</script>\n?',s); assert len(cars)==1
+    for x in cars: s=s.replace(x,'')
+    s=re.sub(r'<script>/\*unpack\*/.*?</script>\n','',s,count=1,flags=re.S)
     i=s.index('<div id="hhLoad"'); j=s.index('</script>',i)+9; load=s[i:j]; s=s[:i]+s[j:]                                   # loading screen: stays readable and comes first
     i=s.index('#hhLoad'); i=s.rindex('<style',0,i); j=s.index('</style>',i)+8; css=s[i:j]; s=s[:i]+s[j:]
     h=s.index('<head>')+6; e=s.index('</head>'); b=s.index('<body>',e)+6; head=s[h:e]; metas=re.findall(r'<meta[^>]*>|<title>.*?</title>|<link[^>]*>',head,re.S)
@@ -18,6 +21,6 @@ def pack(s,out='Highway_Hustle.html'):
     f=tempfile.mktemp('.json'); json.dump(jobs,open(f,'w')); subprocess.run(['node',os.path.join(os.path.dirname(os.path.abspath(__file__)),'pack.js'),MIN,f],check=True); R=json.load(open(f)); os.remove(f)
     rest=re.sub(r'<!--(?!\[).*?-->','',rest,flags=re.S); rest=re.sub(r'>\s*\n\s*<','>\n<',rest); rest=re.sub(r'\0(\d+)\0',lambda m:R[int(m[1])],rest)
     z=zopfli.zlib.compress(rest.encode(),numiterations=int(os.environ.get('HH_ITER','15')))[2:-4]; p=b91.enc(z)
-    page='<!DOCTYPE html>\n<html lang="en">\n<head>\n'+'\n'.join(metas)+'\n'+css+'\n</head>\n<body>\n<!-- Highway Hustle by Ensar Games. The game below is packed to be small. The readable pieces: github.com/EnsarCodex/highway-hustle, branch workshop -->\n'+load+'\n<script type="text/plain" id="hhPack">'+p+'</script>\n<script>'+b91.JS+R[lo]+'(function(){var e=document.getElementById("hhPack"),t=new TextDecoder().decode(hhInflate(hh91(e.textContent)));e.remove();document.write(t)})();</script>\n'+''.join(songs)+'</body>\n</html>\n'
+    page='<!DOCTYPE html>\n<html lang="en">\n<head>\n'+'\n'.join(metas)+'\n'+css+'\n</head>\n<body>\n<!-- Highway Hustle by Ensar Games. The game below is packed to be small. The readable pieces: github.com/EnsarCodex/highway-hustle, branch workshop -->\n'+load+'\n'+''.join(cars)+'<script type="text/plain" id="hhPack">'+p+'</script>\n<script>'+b91.JS+R[lo]+'(function(){var e=document.getElementById("hhPack"),t=new TextDecoder().decode(hhInflate(hh91(e.textContent)));e.remove();document.write(t)})();</script>\n'+''.join(songs)+'</body>\n</html>\n'
     open(out,'w',encoding='utf-8',newline='').write(page)
-    print('code',len(rest),'packed',len(p),'songs',sum(map(len,songs)),'file %.2f MB'%(len(page.encode())/1e6))
+    print('code',len(rest),'packed',len(p),'songs',sum(map(len,songs)),'cars',sum(map(len,cars)),'file %.2f MB'%(len(page.encode())/1e6))

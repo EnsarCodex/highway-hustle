@@ -95,7 +95,7 @@ body.hhHome #playerInfo,body.hhHome #muteBtn{display:none!important}
  function set(e,t){ if(e.textContent!==t)e.textContent=t; }
  function sync(){ var lv=carLevel(),x=lv>=50?500:xpInLevel(); set($('hmBadge'),''+lv); set(top.querySelector('#hmWho span'),'Level '+lv); set(top.querySelector('#hmWho small'),lv>=50?'MAX LEVEL':x+' / 500 XP'); top.querySelector('#hmXp i').style.width=x/5+'%'; set(top.querySelector('#hmCoins span'),currency.toLocaleString('en-US'));
    var s=soundEnabled?'1':'0',b=$('hmSound'); if(b.dataset.s!==s){ b.dataset.s=s; b.innerHTML=soundEnabled?SPK:MUTE; }
-   var c=HH_CARS[carType]||{name:'Red Racer'}; set(car.children[0],c.name); set(car.children[1],hhTopSpeed()+' km/h  ·  Change ›'); }
+   var c=HH_CARS[carType]||{name:'Hustle Ember'}; set(car.children[0],c.name); set(car.children[1],hhTopSpeed()+' km/h  ·  Change ›'); }
  /* ---- live picture behind the menu ---- */
  window.hhHomeCars=function(){ return friends; };
  var T=THREE,W=window.hhWorld,on=false,blend=1,t0=performance.now(),time=0,friends=[],P=new T.Vector3(),Q=new T.Quaternion(),M=new T.Matrix4(),UP=new T.Vector3(0,1,0);

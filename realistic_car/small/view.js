@@ -1,0 +1,6 @@
+const {chromium}=require('/home/claude/build/node_modules/playwright');const fs=require('fs');const car=process.argv[2];const L=JSON.parse(process.argv[3]||'{}');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});const p=await b.newPage();p.on('console',m=>console.log(m.text()));p.on('pageerror',e=>console.log('ERR',e.message));
+await p.setContent('<canvas id=c></canvas>');await p.addScriptTag({path:'/home/claude/build/node_modules/three/build/three.min.js'});await p.addScriptTag({path:'light.js'});await p.addScriptTag({path:'mats.js'});
+const out=await p.evaluate(async([z,car])=>{const t0=performance.now();const by=Uint8Array.from(atob(z),c=>c.charCodeAt(0));const raw=new Uint8Array(await new Response(new Blob([by]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());const parts=hhLiteRead(raw);console.log('open time ms',Math.round(performance.now()-t0));
+return hhLiteShow(parts,car)},[fs.readFileSync(car+'.bin').toString('base64'),car]);
+for(const k in out)fs.writeFileSync('/tmp/l_'+car+'_'+k+'.png',Buffer.from(out[k].split(',')[1],'base64'));await b.close()})();

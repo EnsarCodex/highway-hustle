@@ -12,7 +12,7 @@
 </style>
 <script>
 (function(){
- var CAR={pickup:'Red Racer',coupe:'Street Coupe',rally:'Rally Hatch',muscle:'Muscle GT',hyper:'Hyper GT',hauler:'Heavy Hauler'},MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],run=Date.now(),L=[];
+ var CAR={pickup:'Hustle Ember',coupe:'Street Coupe',rally:'Rally Hatch',muscle:'Muscle GT',hyper:'Hyper GT',hauler:'Heavy Hauler'},MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],run=Date.now(),L=[];
  try{ L=JSON.parse(store.get('hhTopRuns','[]')); if(!Array.isArray(L))L=[]; }catch(e){ L=[]; }
  L=L.filter(function(r){ return r&&r.s>0; });
  if(highScore>0&&!L.some(function(r){ return r.s>=highScore; })){ L.push({s:highScore,id:0}); sort(); }      /* the best score from before this list existed */

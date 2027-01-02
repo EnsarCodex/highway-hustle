@@ -32,7 +32,7 @@
      if(dy>L&&dx<0&&dy<L+eff*(u.f||1)*.62)u.nsRisk=t; if(Math.abs(dy)<L&&dx>0&&dx<.75)u.nsNear=1;
      if(dy<-L){ u.nsDone=1; if(hhSafe<=0&&(u.nsNear||t-(u.nsRisk||-9)<1.3)){ fill(.12); hhPop('CLOSE! NOS +12%','#ffe04a'); if(window.hhPlayHit)hhPlayHit('close'); } } } };
  /* blue flames from the exhaust pipes of each car */
- var EX={pickup:[[-.31,.265],[.31,.265]],coupe:[[-.085,.27],[.085,.27]],rally:[[.345,.305]],hyper:[[-.07,.415],[.07,.415]],muscle:[[-.37,.265],[.37,.265]],hauler:[[-.33,.30],[.33,.30]]};
+ var EX={pickup:[[-.345,.187],[.345,.187]],coupe:[[-.085,.27],[.085,.27]],rally:[[.345,.305]],hyper:[[-.07,.415],[.07,.415]],muscle:[[-.37,.265],[.37,.265]],hauler:[[-.33,.30],[.33,.30]]};
  function cone(r,l,c,o){ var g=new T.ConeGeometry(r,l,14,1,true); g.translate(0,l/2,0); g.rotateX(Math.PI); return new T.Mesh(g,new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide})); }
  var G=new T.Group(),jets=[0,1].map(function(){ var j=new T.Group(); j.add(cone(.105,1.25,0x1668ff,.55),cone(.070,.85,0x3fd4ff,.75),cone(.036,.48,0xffffff,.95)); G.add(j); return j; }); G.visible=false; scene.add(G); var s=0,last=performance.now(),n=0;
  (function tick(){ requestAnimationFrame(tick); var t=performance.now(),dt=Math.min(.1,Math.max(0,(t-last)/1000)); last=t; if(paused)return; if(!running)on=false; s+=((on?1:0)-s)*Math.min(1,dt*(on?16:9)); G.visible=s>.03&&running&&!(window.hhInside&&hhInside());
